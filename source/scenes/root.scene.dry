@@ -2243,6 +2243,8 @@ go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 
 = November 1961
 
+[? if party_names.ccf == 'SNDP' : Unrest is brewing over our renaming of the CCF(SS) to the SNDP. ?]
+
 @intro_to_sask
 call: root
 
@@ -2371,7 +2373,7 @@ In the poor and largely inaccessible north, dominated demographically by First N
 
 The intent behind this project is not to paint any historical figures nor organizations in a certain light. Rather, it is intended to arouse interest in the conflicts of Woodrow Stanley Lloyd's tenure as Eighth Premier of Saskatchewan and the lessons that one might ascertain from both their historical result and 'what might have been'. I have tried my best to keep the possible historical diversions believable though obviously, some people may disagree. That's fine. One must keep in mind that this is only a form of edutainment.
 
-This mod is a passion project produced primarily by one person (me!) and not affiliated with any organization. 
+This mod is a passion project produced primarily by one person (me!) and content included within this game does not reflect on the views of any third party. 
 
 *Terms Used*
 

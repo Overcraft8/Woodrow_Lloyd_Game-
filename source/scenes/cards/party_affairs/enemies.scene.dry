@@ -14,8 +14,8 @@ How should we present the LPS in our own campaign media?
 
 [? if enemies != 0 : Previously, we had considered the [+ enemies +] as our prior enemies. Is a change of direction necessary? ?]
 
-- @anti_lps_ideology: We must tackle the LPS' free-enterprise ideology directly; Defend our social democracy!
-- @anti_lps_corruption: We need to focus our attacks on the Liberals' record of patronage and appointment whilst in government
+- @anti_lps_ideology: We must tackle the LPS' free-enterprise ideology directly; Defend our [+ ccf_ideology +]!
+- @anti_lps_corruption: We should remind voters of the LPS' political machine that ruled in Saskatchewan for decades
 - @anti_pcps: Screw the Liberals, focus on discrediting the PCPS and try to win over Tory voters
 - @easy_discard: Let's drop this and move on.
 
