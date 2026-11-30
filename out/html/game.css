@@ -1145,3 +1145,7 @@ a.status_panel_info {
   opacity: 1;
   visibility: visible;
 }
+
+.election_map_display {
+  display:flex;
+}
