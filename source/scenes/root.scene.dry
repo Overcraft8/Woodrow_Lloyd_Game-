@@ -1206,19 +1206,40 @@ Q.district_proper_names = {
 Q.districts = {
     athabasca: {
         seats: 1,
-        demographics: {},
+        demographics: {
+            workers: 15,
+            old_middle: 12,
+            new_middle: 10,
+            unemployed: 20,
+            farmers: 3,
+            indigenous: 60
+        },
         results: { ccf: 684, liberal: 1076, pc: 909, other: 0 }
     },
 
     'cut_knife-lloydminster': {
         seats: 1,
-        demographics: {},
+        demographics: {
+            workers: 20,
+            old_middle: 12,
+            new_middle: 13,
+            unemployed: 10,
+            farmers: 3,
+            indigenous: 30
+        },
         results: { ccf: 2927, liberal: 1821, pc: 1617, other: 0 }
     },
 
     meadow_lake: {
         seats: 1,
-        demographics: {},
+        demographics: {
+            workers: 15,
+            old_middle: 12,
+            new_middle: 10,
+            unemployed: 20,
+            farmers: 3,
+            indigenous: 40
+        },
         results: { ccf: 2113, liberal: 3149, pc: 1014, other: 0 }
     },
 
@@ -1516,6 +1537,178 @@ Q.districts = {
         results: { ccf: 81168, liberal: 77802, pc: 54402, other: 0 }
     }
 };
+
+// Append this immediately after your Q.districts object.
+
+Q.demographic_profiles = {
+    // Grain-growing and mixed agricultural districts
+    grain: {
+        workers: 20,
+        old_middle: 15,
+        new_middle: 10,
+        unemployed: 8,
+        farmers: 42,
+        indigenous: 5
+    },
+
+    mixed_rural: {
+        workers: 24,
+        old_middle: 14,
+        new_middle: 12,
+        unemployed: 10,
+        farmers: 32,
+        indigenous: 8
+    },
+
+    // Northern and sparsely populated districts
+    northern: {
+        workers: 18,
+        old_middle: 12,
+        new_middle: 10,
+        unemployed: 20,
+        farmers: 8,
+        indigenous: 32
+    },
+
+    northern_resource: {
+        workers: 30,
+        old_middle: 10,
+        new_middle: 12,
+        unemployed: 15,
+        farmers: 8,
+        indigenous: 25
+    },
+
+    // Towns, resource centres and regional cities
+    small_town: {
+        workers: 30,
+        old_middle: 18,
+        new_middle: 18,
+        unemployed: 12,
+        farmers: 17,
+        indigenous: 5
+    },
+
+    resource_town: {
+        workers: 38,
+        old_middle: 12,
+        new_middle: 15,
+        unemployed: 15,
+        farmers: 10,
+        indigenous: 10
+    },
+
+    regional_city: {
+        workers: 35,
+        old_middle: 18,
+        new_middle: 22,
+        unemployed: 12,
+        farmers: 8,
+        indigenous: 5
+    },
+
+    // Larger urban centres
+    regina: {
+        workers: 38,
+        old_middle: 18,
+        new_middle: 25,
+        unemployed: 12,
+        farmers: 2,
+        indigenous: 5
+    },
+
+    moose_jaw: {
+        workers: 42,
+        old_middle: 16,
+        new_middle: 20,
+        unemployed: 12,
+        farmers: 5,
+        indigenous: 5
+    },
+
+    saskatoon: {
+        workers: 35,
+        old_middle: 18,
+        new_middle: 30,
+        unemployed: 12,
+        farmers: 2,
+        indigenous: 3
+    }
+};
+
+Q.district_demographic_assignments = {
+    // Northern Saskatchewan
+    redberry: "mixed_rural",
+    shellbrook: "mixed_rural",
+    the_battlefords: "regional_city",
+    turtleford: "mixed_rural",
+    cumberland: "northern",
+    kelsey: "northern_resource",
+    prince_albert: "regional_city",
+
+    // Central and north-central Saskatchewan
+    rosthern: "grain",
+    humboldt: "small_town",
+    kelvington: "grain",
+    kinistino: "grain",
+    "melfort-tisdale": "small_town",
+    nipawin: "small_town",
+    arm_river: "mixed_rural",
+    biggar: "grain",
+    hanley: "grain",
+    "kerrobert-kindersley": "grain",
+    rosetown: "grain",
+    watrous: "grain",
+    wilkie: "grain",
+
+    // Eastern Saskatchewan
+    canora: "mixed_rural",
+    last_mountain: "grain",
+    melville: "small_town",
+    pelly: "mixed_rural",
+    saltcoats: "mixed_rural",
+    touchwood: "mixed_rural",
+    wadena: "mixed_rural",
+    yorkton: "regional_city",
+
+    // Western and south-central Saskatchewan
+    elrose: "grain",
+    gravelbourg: "grain",
+    maple_creek: "small_town",
+    morse: "grain",
+    "notukeu-willow_bunch": "grain",
+    shaunavon: "small_town",
+    swift_current: "regional_city",
+
+    // Southeastern Saskatchewan
+    bengough: "grain",
+    cannington: "mixed_rural",
+    lumsden: "mixed_rural",
+    milestone: "grain",
+    moosomin: "small_town",
+    "qu'appelle_wolseley": "mixed_rural",
+    souris_estevan: "resource_town",
+    weyburn: "regional_city",
+
+    // Regina
+    regina_east: "regina",
+    regina_north: "regina",
+    regina_south: "regina",
+    regina_west: "regina",
+
+    // Other major urban centres
+    moose_jaw_city: "moose_jaw",
+    saskatoon_city: "saskatoon"
+};
+
+// Apply profiles without modifying the existing election results.
+Object.entries(Q.district_demographic_assignments).forEach(
+    ([district, profile]) => {
+        Q.districts[district].demographics = {
+            ...Q.demographic_profiles[profile]
+        };
+    }
+);
 
 
 // North ridings being Athabasca, Turtleford, Meadow Lake, and Tisdale?
