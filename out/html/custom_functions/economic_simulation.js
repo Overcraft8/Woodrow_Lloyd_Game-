@@ -190,6 +190,25 @@ Q.current_region_id = region_id;
     console.log("eco-sim");
 };
 
+window.election_results_display = function(region_id, path) {
+    var div = document.createElement('div');
+
+    div.textContent = region_id;
+
+    var rect = path.getBoundingClientRect();
+
+    div.style.position = 'fixed';
+    div.style.left = rect.left + rect.width / 2 + 'px';
+    div.style.top = (rect.top - 30) + 'px';
+    div.style.transform = 'translateX(-50%)';
+    div.style.pointerEvents = 'none';
+    div.style.zIndex = '1000';
+
+    return div;
+};
+
+
+
 
 window.crown_corps_profit = function(corporation) { 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;

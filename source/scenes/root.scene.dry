@@ -813,7 +813,7 @@ Q.districts = {
 };
 
 */ 
-
+/* 
 Q.districts = {
     // --------------------------------------------------
     // Regina — 2 seats
@@ -1138,6 +1138,323 @@ Q.districts = {
         }
     }
 };
+*/
+
+
+Q.districts = {
+    athabasca: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 684, liberal: 1076, pc: 909, other: 0 }
+    },
+
+    'cut_knife-lloydminster': {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2927, liberal: 1821, pc: 1617, other: 0 }
+    },
+
+    meadow_lake: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2113, liberal: 3149, pc: 1014, other: 0 }
+    },
+
+    redberry: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2200, liberal: 1993, pc: 1238, other: 0 }
+    },
+
+    rosthern: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 1949, liberal: 2873, pc: 0, other: 1239 }
+    },
+
+    shellbrook: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2259, liberal: 2427, pc: 1701, other: 0 }
+    },
+
+    the_battlefords: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 4645, liberal: 4242, pc: 0, other: 0 }
+    },
+
+    turtleford: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2221, liberal: 2123, pc: 1502, other: 0 }
+    },
+
+    cumberland: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2135, liberal: 1630, pc: 963, other: 0 }
+    },
+
+    humboldt: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3030, liberal: 4226, pc: 1244, other: 0 }
+    },
+
+    kelsey: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 5283, liberal: 2269, pc: 703, other: 0 }
+    },
+
+    kelvington: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2398, liberal: 2888, pc: 1341, other: 0 }
+    },
+
+    kinistino: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3334, liberal: 3125, pc: 0, other: 0 }
+    },
+
+    'melfort-tisdale': {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3471, liberal: 3056, pc: 2094, other: 0 }
+    },
+
+    nipawin: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2440, liberal: 2652, pc: 1942, other: 0 }
+    },
+
+    prince_albert: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 4946, liberal: 5024, pc: 3828, other: 0 }
+    },
+
+    arm_river: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 1550, liberal: 2020, pc: 2326, other: 0 }
+    },
+
+    biggar: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2875, liberal: 1992, pc: 1120, other: 0 }
+    },
+
+    hanley: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 4608, liberal: 3864, pc: 1735, other: 0 }
+    },
+
+    'kerrobert-kindersley': {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2937, liberal: 3799, pc: 0, other: 0 }
+    },
+
+    rosetown: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2367, liberal: 2573, pc: 1396, other: 0 }
+    },
+
+    watrous: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2725, liberal: 2602, pc: 0, other: 0 }
+    },
+
+    wilkie: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2162, liberal: 3593, pc: 1649, other: 0 }
+    },
+
+    canora: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3348, liberal: 3391, pc: 0, other: 0 }
+    },
+
+    last_mountain: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2799, liberal: 2857, pc: 0, other: 1382 }
+    },
+
+    melville: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3229, liberal: 3485, pc: 1627, other: 0 }
+    },
+
+    pelly: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2705, liberal: 2669, pc: 1212, other: 0 }
+    },
+
+    saltcoats: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2275, liberal: 3260, pc: 1537, other: 0 }
+    },
+
+    touchwood: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2566, liberal: 2692, pc: 1320, other: 0 }
+    },
+
+    wadena: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3295, liberal: 2580, pc: 1405, other: 0 }
+    },
+
+    yorkton: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3494, liberal: 4337, pc: 1841, other: 0 }
+    },
+
+    elrose: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3263, liberal: 3317, pc: 0, other: 0 }
+    },
+
+    gravelbourg: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2448, liberal: 2999, pc: 0, other: 0 }
+    },
+
+    maple_creek: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2424, liberal: 2977, pc: 1389, other: 0 }
+    },
+
+    morse: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2952, liberal: 3188, pc: 0, other: 0 }
+    },
+
+    'notukeu-willow_bunch': {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2193, liberal: 2660, pc: 946, other: 0 }
+    },
+
+    shaunavon: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2545, liberal: 2955, pc: 1225, other: 0 }
+    },
+
+    swift_current: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 5238, liberal: 4647, pc: 0, other: 0 }
+    },
+
+    bengough: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2311, liberal: 2613, pc: 1192, other: 0 }
+    },
+
+    cannington: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2489, liberal: 3852, pc: 1917, other: 0 }
+    },
+
+    lumsden: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2068, liberal: 2469, pc: 1614, other: 0 }
+    },
+
+    milestone: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 1972, liberal: 2568, pc: 1023, other: 0 }
+    },
+
+    moosomin: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3102, liberal: 4523, pc: 0, other: 0 }
+    },
+
+    "qu'appelle_wolseley": {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 2188, liberal: 3525, pc: 2164, other: 0 }
+    },
+
+    souris_estevan: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 4040, liberal: 6220, pc: 0, other: 0 }
+    },
+
+    weyburn: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 4453, liberal: 4347, pc: 1234, other: 0 }
+    },
+
+    regina_east: {
+        seats: 2,
+        demographics: {},
+        results: { ccf: 17348, liberal: 16268, pc: 4699, other: 0 }
+    },
+
+    regina_north: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 4722, liberal: 3867, pc: 0, other: 68 }
+    },
+
+    regina_south: {
+        seats: 1,
+        demographics: {},
+        results: { ccf: 3440, liberal: 7788, pc: 0, other: 0 }
+    },
+
+    regina_west: {
+        seats: 2,
+        demographics: {},
+        results: { ccf: 17489, liberal: 14751, pc: 4495, other: 0 }
+    },
+
+    moose_jaw_city: {
+        seats: 2,
+        demographics: {},
+        results: { ccf: 15299, liberal: 5455, pc: 10812, other: 0 }
+    },
+
+    saskatoon_city: {
+        seats: 5,
+        demographics: {},
+        results: { ccf: 81168, liberal: 77802, pc: 54402, other: 0 }
+    }
+};
+
 
 // North ridings being Athabasca, Turtleford, Meadow Lake, and Tisdale?
 
