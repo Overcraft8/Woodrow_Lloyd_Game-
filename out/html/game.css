@@ -1065,10 +1065,6 @@ a.status_panel_info {
   text-align: center;
 }
 
-.district { fill: #d6ab46; stroke: #000000; stroke-width: 2px; }
-.district:hover { fill: #e1a31e; opacity: 0.8; cursor: pointer; }
-.district:active { fill: #e1a31e; opacity: 0.8; cursor: pointer; }
-
 
 .project_container {
   width: 7em;
@@ -1146,6 +1142,13 @@ a.status_panel_info {
   visibility: visible;
 }
 
-.election_map_display {
-  display:flex;
+.election_results_display {
+  background-color: var(--content-bg-color);
+  padding: 6px 10px;
+  border: black solid 1px;
+  font-size: 12px;
 }
+
+.district { fill: #5d5950; stroke: #000000; stroke-width: 2px; }
+.district:hover { fill: #e1a31e; opacity: 0.8; cursor: pointer; }
+.district:active { fill: #e1a31e; opacity: 0.8; cursor: pointer; }

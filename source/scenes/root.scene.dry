@@ -1140,6 +1140,68 @@ Q.districts = {
 };
 */
 
+Q.district_proper_names = {
+    'athabasca': 'Athabasca',
+    'cut_knife-lloydminster': 'Cut Knife-Lloydminster',
+    'meadow_lake': 'Meadow Lake',
+    'redberry': 'Redberry',
+    'rosthern': 'Rosthern',
+    'shellbrook': 'Shellbrook',
+    'the_battlefords': 'The Battlefords',
+    'turtleford': 'Turtleford',
+
+    'cumberland': 'Cumberland',
+    'humboldt': 'Humboldt',
+    'kelsey': 'Kelsey',
+    'kelvington': 'Kelvington',
+    'kinistino': 'Kinistino',
+    'melfort-tisdale': 'Melfort-Tisdale',
+    'nipawin': 'Nipawin',
+    'prince_albert': 'Prince Albert',
+
+    'arm_river': 'Arm River',
+    'biggar': 'Biggar',
+    'hanley': 'Hanley',
+    'kerrobert-kindersley': 'Kerrobert-Kindersley',
+    'rosetown': 'Rosetown',
+    'watrous': 'Watrous',
+    'wilkie': 'Wilkie',
+
+    'canora': 'Canora',
+    'last_mountain': 'Last Mountain',
+    'melville': 'Melville',
+    'pelly': 'Pelly',
+    'saltcoats': 'Saltcoats',
+    'touchwood': 'Touchwood',
+    'wadena': 'Wadena',
+    'yorkton': 'Yorkton',
+
+    'elrose': 'Elrose',
+    'gravelbourg': 'Gravelbourg',
+    'maple_creek': 'Maple Creek',
+    'morse': 'Morse',
+    'notukeu-willow_bunch': 'Notukeu-Willow Bunch',
+    'shaunavon': 'Shaunavon',
+    'swift_current': 'Swift Current',
+
+    'bengough': 'Bengough',
+    'cannington': 'Cannington',
+    'lumsden': 'Lumsden',
+    'milestone': 'Milestone',
+    'moosomin': 'Moosomin',
+    "qu'appelle_wolseley": "Qu'Appelle-Wolseley",
+    'souris_estevan': 'Souris-Estevan',
+    'weyburn': 'Weyburn',
+
+    'regina_east': 'Regina East',
+    'regina_north': 'Regina North',
+    'regina_south': 'Regina South',
+    'regina_west': 'Regina West',
+
+    'moose_jaw_city': 'Moose Jaw City',
+    'saskatoon_city': 'Saskatoon City'
+};
+
 
 Q.districts = {
     athabasca: {

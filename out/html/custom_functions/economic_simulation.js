@@ -191,20 +191,23 @@ Q.current_region_id = region_id;
 };
 
 window.election_results_display = function(region_id, path) {
+
+    var Q = window.dendryUI?.dendryEngine?.state?.qualities;
     document.getElementById('region-info-label')?.remove();
 
     var div = document.createElement('div');
     div.id = 'region-info-label';
-    div.textContent = region_id;
+    div.textContent = Q.district_proper_names[region_id];
 
     var rect = path.getBoundingClientRect();
 
-    div.style.position = 'fixed';
-    div.style.left = (rect.left + rect.width / 2) + 'px';
-    div.style.top = (rect.top - 30) + 'px';
+    div.style.position = 'absolute';
+    div.style.left = (rect.left + rect.width / 2 + window.scrollX) + 'px';
+    div.style.top = (rect.top - 30 + window.scrollY) + 'px';
     div.style.transform = 'translateX(-50%)';
     div.style.pointerEvents = 'none';
     div.style.zIndex = '1000';
+
     div.classList.add('election_results_display');
 
     return div;
