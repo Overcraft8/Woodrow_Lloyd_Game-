@@ -24,125 +24,59 @@ The Legislative elections are to be held now.
 @election_algorithm_sk
 on-arrival: {!
 
-
-// Lots of this election code taken from the Beeshana Kelaya mod...
 // Now also ai
 
 Q.district_results_legislative = [];
 Q.use_decimals = 1;
 
-// ----------------------------------------------
-// save old results
-// ----------------------------------------------
-
 for (var party of Q.parties) {
-    Q["old_" + party + "_seats"] = Q[party + "_seats"] || 0;
-    Q["old_" + party + "_polls"] = Q[party + "_polls"] || 0;
-
+    Q["old_" + party + "_seats"] = Q[party + "_seats"];
+    Q["old_" + party + "_polls"] = Q[party + "_polls"];
     Q[party + "_seats"] = 0;
 }
 
-
-// ----------------------------------------------
-// district results
-// ----------------------------------------------
+Q.district_results_legislative = [];
 
 for (var d of Object.keys(Q.districts)) {
 
-    var district = Q.districts[d];
-    var seats = district.seats;
+    var district_seats = Q.districts[d].seats;
 
-    var demographics = district.demographics || {};
-
+    var winner_party = 'N/A';
+    var winning_result = 0;
     var district_results = {};
-    var winner_party = null;
-    var winning_result = -1;
 
-    // Calculate total demographic weight.
-    var total_demographics = 0;
-
-    for (var c of Q.classes) {
-        total_demographics += Math.max(
-            0,
-            Number(demographics[c]) || 0
-        );
-    }
-
-    // ------------------------------------------
-    // party district support
-    // ------------------------------------------
-
+    // party votes in each district
     for (var p of Q.parties) {
 
-        var result = 0;
+        Q[d + '_result_' + p] = 0;
 
         for (var c of Q.classes) {
-
-            var demographic_weight =
-                total_demographics > 0
-                    ? Math.max(0, Number(demographics[c]) || 0) /
-                      total_demographics
-                    : 0;
-
-            // Normalize
-            var class_total = 0;
-
-            for (var party of Q.parties) {
-                class_total += Math.max(
-                    0,
-                    Number(Q[c + "_" + party]) || 0
-                );
-            }
-
-            var class_preference =
-                class_total > 0
-                    ? Math.max(0, Number(Q[c + "_" + p]) || 0) /
-                      class_total
-                    : 0;
-
-            result += demographic_weight * class_preference;
+            Q[d + '_result_' + p] +=
+                (Q.districts[d].demographics[c] / 100) *
+                Q[c + '_' + p];
         }
 
-        // Store estimated district vote share.
-        Q[d + "_result_" + p] = result * 100;
         district_results[p] = 0;
 
-        // get winning party
-        if (result > winning_result) {
-            winning_result = result;
+        if (Q[d + '_result_' + p] > winning_result) {
+            winning_result = Q[d + '_result_' + p];
             winner_party = p;
         }
     }
 
-    // ------------------------------------------
-    // seats
-    // ------------------------------------------
-
-    if (winner_party !== null && winning_result > 0) {
-
-        // Single-member FPTP: winner receives one seat.
-        // Multi-member block voting: winner receives all seats.
-        Q[winner_party + "_seats"] += seats;
-
-        district_results[winner_party] = seats;
+    // all seats go to winning party
+    if (winner_party !== 'N/A') {
+        Q[winner_party + '_seats'] += district_seats;
+        district_results[winner_party] = district_seats;
     }
 
-    // ------------------------------------------
-    // saving district results
-    // ------------------------------------------
-
-    Q[d + "_winner"] = winner_party;
-
-    Q[d + "_seats"] = seats;
+    Q[d + '_winner'] = winner_party;
 
     Q.district_results_legislative.push({
         name: d,
-        seats: seats,
+        seats: district_seats,
         results: district_results,
-        winner: winner_party,
-        electoral_system: seats === 1
-            ? "FPTP"
-            : "Plurality block"
+        winner: winner_party
     });
 }
 
