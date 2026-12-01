@@ -1541,13 +1541,21 @@ Q.districts = {
 // Append this immediately after your Q.districts object.
 
 Q.demographic_profiles = {
-    // Grain-growing and mixed agricultural districts
-    grain: {
+    farms: {
         workers: 20,
         old_middle: 15,
         new_middle: 10,
         unemployed: 8,
         farmers: 42,
+        indigenous: 5
+    },
+
+    farms2: {
+        workers: 18,
+        old_middle: 11,
+        new_middle: 10,
+        unemployed: 6,
+        farmers: 50,
         indigenous: 5
     },
 
@@ -1560,7 +1568,6 @@ Q.demographic_profiles = {
         indigenous: 8
     },
 
-    // Northern and sparsely populated districts
     northern: {
         workers: 18,
         old_middle: 12,
@@ -1579,7 +1586,6 @@ Q.demographic_profiles = {
         indigenous: 25
     },
 
-    // Towns, resource centres and regional cities
     small_town: {
         workers: 30,
         old_middle: 18,
@@ -1607,7 +1613,6 @@ Q.demographic_profiles = {
         indigenous: 5
     },
 
-    // Larger urban centres
     regina: {
         workers: 38,
         old_middle: 18,
@@ -1637,7 +1642,7 @@ Q.demographic_profiles = {
 };
 
 Q.district_demographic_assignments = {
-    // Northern Saskatchewan
+    // North
     redberry: "mixed_rural",
     shellbrook: "mixed_rural",
     the_battlefords: "regional_city",
@@ -1646,24 +1651,24 @@ Q.district_demographic_assignments = {
     kelsey: "northern_resource",
     prince_albert: "regional_city",
 
-    // Central and north-central Saskatchewan
-    rosthern: "grain",
+    // Central and north-central
+    rosthern: "farms",
     humboldt: "small_town",
-    kelvington: "grain",
-    kinistino: "grain",
+    kelvington: "farms",
+    kinistino: "farms2",
     "melfort-tisdale": "small_town",
     nipawin: "small_town",
     arm_river: "mixed_rural",
-    biggar: "grain",
-    hanley: "grain",
-    "kerrobert-kindersley": "grain",
-    rosetown: "grain",
-    watrous: "grain",
-    wilkie: "grain",
+    biggar: "farms2",
+    hanley: "farms",
+    "kerrobert-kindersley": "farms2",
+    rosetown: "farms",
+    watrous: "farms",
+    wilkie: "farms2",
 
-    // Eastern Saskatchewan
+    // East
     canora: "mixed_rural",
-    last_mountain: "grain",
+    last_mountain: "farms",
     melville: "small_town",
     pelly: "mixed_rural",
     saltcoats: "mixed_rural",
@@ -1671,20 +1676,20 @@ Q.district_demographic_assignments = {
     wadena: "mixed_rural",
     yorkton: "regional_city",
 
-    // Western and south-central Saskatchewan
-    elrose: "grain",
-    gravelbourg: "grain",
+    // Western and south-central
+    elrose: "farms",
+    gravelbourg: "farms2",
     maple_creek: "small_town",
-    morse: "grain",
-    "notukeu-willow_bunch": "grain",
+    morse: "farms",
+    "notukeu-willow_bunch": "farms2",
     shaunavon: "small_town",
     swift_current: "regional_city",
 
-    // Southeastern Saskatchewan
-    bengough: "grain",
+    // Southeast
+    bengough: "farms",
     cannington: "mixed_rural",
     lumsden: "mixed_rural",
-    milestone: "grain",
+    milestone: "farms",
     moosomin: "small_town",
     "qu'appelle_wolseley": "mixed_rural",
     souris_estevan: "resource_town",
@@ -1696,12 +1701,10 @@ Q.district_demographic_assignments = {
     regina_south: "regina",
     regina_west: "regina",
 
-    // Other major urban centres
     moose_jaw_city: "moose_jaw",
     saskatoon_city: "saskatoon"
 };
 
-// Apply profiles without modifying the existing election results.
 Object.entries(Q.district_demographic_assignments).forEach(
     ([district, profile]) => {
         Q.districts[district].demographics = {

@@ -1149,3 +1149,567 @@ view-if: rcmp_minister_party = party_names.ccf
 on-arrival: rcmp_minister_party = "I"; rcmp_minister = "Groener"; leverage += 15;
 tags: drop_mins_1928
 go-to: ministries
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Election calculation: First-past-the-post single-member districts
+// and plurality block voting in multi-member districts.
+// Demographic weighting, party preference normalization, RCR candidate
+// availability, and the existing quality names are retained.
+
+Q.district_results_legislative = [];
+Q.use_decimals = 1;
+
+// ----------------------------------------------
+// SAVE PREVIOUS RESULTS
+// ----------------------------------------------
+
+for (var party of Q.parties) {
+    Q["old_" + party + "_seats"] = Q[party + "_seats"];
+    Q["old_" + party + "_polls"] = Q[party + "_polls"];
+}
+
+
+// ----------------------------------------------
+// BUILD ELECTION GROUPS
+// A top-level district can either be a single group or
+// contain multiple nested constituencies.
+// ----------------------------------------------
+
+var electionGroups = [];
+var groupsByRegion = {};
+
+function getElectoralSystem(seats, groupData, regionData) {
+    // The requested model uses FPTP for one-seat districts and
+    // plurality block voting for districts returning multiple members.
+    // The seat count determines the method to prevent an invalid
+    // multi-member FPTP district.
+    return seats === 1 ? "fptp" : "block";
+}
+
+for (var regionName in Q.districts) {
+    var regionData = Q.districts[regionName];
+    groupsByRegion[regionName] = [];
+
+    var baseline = regionData.demographics || regionData;
+    var constituencies = regionData.constituencies || {};
+    var constituencyNames = Object.keys(constituencies);
+
+    if (constituencyNames.length > 0) {
+        for (var constituencyName of constituencyNames) {
+            var constituency = constituencies[constituencyName];
+            var seats = Math.max(0, Math.floor(Number(constituency.seats) || 0));
+            if (seats <= 0) continue;
+
+            var demographics = {};
+            var adjustments = constituency.adjustments || {};
+
+            for (var c of Q.classes) {
+                demographics[c] =
+                    (Number(baseline[c]) || 0) +
+                    (Number(adjustments[c]) || 0);
+            }
+
+            var group = {
+                region: regionName,
+                name: constituencyName,
+                key: constituencyName,
+                id: regionName + "::" + constituencyName,
+                seats: seats,
+                electoral_system: getElectoralSystem(seats, constituency, regionData),
+                demographics: demographics,
+                results: {}
+            };
+
+            electionGroups.push(group);
+            groupsByRegion[regionName].push(group);
+        }
+    } else {
+        var seats = Math.max(0, Math.floor(Number(regionData.seats) || 0));
+        if (seats <= 0) continue;
+
+        var demographics = {};
+        for (var c of Q.classes) {
+            demographics[c] = Number(baseline[c]) || 0;
+        }
+
+        var group = {
+            region: regionName,
+            name: regionName,
+            key: regionName,
+            id: regionName,
+            seats: seats,
+            electoral_system: getElectoralSystem(seats, regionData, regionData),
+            demographics: demographics,
+            results: {}
+        };
+
+        electionGroups.push(group);
+        groupsByRegion[regionName].push(group);
+    }
+}
+
+
+// ----------------------------------------------
+// CLASS POPULATION CALCULATIONS
+// Weight demographic profiles by represented seats.
+// ----------------------------------------------
+
+Q.total_population = 0;
+
+for (var c of Q.classes) {
+    Q[c + "_total_population"] = 0;
+}
+
+for (var group of electionGroups) {
+    for (var c of Q.classes) {
+        Q[c + "_total_population"] +=
+            group.demographics[c] * group.seats;
+    }
+}
+
+for (var c of Q.classes) {
+    Q.total_population += Q[c + "_total_population"];
+}
+
+for (var c of Q.classes) {
+    Q[c + "_population_percent"] =
+        Q.total_population > 0
+            ? 100 * Q[c + "_total_population"] / Q.total_population
+            : 0;
+
+    console.log(c + " population percent: " + Q[c + "_population_percent"]);
+}
+
+
+// ----------------------------------------------
+// NORMALIZE CLASS VOTING SHARES
+// ----------------------------------------------
+
+for (var c of Q.classes) {
+    var class_polls = 0;
+
+    for (var party of Q.parties) {
+        var preference = Number(Q[c + "_" + party]) || 0;
+        if (preference < 0) preference = 0;
+        Q[c + "_" + party] = preference;
+        class_polls += preference;
+    }
+
+    for (var party of Q.parties) {
+        Q[c + "_" + party + "_normalized"] =
+            class_polls > 0
+                ? (Number(Q[c + "_" + party]) || 0) / class_polls
+                : 0;
+    }
+}
+
+
+// ----------------------------------------------
+// RESET ELECTION COUNTS
+// ----------------------------------------------
+
+for (var party of Q.parties) {
+    Q[party + "_seats"] = 0;
+    Q[party + "_contests"] = 0;
+    Q[party + "_raw_polls"] = 0;
+    Q[party + "_contested_votes"] = 0;
+    Q[party + "_national_votes"] = 0;
+}
+
+Q._total_votes_all_seats = 0;
+
+for (var regionName in Q.districts) {
+    var regionSeats = (groupsByRegion[regionName] || []).reduce(
+        function(total, group) {
+            return total + group.seats;
+        },
+        0
+    );
+
+    Q[regionName + "_district_seats"] = regionSeats;
+
+    for (var party of Q.parties) {
+        Q[regionName + "_" + party + "_seats"] = 0;
+        Q[regionName + "_" + party + "_contested"] = 0;
+    }
+}
+
+
+// ----------------------------------------------
+// DISTRIBUTE CANDIDATE AVAILABILITY (RCR)
+//
+// RCR is the proportion of seats a party intends to contest.
+// Apportion candidates across ALL election groups by largest
+// remainder. This is important for single-member districts:
+// an RCR of 0.7 should mean roughly 70% of districts are contested,
+// not zero candidates in every district because floor(1 * 0.7) = 0.
+//
+// Ties are broken with a stable hash so candidate placement is
+// repeatable without always favouring alphabetically early districts.
+// ----------------------------------------------
+
+var groupCaps = {};
+for (var group of electionGroups) {
+    groupCaps[group.id] = {};
+}
+
+function stableHash(value) {
+    var hash = 2166136261;
+    var str = String(value);
+
+    for (var i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+
+    return hash >>> 0;
+}
+
+for (var party of Q.parties) {
+    var plan = [];
+    var totalQuota = 0;
+    var assigned = 0;
+
+    for (var group of electionGroups) {
+        var rawRCR = Q[group.region + "_" + party + "_rcr"] !== undefined
+            ? Number(Q[group.region + "_" + party + "_rcr"])
+            : 1;
+
+        if (!Number.isFinite(rawRCR)) rawRCR = 1;
+        var rcr = Math.max(0, Math.min(1, rawRCR));
+
+        var quota = group.seats * rcr;
+        var floorQuota = Math.min(group.seats, Math.floor(quota));
+
+        plan.push({
+            group: group,
+            contested: floorQuota,
+            remainder: quota - floorQuota,
+            tieBreak: stableHash(party + "|" + group.id)
+        });
+
+        totalQuota += quota;
+        assigned += floorQuota;
+    }
+
+    // Round the province-wide candidate target to the nearest whole number.
+    var targetContests = Math.round(totalQuota);
+    var remaining = Math.max(0, targetContests - assigned);
+
+    var ranked = plan.slice().sort(function(a, b) {
+        return (b.remainder - a.remainder) || (a.tieBreak - b.tieBreak);
+    });
+
+    for (var i = 0; i < ranked.length && remaining > 0; i++) {
+        if (ranked[i].contested < ranked[i].group.seats) {
+            ranked[i].contested++;
+            remaining--;
+        }
+    }
+
+    // Save candidate caps and per-region contested-candidate totals.
+    for (var entry of plan) {
+        groupCaps[entry.group.id][party] = entry.contested;
+        Q[entry.group.key + "_" + party + "_candidate_cap"] = entry.contested;
+        Q[entry.group.region + "_" + party + "_contested"] += entry.contested;
+        Q[party + "_contests"] += entry.contested;
+    }
+}
+
+
+// ----------------------------------------------
+// PLURALITY SEAT ALLOCATION
+//
+// Single-member FPTP:
+//   The highest-polling party with a candidate wins the one seat.
+//
+// Multi-member plurality block:
+//   Each candidate on a party slate is treated as receiving that
+//   party's district support. The highest-support party wins as many
+//   seats as it has candidates; if it has fewer candidates than seats,
+//   the next-highest party's candidates fill the remaining seats, and
+//   so on. A full winning slate can therefore win every seat.
+//
+// This is a party-level approximation of candidate-level block voting.
+// ----------------------------------------------
+
+function allocatePluralitySeats(votes, totalSeats, candidateCaps, parties, electoralSystem) {
+    var seats = {};
+    var partyOrder = {};
+
+    for (var i = 0; i < parties.length; i++) {
+        seats[parties[i]] = 0;
+        partyOrder[parties[i]] = i;
+    }
+
+    var eligible = parties.filter(function(party) {
+        return (Number(candidateCaps[party]) || 0) > 0 &&
+               (Number(votes[party]) || 0) > 0;
+    });
+
+    eligible.sort(function(a, b) {
+        return (Number(votes[b]) - Number(votes[a])) ||
+               (partyOrder[a] - partyOrder[b]);
+    });
+
+    if (totalSeats <= 0 || eligible.length === 0) {
+        return seats;
+    }
+
+    // A one-seat district is always first-past-the-post.
+    if (electoralSystem === "fptp" || totalSeats === 1) {
+        seats[eligible[0]] = 1;
+        return seats;
+    }
+
+    // Multi-member plurality block voting.
+    var seatsRemaining = totalSeats;
+
+    for (var party of eligible) {
+        if (seatsRemaining <= 0) break;
+
+        var availableCandidates = Math.max(
+            0,
+            Math.floor(Number(candidateCaps[party]) || 0)
+        );
+
+        var won = Math.min(availableCandidates, seatsRemaining);
+        seats[party] = won;
+        seatsRemaining -= won;
+    }
+
+    return seats;
+}
+
+
+// ----------------------------------------------
+// CALCULATE EACH ELECTION GROUP
+// ----------------------------------------------
+
+for (var group of electionGroups) {
+    var d = group.key;
+    var districtSeats = group.seats;
+
+    Q[d + "_district_seats"] = districtSeats;
+
+    var districtPartySupport = {};
+    var maxSeatsParty = {};
+
+    for (var party of Q.parties) {
+        var baseSupport = 0;
+
+        for (var c of Q.classes) {
+            var classShare = Number(group.demographics[c]) || 0;
+            var normalizedPreference = Number(Q[c + "_" + party + "_normalized"]) || 0;
+
+            baseSupport += classShare * normalizedPreference;
+        }
+
+        var maxCandidates = groupCaps[group.id][party] || 0;
+        maxSeatsParty[party] = maxCandidates;
+
+        Q[d + "_" + party + "_base_support"] = baseSupport;
+
+        // Candidate votes contribute to the estimated overall vote total.
+        // In a block district, a full slate contributes one candidate-vote
+        // per seat, consistent with voters having multiple votes.
+        var rawSupport = baseSupport * maxCandidates;
+
+        Q[d + "_" + party + "_raw_support"] = rawSupport;
+        Q[party + "_raw_polls"] += rawSupport;
+        Q[party + "_contested_votes"] += rawSupport;
+        Q[party + "_national_votes"] += rawSupport;
+        Q._total_votes_all_seats += rawSupport;
+
+        // Retain the existing squared-support calculation for display
+        // and aggregate support qualities. Squaring does not change
+        // which party has the highest support in an individual district.
+        districtPartySupport[party] = baseSupport * baseSupport;
+    }
+
+    Q[d + "_party_support"] = districtPartySupport;
+
+    var totalDistrictSupport = Object.values(districtPartySupport).reduce(
+        function(a, b) {
+            return a + b;
+        },
+        0
+    );
+
+    var districtPolls = {};
+    for (var party of Q.parties) {
+        districtPolls[party] = totalDistrictSupport > 0
+            ? districtPartySupport[party] / totalDistrictSupport
+            : 0;
+    }
+
+    var result = allocatePluralitySeats(
+        districtPolls,
+        districtSeats,
+        maxSeatsParty,
+        Q.parties,
+        group.electoral_system
+    );
+
+    // Store group results and aggregate into parent-region totals.
+    for (var party of Q.parties) {
+        var won = result[party] || 0;
+
+        Q[d + "_" + party + "_seats"] = won;
+        group.results[party] = won;
+
+        Q[party + "_seats"] += won;
+
+        if (group.key !== group.region) {
+            Q[group.region + "_" + party + "_seats"] += won;
+        } else {
+            Q[group.region + "_" + party + "_seats"] = won;
+        }
+    }
+}
+
+
+// ----------------------------------------------
+// BUILD REGIONAL RESULTS
+// Preserve the existing name / seats / results interface
+// and include each group's electoral system.
+// ----------------------------------------------
+
+for (var regionName in Q.districts) {
+    var regionGroups = groupsByRegion[regionName] || [];
+
+    var regionSeats = regionGroups.reduce(function(total, group) {
+        return total + group.seats;
+    }, 0);
+
+    var regionResults = {};
+    var groupResults = [];
+
+    for (var party of Q.parties) {
+        regionResults[party] = Q[regionName + "_" + party + "_seats"] || 0;
+    }
+
+    for (var group of regionGroups) {
+        groupResults.push({
+            name: group.name,
+            seats: group.seats,
+            electoral_system: group.electoral_system,
+            results: group.results
+        });
+    }
+
+    var regionSystem = regionGroups.length === 1
+        ? regionGroups[0].electoral_system
+        : "multiple";
+
+    Q.district_results_legislative.push({
+        name: regionName,
+        seats: regionSeats,
+        electoral_system: regionSystem,
+        results: regionResults,
+        constituencies: groupResults
+    });
+}
+
+console.log(Q.district_results_legislative);
+
+
+// ----------------------------------------------
+// CALCULATE SQUARED-SUPPORT SHARE
+// Weight each group by its number of seats.
+// ----------------------------------------------
+
+var totalSupport = 0;
+
+for (var group of electionGroups) {
+    var weights = Q[group.key + "_party_support"] || {};
+    var groupSupport = Object.values(weights).reduce(function(a, b) {
+        return a + b;
+    }, 0);
+
+    totalSupport += groupSupport * group.seats;
+}
+
+for (var party of Q.parties) {
+    var partySupport = 0;
+
+    for (var group of electionGroups) {
+        var weights = Q[group.key + "_party_support"] || {};
+        partySupport += (weights[party] || 0) * group.seats;
+    }
+
+    Q[party + "_r"] = totalSupport > 0
+        ? Math.round((partySupport / totalSupport) * 1000) / 10
+        : 0;
+
+    Q[party + "_r_disp"] = Q[party + "_r"].toFixed(1);
+}
+
+
+// ----------------------------------------------
+// CALCULATE ESTIMATED VOTE SHARE
+// Weighted by the number of candidates fielded.
+// In multi-member block districts, this counts candidate-votes.
+// ----------------------------------------------
+
+var totalPolls = 0;
+for (var party of Q.parties) {
+    totalPolls += Q[party + "_raw_polls"];
+}
+
+for (var party of Q.parties) {
+    Q[party + "_polls"] = totalPolls > 0
+        ? Math.round((Q[party + "_raw_polls"] / totalPolls) * 1000) / 10
+        : 0;
+
+    // Retain the existing quality name for compatibility with your UI.
+    Q[party + "vote_change"] =
+        Q[party + "_polls"] - (Q["old_" + party + "_polls"] || 0);
+}
+
+console.log("Vote shares (party_polls):");
+for (var party of Q.parties) {
+    console.log(party, Q[party + "_polls"]);
+}
