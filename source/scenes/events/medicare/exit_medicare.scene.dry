@@ -28,4 +28,4 @@ on-arrival: {!
     right_sidebar_tabs.style.display = '';
     window.ChangeTab('right', 'status_right.important_matters', 'none');
 !}
-go-to: prevScene
+go-to: post_event.events_choice if has_event = 1; main if has_event = 0 and difficulty >= 0 and not special_mode; main.main_easy if has_event = 0 and difficulty < 0 and not special_mode; main.special_scene_navigation if special_mode and has_event = 0

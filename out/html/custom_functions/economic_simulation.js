@@ -193,165 +193,84 @@ Q.current_region_id = region_id;
 window.election_results_display = function(region_id, path) {
 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
-    if (!Q) return document.createElement('div');
-
-    document.getElementById('region-info-label')?.remove();
-
-    var div = document.createElement('div');
-    div.id = 'region-info-label';
-
-    // --------------------------------
-    // name
-    // --------------------------------
-
-    var heading = document.createElement('div');
-    heading.className = 'election-results-heading';
-    heading.textContent =
-        Q.district_proper_names?.[region_id] || region_id;
-
-    div.appendChild(heading);
-
-    // --------------------------------
-    // get district result
-    // --------------------------------
+    if (!Q) return '';
 
     var district = (Q.district_results_legislative || []).find(
-        function(item) {
-            return item.name === region_id;
-        }
+        item => item.name === region_id
     );
 
     if (!district) {
         for (var region of Q.district_results_legislative || []) {
             district = (region.constituencies || []).find(
-                function(item) {
-                    return item.name === region_id;
-                }
+                item => item.name === region_id
             );
-
             if (district) break;
         }
     }
 
-    if (district) {
-
-        var results = district.results || {};
-        var totalSeats = Number(district.seats) || 0;
-
-        // --------------------------------
-        // table
-        // --------------------------------
-
-        var table = document.createElement('table');
-        table.className = 'district-results-table';
-
-        var thead = document.createElement('thead');
-        var headerRow = document.createElement('tr');
-
-        ['Party', 'Seats', 'Result'].forEach(function(label) {
-            var th = document.createElement('th');
-            th.textContent = label;
-            headerRow.appendChild(th);
-        });
-
-        thead.appendChild(headerRow);
-        table.appendChild(thead);
-
-        var tbody = document.createElement('tbody');
-
-        // Sort parties by seats won.
-        var parties = (Q.parties || []).map(function(party) {
-            return {
-                id: party,
-                name: (Q.party_names && Q.party_names[party]) ||
-                      Q[party + '_name'] ||
-                      party,
-                seats: Number(results[party]) || 0
-            };
-        });
-
-        parties.sort(function(a, b) {
-            return b.seats - a.seats;
-        });
-
-        parties.forEach(function(party) {
-
-            var row = document.createElement('tr');
-
-            if (party.seats > 0) {
-                row.classList.add('district-party-elected');
-            }
-
-            var nameCell = document.createElement('td');
-            nameCell.textContent = party.name;
-
-            var seatsCell = document.createElement('td');
-            seatsCell.textContent = party.seats;
-
-            var resultCell = document.createElement('td');
-            resultCell.textContent = party.seats > 0
-                ? (totalSeats === 1 ? 'Winner' : 'Elected')
-                : '—';
-
-            row.appendChild(nameCell);
-            row.appendChild(seatsCell);
-            row.appendChild(resultCell);
-
-            tbody.appendChild(row);
-        });
-
-        table.appendChild(tbody);
-        div.appendChild(table);
-
-        // --------------------------------
-        // seat summary
-        // --------------------------------
-
-        var summary = document.createElement('div');
-        summary.className = 'district-results-summary';
-        summary.textContent =
-            totalSeats + (totalSeats === 1 ? ' seat' : ' seats');
-
-        div.appendChild(summary);
-
-    } else {
-        var empty = document.createElement('div');
-        empty.textContent = 'Results unavailable';
-        div.appendChild(empty);
-    }
-
-    // --------------------------------
-    // position
-    // --------------------------------
+    var name = Q.district_proper_names?.[region_id] || region_id;
+    var results = district?.results || {};
+    var seats = Number(district?.seats) || 0;
 
     var rect = path.getBoundingClientRect();
 
-    div.style.position = 'absolute';
-    div.style.left =
-        (rect.left + rect.width / 2 + window.scrollX) + 'px';
-    div.style.top =
-        (rect.top - 30 + window.scrollY) + 'px';
-    div.style.transform = 'translateX(-50%)';
-    div.style.pointerEvents = 'none';
-    div.style.zIndex = '1000';
+    var html = `
+        <div id="region-info-label" class="election_results_display"
+             style="position:absolute;
+                    left:${rect.left + rect.width / 2 + window.scrollX}px;
+                    top:${rect.top - 30 + window.scrollY}px;
+                    transform:translateX(-50%);
+                    pointer-events:none;
+                    z-index:1000;">
 
-    div.classList.add('election_results_display');
+            <div class="election-results-heading">${name}</div>
 
-    return div;
+            <figure class="pie_chart" data-tooltip="${tooltipText}" style="
+                background: conic-gradient(
+                    rgba(90, 90, 209, 0.9) 0% ${stop1}%, 
+                    rgba(218, 222, 103, 0.9) ${stop1}% ${stop2}%, 
+                    rgba(222, 157, 103, 0.9) ${stop2}% 100%
+                );">
+            </figure>
+    `;
+
+    if (district) {
+        html += `
+            <table class="district-results-table">
+                <thead>
+                    <tr><th>Party</th><th>Seats</th><th>Result</th></tr>
+                </thead>
+                <tbody>
+        `;
+
+        (Q.parties || []).forEach(function(party) {
+            var partySeats = Number(results[party]) || 0;
+            var partyName = Q.party_names?.[party] || Q[party + '_name'] || party;
+
+            html += `
+                <tr${partySeats > 0 ? ' class="district-party-elected"' : ''}>
+                    <td>${partyName}</td>
+                    <td>${partySeats}</td>
+                    <td>${partySeats > 0 ? (seats === 1 ? 'Winner' : 'Elected') : '—'}</td>
+                </tr>
+            `;
+        });
+
+        html += `
+                </tbody>
+            </table>
+            <div class="district-results-summary">
+                ${seats} ${seats === 1 ? 'seat' : 'seats'}
+            </div>
+        `;
+    } else {
+        html += `<div>Results unavailable</div>`;
+    }
+
+    html += `</div>`;
+
+    return html;
 };
-
-
-document.addEventListener('click', function(event) {
-    var label = document.getElementById('region-info-label');
-
-    if (!label) return;
-
-    if (event.target.tagName.toLowerCase() === 'path') return;
-
-    label.remove();
-});
-
-
 
 
 window.crown_corps_profit = function(corporation) { 
