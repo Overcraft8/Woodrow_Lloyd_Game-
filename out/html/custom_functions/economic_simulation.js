@@ -226,6 +226,14 @@ window.election_results_display = function(region_id, path) {
         'rgba(120, 160, 210, 0.9)'
     ];
 
+    var colors = {
+        'ccf' : 'rgba(222, 157, 103, 0.9)',
+        'lps' : 'rgba(201, 52, 52, 0.9)',
+        'cps' : 'rgba(90, 90, 209, 0.9)',
+        'scps' : 'rgba(48, 176, 80, 0.9)', 
+        'other' : 'rgba(144, 144, 144, 0.9)',
+    }
+
     var pie = [];
     var tooltipText = '';
     var stop = 0;
@@ -236,7 +244,7 @@ window.election_results_display = function(region_id, path) {
         var partyName = Q.party_names?.[party] || Q[party + '_name'] || party;
 
         if (percentage > 0) {
-            pie.push(`${colors[i % colors.length]} ${stop}% ${stop + percentage}%`);
+            pie.push(`${colors[party]} ${stop}% ${stop + percentage}%`);
             stop += percentage;
 
             tooltipText += `<div>${partyName}: ${percentage.toFixed(1)}%</div>`;
