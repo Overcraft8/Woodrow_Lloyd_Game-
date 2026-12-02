@@ -103,34 +103,6 @@ for (var d of Object.keys(Q.districts)) {
 !}
 go-to: post_election
 
-
-@paint_districts
-go-to: coalition_menu
-on-arrival: {!
-    for (var d of Object.keys(Q.districts)) {
-        var winner_party = Q[d + '_winner'];
-        var pathElement = document.getElementById(d);
-        console.log(d);
-
-        if (pathElement && winner_party !== 'N/A') {
-
-            console.log('log3');
-
-            var colour =
-                Q.party_colours?.[winner_party] || '#909090';
-
-            pathElement.style.setProperty('fill', colour, 'important');
-
-            console.log(
-                'District:', d,
-                'Winner:', winner_party,
-                'Colour:', colour,
-                'Path found:', !!pathElement
-            );
-        }
-    }
-!}
-
 # note: this is a helpful utility to deal with elections and so on.
 
 
@@ -418,8 +390,34 @@ if (window && d3) {
 
 window.westminster('assembly', true, data);
 
+
+// Proper place for the paint districts hopefully
+
+for (var d of Object.keys(Q.districts)) {
+        var winner_party = Q[d + '_winner'];
+        var pathElement = document.getElementById(d);
+        console.log(d);
+
+        if (pathElement && winner_party !== 'N/A') {
+
+            console.log('log3');
+
+            var colour =
+                Q.party_colours?.[winner_party] || '#909090';
+
+            pathElement.style.setProperty('fill', colour, 'important');
+
+            console.log(
+                'District:', d,
+                'Winner:', winner_party,
+                'Colour:', colour,
+                'Path found:', !!pathElement
+            );
+        }
+    }
+
 !}
-go-to: election.paint_districts
+go-to: coalition_menu
 
 = Main Map
 
