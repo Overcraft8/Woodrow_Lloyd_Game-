@@ -67,6 +67,8 @@ for (var d of Object.keys(Q.districts)) {
         }
     }
 
+    console.log('log1');
+
     // Allocate seats.
     if (winner_party !== 'N/A') {
         Q[winner_party + '_seats'] += district_seats;
@@ -75,9 +77,14 @@ for (var d of Object.keys(Q.districts)) {
 
     Q[d + '_winner'] = winner_party;
 
+    console.log('log2');
+
     var pathElement = document.getElementById(d);
+    console.log(d);
 
     if (pathElement && winner_party !== 'N/A') {
+
+        console.log('log3');
 
         var colour =
             Q.party_colours?.[winner_party] || '#909090';
@@ -99,6 +106,8 @@ for (var d of Object.keys(Q.districts)) {
         votes: district_votes,
         winner: winner_party
     });
+
+    console.log('log4');
 }
 
 
