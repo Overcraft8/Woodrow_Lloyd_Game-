@@ -234,13 +234,6 @@ window.election_results_display = function(region_id, path) {
         totalVotes += Number(votes[party]) || 0;
     });
 
-    var colors = {
-        'ccf': 'rgba(222, 157, 103, 0.9)',
-        'lps': 'rgba(201, 52, 52, 0.9)',
-        'cps': 'rgba(90, 90, 209, 0.9)',
-        'scps': 'rgba(48, 176, 80, 0.9)',
-        'other': 'rgba(144, 144, 144, 0.9)'
-    };
 
     var pie = [];
     var stop = 0;
@@ -252,7 +245,7 @@ window.election_results_display = function(region_id, path) {
         var partyName = Q.party_names?.[party] || party;
 
         if (percentage > 0) {
-            pie.push(`${colors[party] || colors.other} ${stop}% ${stop + percentage}%`);
+            pie.push(`${Q.party_colours[party] || colors.other} ${stop}% ${stop + percentage}%`);
             stop += percentage;
         }
     });
@@ -275,7 +268,6 @@ window.election_results_display = function(region_id, path) {
 
         html += `
             <figure class="pie_chart"
-                onclick="var t=this.querySelector('.pie-chart-tooltip'); t.style.display=t.style.display==='block'?'none':'block';"
                 style="width:120px;
                        height:120px;
                        border-radius:50%;

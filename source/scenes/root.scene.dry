@@ -1198,8 +1198,8 @@ Q.district_proper_names = {
     'regina_south': 'Regina South',
     'regina_west': 'Regina West',
 
-    'moose_jaw_city': 'Moose Jaw City',
-    'saskatoon_city': 'Saskatoon City'
+    'moose_jaw': 'Moose Jaw City',
+    'saskatoon': 'Saskatoon City'
 };
 
 
@@ -1701,8 +1701,8 @@ Q.district_demographic_assignments = {
     regina_south: "regina",
     regina_west: "regina",
 
-    moose_jaw_city: "moose_jaw",
-    saskatoon_city: "saskatoon"
+    moose_jaw: "moose_jaw",
+    saskatoon: "saskatoon"
 };
 
 Object.entries(Q.district_demographic_assignments).forEach(

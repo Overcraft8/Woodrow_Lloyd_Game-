@@ -66,7 +66,12 @@ for (var d of Object.keys(Q.districts)) {
             winning_result = Q[d + '_result_' + p];
             winner_party = p;
 
-            // Colour the corresponding map constituency.
+            console.log(
+                'District:', d,
+                'Path:', pathElement,
+                'Winner:', winner_party,
+                'Colour:', Q.party_colours[winner_party]
+            );
             var pathElement = document.getElementById(d);
 
             if (pathElement) {
