@@ -328,15 +328,6 @@ window.election_results_display = function(region_id, path) {
     return html;
 };
 
-document.addEventListener('click', function(event) {
-    var display = document.getElementById('region-info-label');
-
-    if (display && !display.contains(event.target)) {
-        display.remove();
-    }
-});
-
-
 window.crown_corps_profit = function(corporation) { 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
 
