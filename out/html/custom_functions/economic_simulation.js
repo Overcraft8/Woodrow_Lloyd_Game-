@@ -217,15 +217,6 @@ window.election_results_display = function(region_id, path) {
         totalVotes += Number(votes[party]) || 0;
     });
 
-    var colors = [
-        'rgba(90, 90, 209, 0.9)',
-        'rgba(218, 222, 103, 0.9)',
-        'rgba(222, 157, 103, 0.9)',
-        'rgba(103, 180, 150, 0.9)',
-        'rgba(180, 120, 190, 0.9)',
-        'rgba(120, 160, 210, 0.9)'
-    ];
-
     var colors = {
         'ccf' : 'rgba(222, 157, 103, 0.9)',
         'lps' : 'rgba(201, 52, 52, 0.9)',
