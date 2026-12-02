@@ -1189,8 +1189,8 @@ Q.district_proper_names = {
     'lumsden': 'Lumsden',
     'milestone': 'Milestone',
     'moosomin': 'Moosomin',
-    "qu'appelle_wolseley": "Qu'Appelle-Wolseley",
-    'souris_estevan': 'Souris-Estevan',
+    "qu'appelle-wolseley": "Qu'Appelle-Wolseley",
+    'souris-estevan': 'Souris-Estevan',
     'weyburn': 'Weyburn',
 
     'regina_east': 'Regina East',
@@ -1483,13 +1483,13 @@ Q.districts = {
         results: { ccf: 3102, liberal: 4523, pc: 0, other: 0 }
     },
 
-    "qu'appelle_wolseley": {
+    "qu'appelle-wolseley": {
         seats: 1,
         demographics: {},
         results: { ccf: 2188, liberal: 3525, pc: 2164, other: 0 }
     },
 
-    souris_estevan: {
+    souris-estevan: {
         seats: 1,
         demographics: {},
         results: { ccf: 4040, liberal: 6220, pc: 0, other: 0 }
@@ -1691,8 +1691,8 @@ Q.district_demographics = {
     lumsden: "mixed_rural",
     milestone: "farms",
     moosomin: "small_town",
-    "qu'appelle_wolseley": "mixed_rural",
-    souris_estevan: "resource_town",
+    "qu'appelle-wolseley": "mixed_rural",
+    souris-estevan: "resource_town",
     weyburn: "regional_city",
 
     // Regina

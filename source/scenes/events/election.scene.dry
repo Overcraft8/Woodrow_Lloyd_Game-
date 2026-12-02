@@ -101,10 +101,11 @@ for (var d of Object.keys(Q.districts)) {
 
 
 !}
-go-to: election.paint_districts
+go-to: post_election
 
 
 @paint_districts
+go-to: coalition_menu
 on-arrival: {!
     for (var d of Object.keys(Q.districts)) {
         var winner_party = Q[d + '_winner'];
@@ -129,7 +130,6 @@ on-arrival: {!
         }
     }
 !}
-go-to: post_election
 
 # note: this is a helpful utility to deal with elections and so on.
 
@@ -419,7 +419,7 @@ if (window && d3) {
 window.westminster('assembly', true, data);
 
 !}
-go-to: coalition_menu
+go-to: election.paint_districts
 
 = Main Map
 
