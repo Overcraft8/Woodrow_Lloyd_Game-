@@ -192,6 +192,8 @@ Q.current_region_id = region_id;
 
 window.election_results_display = function(region_id, path) {
 
+    document.getElementById('region-info-label')?.remove()
+
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
     if (!Q) return '';
 
