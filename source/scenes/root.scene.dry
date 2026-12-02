@@ -1525,13 +1525,13 @@ Q.districts = {
         results: { ccf: 17489, liberal: 14751, pc: 4495, other: 0 }
     },
 
-    moose_jaw_city: {
+    moose_jaw: {
         seats: 2,
         demographics: {},
         results: { ccf: 15299, liberal: 5455, pc: 10812, other: 0 }
     },
 
-    saskatoon_city: {
+    saskatoon: {
         seats: 5,
         demographics: {},
         results: { ccf: 81168, liberal: 77802, pc: 54402, other: 0 }
@@ -1641,7 +1641,7 @@ Q.demographic_profiles = {
     }
 };
 
-Q.district_demographic_assignments = {
+Q.district_demographics = {
     // North
     redberry: "mixed_rural",
     shellbrook: "mixed_rural",
@@ -1705,7 +1705,7 @@ Q.district_demographic_assignments = {
     saskatoon: "saskatoon"
 };
 
-Object.entries(Q.district_demographic_assignments).forEach(
+Object.entries(Q.district_demographics).forEach(
     ([district, profile]) => {
         Q.districts[district].demographics = {
             ...Q.demographic_profiles[profile]
