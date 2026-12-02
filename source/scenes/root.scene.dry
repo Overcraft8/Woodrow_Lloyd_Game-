@@ -284,7 +284,7 @@ Q.party_names = {
     'cpc_s' : 'CPC(S)', 
     'pps' : 'PPS', 
     'lps' : 'LPS', 
-    'pcps': 'PPCPS', 
+    'pcps': 'PCPS', 
     'scps' : 'SCPS', 
     'other' : 'Other'
 };

@@ -190,9 +190,22 @@ Q.current_region_id = region_id;
     console.log("eco-sim");
 };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 window.election_results_display = function(region_id, path) {
 
-    document.getElementById('region-info-label')?.remove()
+    document.getElementById('region-info-label')?.remove();
 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
     if (!Q) return '';
@@ -206,6 +219,7 @@ window.election_results_display = function(region_id, path) {
             district = (region.constituencies || []).find(
                 item => item.name === region_id
             );
+            if (district) break;
         }
     }
 
@@ -215,32 +229,31 @@ window.election_results_display = function(region_id, path) {
     var seats = Number(district?.seats) || 0;
 
     var totalVotes = 0;
+
     (Q.parties || []).forEach(function(party) {
         totalVotes += Number(votes[party]) || 0;
     });
 
     var colors = {
-        'ccf' : 'rgba(222, 157, 103, 0.9)',
-        'lps' : 'rgba(201, 52, 52, 0.9)',
-        'cps' : 'rgba(90, 90, 209, 0.9)',
-        'scps' : 'rgba(48, 176, 80, 0.9)', 
-        'other' : 'rgba(144, 144, 144, 0.9)',
-    }
+        'ccf': 'rgba(222, 157, 103, 0.9)',
+        'lps': 'rgba(201, 52, 52, 0.9)',
+        'cps': 'rgba(90, 90, 209, 0.9)',
+        'scps': 'rgba(48, 176, 80, 0.9)',
+        'other': 'rgba(144, 144, 144, 0.9)'
+    };
 
     var pie = [];
-    var tooltipText = '';
     var stop = 0;
 
-    (Q.parties || []).forEach(function(party, i) {
+    (Q.parties || []).forEach(function(party) {
+
         var partyVotes = Number(votes[party]) || 0;
         var percentage = totalVotes ? partyVotes / totalVotes * 100 : 0;
-        var partyName = Q.party_names?.[party] || Q[party + '_name'] || party;
+        var partyName = Q.party_names?.[party] || party;
 
         if (percentage > 0) {
-            pie.push(`${colors[party]} ${stop}% ${stop + percentage}%`);
+            pie.push(`${colors[party] || colors.other} ${stop}% ${stop + percentage}%`);
             stop += percentage;
-
-            tooltipText += `<div>${partyName}: ${percentage.toFixed(1)}%</div>`;
         }
     });
 
@@ -256,17 +269,20 @@ window.election_results_display = function(region_id, path) {
                     z-index:1000;">
 
             <div class="election-results-heading">${name}</div>
+    `;
+
+    if (district) {
+
+        html += `
             <figure class="pie_chart"
                 onclick="var t=this.querySelector('.pie-chart-tooltip'); t.style.display=t.style.display==='block'?'none':'block';"
-                style="background:conic-gradient(${pie.length ? pie.join(', ') : '#ccc 0% 100%'});
+                style="width:120px;
+                       height:120px;
+                       border-radius:50%;
+                       background:conic-gradient(${pie.length ? pie.join(', ') : '#ccc 0% 100%'});
                        pointer-events:auto;
                        position:relative;
                        cursor:pointer;">
-
-                <div class="pie-chart-tooltip"
-                     style="display:none; position:absolute; z-index:1001;">
-                    ${tooltipText || 'No vote data available'}
-                </div>
             </figure>
 
             <table class="district-results-table">
@@ -282,13 +298,15 @@ window.election_results_display = function(region_id, path) {
         `;
 
         (Q.parties || []).forEach(function(party) {
+
             var partySeats = Number(results[party]) || 0;
             var partyVotes = Number(votes[party]) || 0;
+
             var percentage = totalVotes
                 ? (partyVotes / totalVotes * 100).toFixed(1) + '%'
                 : '—';
 
-            var partyName = Q.party_names?.[party] || Q[party + '_name'] || party;
+            var partyName = Q.party_names?.[party] || party;
 
             html += `
                 <tr${partySeats > 0 ? ' class="district-party-elected"' : ''}>
@@ -309,7 +327,12 @@ window.election_results_display = function(region_id, path) {
             </div>
         `;
 
+    } else {
+        html += `<div>Results unavailable</div>`;
+    }
+
     html += `</div>`;
+
     return html;
 };
 
