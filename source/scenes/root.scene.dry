@@ -1489,7 +1489,7 @@ Q.districts = {
         results: { ccf: 2188, liberal: 3525, pc: 2164, other: 0 }
     },
 
-    souris-estevan: {
+    'souris-estevan': {
         seats: 1,
         demographics: {},
         results: { ccf: 4040, liberal: 6220, pc: 0, other: 0 }
@@ -1692,7 +1692,7 @@ Q.district_demographics = {
     milestone: "farms",
     moosomin: "small_town",
     "qu'appelle-wolseley": "mixed_rural",
-    souris-estevan: "resource_town",
+    "souris-estevan": "resource_town",
     weyburn: "regional_city",
 
     // Regina
