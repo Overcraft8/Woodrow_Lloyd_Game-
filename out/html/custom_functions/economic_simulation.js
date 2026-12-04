@@ -345,6 +345,8 @@ window.election_results_display = function(region_id, path) {
 
 
 window.election_map_colors = function() {
+    var Q = window.dendryUI?.dendryEngine?.state?.qualities;
+
     for (var d of Q.district_results_legislative) {
         var el = document.getElementById(d.name);
         if (!el) continue;
