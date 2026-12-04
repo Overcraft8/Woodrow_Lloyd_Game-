@@ -1540,7 +1540,7 @@ Q.districts = {
 
 // Append this immediately after your Q.districts object.
 
-Q.demographic_profiles = {
+Q.demographic_types = {
     farms: {
         workers: 20,
         old_middle: 15,
@@ -1708,7 +1708,7 @@ Q.district_demographics = {
 Object.entries(Q.district_demographics).forEach(
     ([district, profile]) => {
         Q.districts[district].demographics = {
-            ...Q.demographic_profiles[profile]
+            ...Q.demographic_types[profile]
         };
     }
 );
@@ -1727,6 +1727,48 @@ function seatCount() {
     })
 };
 
+
+Q.district_party_favorization = {
+    'arm_river' : {
+        'cps' : 5
+    }, 
+    'last_mountain' : {
+        'scps' : 10
+    }, 
+    'rosthern' : {
+        'scps' : 10
+    }, 
+}
+
+// Historical candidacy numbers
+Q.candidacy = {
+    ccf: { },
+
+    lps: {
+        moose_jaw: false
+    },
+
+    pcps: {
+        moose_jaw: false, 
+        last_mountain: false, 
+        rosthern: false,
+        kinistino: false, 
+        the_battlefords: false, 
+        watrous: false, 
+        canora: false, 
+        elrose: false, 
+        'kerrobert-kindersley': false, 
+        swift_current: false, 
+        gravelbourg: false, 
+        moosomin: false, 
+        'souris-estevan': false,
+    }, 
+
+    scps : {
+        last_mountain : true, 
+        rosthern : true
+    }
+};
 
 // Layout = 
 // Sector : [[Preset name, ownership type (private, cooperative, hybrid, crown), Quantity]]

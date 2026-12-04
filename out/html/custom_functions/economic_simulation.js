@@ -205,20 +205,24 @@ Q.current_region_id = region_id;
 
 window.election_results_display = function(region_id, path) {
 
+
     document.getElementById('region-info-label')?.remove();
 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
     if (!Q) return '';
 
-    var district = (Q.district_results_legislative || []).find(
+    var districts = Q.district_results_legislative || [];
+
+    var district = districts.find(
         item => item.name === region_id
     );
 
     if (!district) {
-        for (var region of Q.district_results_legislative || []) {
+        for (var region of districts) {
             district = (region.constituencies || []).find(
                 item => item.name === region_id
             );
+
             if (district) break;
         }
     }
@@ -234,7 +238,6 @@ window.election_results_display = function(region_id, path) {
         totalVotes += Number(votes[party]) || 0;
     });
 
-
     var pie = [];
     var stop = 0;
 
@@ -242,24 +245,32 @@ window.election_results_display = function(region_id, path) {
 
         var partyVotes = Number(votes[party]) || 0;
         var percentage = totalVotes ? partyVotes / totalVotes * 100 : 0;
-        var partyName = Q.party_names?.[party] || party;
 
         if (percentage > 0) {
-            pie.push(`${Q.party_colours[party] || colors.other} ${stop}% ${stop + percentage}%`);
+            pie.push(
+                `${Q.party_colours?.[party] || '#999'} ${stop}% ${stop + percentage}%`
+            );
+
             stop += percentage;
         }
     });
 
+    // Get the position of the clicked region.
     var rect = path.getBoundingClientRect();
+
+    // Position the display just to the right of the region.
+    var displayLeft = rect.right + 12;
+    var displayTop = rect.top + rect.height / 2;
 
     var html = `
         <div id="region-info-label" class="election_results_display"
-             style="position:absolute;
-                    left:${rect.left + rect.width / 2 + window.scrollX}px;
-                    top:${rect.top - 30 + window.scrollY}px;
-                    transform:translateX(-50%);
+             style="position:fixed;
+                    left:${displayLeft}px;
+                    top:${displayTop}px;
+                    transform:translateY(-50%);
                     pointer-events:none;
-                    z-index:1000;">
+                    z-index:1000;
+                    max-width:320px;">
 
             <div class="election-results-heading">${name}</div>
     `;
@@ -273,8 +284,7 @@ window.election_results_display = function(region_id, path) {
                        border-radius:50%;
                        background:conic-gradient(${pie.length ? pie.join(', ') : '#ccc 0% 100%'});
                        pointer-events:auto;
-                       position:relative;
-                       cursor:pointer;">
+                       position:relative;">
             </figure>
 
             <table class="district-results-table">
