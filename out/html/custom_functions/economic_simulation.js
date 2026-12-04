@@ -205,15 +205,14 @@ Q.current_region_id = region_id;
 
 window.election_results_display = function(region_id, path) {
 
+    var Q = window.dendryUI?.dendryEngine?.state?.qualities;
+
     document.getElementById('region-info-label')?.remove();
     document.getElementById(region_id)?.classList.add('active');
     if (Q.old_district != null) {
         document.getElementById(Q.old_district)?.classList.remove('active');
     }
     Q.old_district = region_id;
-
-    var Q = window.dendryUI?.dendryEngine?.state?.qualities;
-    if (!Q) return '';
 
     var districts = Q.district_results_legislative || [];
 
