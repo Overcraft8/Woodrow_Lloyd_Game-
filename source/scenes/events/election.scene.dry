@@ -434,6 +434,8 @@ for (var d of Object.keys(Q.districts)) {
         }
     }
 
+    window.election_map_colors();
+
 !}
 go-to: coalition_menu
 

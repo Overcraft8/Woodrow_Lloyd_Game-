@@ -1151,4 +1151,4 @@ a.status_panel_info {
 
 .district { fill: #5d5950; stroke: #000000; stroke-width: 2px; }
 .district:hover { fill: #e1a31e; opacity: 0.8; cursor: pointer; }
-.district:active { fill: #e1a31e; opacity: 0.8; cursor: pointer; }
+.district.active { fill: #e1a31e; opacity: 0.8; cursor: pointer; }

@@ -205,8 +205,12 @@ Q.current_region_id = region_id;
 
 window.election_results_display = function(region_id, path) {
 
-
     document.getElementById('region-info-label')?.remove();
+    document.getElementById(region_id)?.classList.add('active');
+    if (Q.old_district) {
+        document.getElementById(Q.old_district)?.classList.remove('active');
+    }
+    Q.old_district = region_id;
 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
     if (!Q) return '';
@@ -337,6 +341,38 @@ window.election_results_display = function(region_id, path) {
 
     return html;
 };
+
+
+
+
+window.election_map_colors = function() {
+    for (var d of Q.district_results_legislative) {
+        var el = document.getElementById(d.name);
+        if (!el) continue;
+
+        var votes = Object.values(d.votes).sort((a, b) => b - a);
+        var margin = (votes[0] || 0) - (votes[1] || 0);
+
+        var intensity = Math.min(25 + margin * 3.75, 100);
+
+        el.style.fill = `color-mix(in srgb, ${Q.party_colours[d.winner]} ${intensity}%, white)`;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 window.crown_corps_profit = function(corporation) { 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;

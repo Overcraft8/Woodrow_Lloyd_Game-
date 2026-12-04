@@ -399,15 +399,11 @@ if (Q.month_actions >= 1) {
         Q.old_middle_pcps -= 6/12;
         Q.new_middle_lps -= 5/12;
         Q.old_middle_lps -= 6/12;
-        Q.new_middle_other += 4/12;
-        Q.old_middle_other += 4/12;
-        Q.farmers_other += 5/12;
 
         Q.workers_pps += 1/12;
         Q.old_middle_pps += 2/12;
         Q.new_middle_pps += 2/12;
         if (!Q.works_program) {
-            Q.workers_other += 5/12;
             Q.workers_cpc_s += 2/12;
         }
         Q.ful_strength += 100/12;
@@ -422,7 +418,6 @@ if (Q.month_actions >= 1) {
         Q.ful_strength += 50/12;
         Q.kkk_strength += 50/12;
         Q.ful_militancy += 0.1/12;
-        Q.farmers_other -= 5/12;
         // TODO: economic policies should reduce SCPS farmers
         if (!Q.works_program) {
             Q.old_middle_pcps -= 6/12;
@@ -430,7 +425,6 @@ if (Q.month_actions >= 1) {
             Q.farmers_pcps -= 6/12;
             Q.workers -= 4/12;
             Q.unemployed_cpc_s += 2/12;
-            Q.farmers_other -= 12/12;
             Q.workers_cpc_s += 4/12;
             Q.ful_strength += 100/12;
             Q.kkk_strength += 50/12;
@@ -440,8 +434,6 @@ if (Q.month_actions >= 1) {
             Q.farmers_pcps -= 4/12;
         }
     } else if (Q.year == 1932) {
-        Q.old_middle_other -= 7/12;
-        Q.farmers_other -= 7/12;
         if (!Q.works_program) {
             Q.unemployed += 5/12;
             Q.inflation -= 2/12;

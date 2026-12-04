@@ -2107,37 +2107,37 @@ Q.other_old_polls = 0;
 
 // Support for party by social group
 // they don't have to sum to 100 since the electoral calculations will be normalized.
-Q.workers_ccf = 38;
+Q.workers_ccf = 44;
 Q.workers_cpc_s = 0;
 Q.workers_pps = 3;
-Q.workers_lps = 33;
-Q.workers_pcps = 15;
-Q.workers_scps = 8;
-Q.workers_other = 9;
+Q.workers_lps = 37;
+Q.workers_pcps = 13;
+Q.workers_scps = 10;
+Q.workers_other = 0;
 
 Q.old_middle_ccf = 11;
 Q.old_middle_cpc_s = 0;
 Q.old_middle_pps = 0;
 Q.old_middle_lps= 38;
 Q.old_middle_pcps = 24;
-Q.old_middle_scps = 14;
-Q.old_middle_other = 3;
+Q.old_middle_scps = 17;
+Q.old_middle_other = 0;
 
 Q.new_middle_ccf = 39;
 Q.new_middle_cpc_s = 0;
 Q.new_middle_pps = 0;
 Q.new_middle_lps= 30;
 Q.new_middle_pcps = 16;
-Q.new_middle_scps = 8;
-Q.new_middle_other = 2;
+Q.new_middle_scps = 10;
+Q.new_middle_other = 0;
 
 Q.farmers_ccf = 39;
 Q.farmers_cpc_s = 0;
 Q.farmers_pps = 0;
 Q.farmers_lps = 33;
 Q.farmers_pcps = 19;
-Q.farmers_scps = 17;
-Q.farmers_other = 3;
+Q.farmers_scps = 20;
+Q.farmers_other = 0;
 
 Q.unemployed_ccf = 45;
 Q.unemployed_cpc_s = 0;
@@ -2147,13 +2147,13 @@ Q.unemployed_pcps = 32;
 Q.unemployed_scps = 2;
 Q.unemployed_other = 0;
 
-Q.indigenous_ccf = 29;
+Q.indigenous_ccf = 35;
 Q.indigenous_cpc_s = 0;
 Q.indigenous_pps = 10;
 Q.indigenous_lps = 25;
 Q.indigenous_pcps = 30;
 Q.indigenous_scps = 0;
-Q.indigenous_other = 6;
+Q.indigenous_other = 0;
 
 
 // Current Assembly composition
