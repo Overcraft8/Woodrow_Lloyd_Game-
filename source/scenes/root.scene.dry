@@ -1730,7 +1730,7 @@ function seatCount() {
 
 Q.district_party_favorization = {
     'arm_river' : {
-        'cps' : 5
+        'pcps' : 5
     }, 
     'last_mountain' : {
         'scps' : 10
