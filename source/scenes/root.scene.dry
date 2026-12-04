@@ -1140,6 +1140,8 @@ Q.districts = {
 };
 */
 
+Q.old_district = null;
+
 Q.district_proper_names = {
     'athabasca': 'Athabasca',
     'cut_knife-lloydminster': 'Cut Knife-Lloydminster',

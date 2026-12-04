@@ -207,7 +207,7 @@ window.election_results_display = function(region_id, path) {
 
     document.getElementById('region-info-label')?.remove();
     document.getElementById(region_id)?.classList.add('active');
-    if (Q.old_district) {
+    if (Q.old_district != null) {
         document.getElementById(Q.old_district)?.classList.remove('active');
     }
     Q.old_district = region_id;
