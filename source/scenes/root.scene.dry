@@ -1426,15 +1426,14 @@ Q.district_party_favorization = {
 }
 
 // Historical candidacy numbers
+// Moose jaw is weird - 2 PCPS and 1 LPS so how to do that?
 Q.candidacy = {
     ccf: { },
 
     lps: {
-        moose_jaw: false
     },
 
     pcps: {
-        moose_jaw: false, 
         last_mountain: false, 
         rosthern: false,
         kinistino: false, 
@@ -1454,6 +1453,32 @@ Q.candidacy = {
         rosthern : true
     }
 };
+
+const totals = Object.fromEntries(
+    Q.classes.map(c => [c, 0])
+);
+
+let totalSeats = 0;
+
+Object.entries(Q.districts).forEach(([district, data]) => {
+    const seats = data.seats || 1;
+    totalSeats += seats;
+
+    Q.classes.forEach(className => {
+        totals[className] +=
+            (data.demographics[className] || 0) * seats;
+    });
+});
+
+Q.classes.forEach(className => {
+    const percentage = totals[className] / totalSeats;
+
+    Q[className + '_real_numbers'] = percentage;
+
+    console.log(
+        className + ': ' + percentage.toFixed(2) + '%'
+    );
+});
 
 // Layout = 
 // Sector : [[Preset name, ownership type (private, cooperative, hybrid, crown), Quantity]]

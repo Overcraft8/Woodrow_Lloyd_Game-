@@ -360,9 +360,9 @@ window.election_map_colors = function() {
         var votes = Object.values(d.votes).sort((a, b) => b - a);
         var margin = (votes[0] || 0) - (votes[1] || 0);
 
-        var intensity = Math.min(25 + margin * 3.75, 100);
+        var intensity = Math.min(65 + margin * 0.5, 100);
 
-        el.style.fill = `color-mix(in srgb, ${Q.party_colours[d.winner]} ${intensity}%, white)`;
+        el.style.fill = `color-mix(in srgb, ${Q.party_colours[d.winner]} ${intensity}%, black)`;
     }
 }
 

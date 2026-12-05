@@ -7,12 +7,20 @@ priority: 2
 max-visits: 1
 on-arrival: {!
     if (!Q.weyburn_campaigning) {Q.weyburn_campaigning = 0;  }
-    Q.lps_weyburn_advantage = 7;
+    if (!Q.weyburn_medicare) {Q.weyburn_medicare = 0;  }
+    Q.lps_weyburn_advantage = 6;
+    if (Q.party_names.ccf == 'SNDP') {
+        Q.lps_weyburn_advantage += 2;
+    }
 !}
 
 = Douglas' Seat up for Grabs
 
-The Weyburn provincial riding results are being held now. It is a two-way race between the CCF(SS) and LPS as Thatcher, seemingly, has convinced the Tories and Socreds not to contest the district. As Douglas' longtime seat, it will be a disappointment if we lose this. 
+Tommy Douglas' old provincial seat (now vacant), Weyburn, should by all accounts, be a safe seat for any [+ party_names.ccf +] candidate. 
+
+However, in recent weeks, Weyburn has experienced a flurry of political activity by the LPS which has been waging a determined campaign against our Medicare plan and our "socialism". The LPS candidate and former Weyburn mayor, Junior Staveley, has campaigned against T. C. Douglas personally, calling his influence on the province "poisonous". It seems we have an opportunity in Weyburn to prove the legitimacy of our Medicare plan. 
+
+[? if weyburn_medicare : We are attempting to legitimize our Medicare plan in the eyes of Weyburn residents. ?]
 
 [? if weyburn_campaigning = 0 : We have done little to no campaigning in Weyburn for this by-election. ?]
 
@@ -20,8 +28,16 @@ The Weyburn provincial riding results are being held now. It is a two-way race b
 
 [? if weyburn_campaigning >= 3 : We have done extensive campaigning in Weyburn ?]
 
+[? if weyburn_campaigning >= 2 : The Regina Leader-Post is describing the by-election as "the most costly byelection campaign ever waged on behalf of a government in Saskatchewan's history" and hopes that "the voters will not be bedazzled by the flamboyant [+ party_names.ccf +] campaign..." ?]
+
+- @weyburn_medicare: Focus our campaign in Weyburn on the Medicare plan
 - @weyburn_campaigning: Let's campaign in Weyburn
 - @weyburn_results: Let's see the results
+
+@weyburn_medicare
+choose-if: weyburn_medicare == 0
+on-arrival: weyburn_medicare = 1
+go-to: weyburn_byelection
 
 @weyburn_campaigning
 choose-if: resources >= 1 and weyburn_campaigning < 3
@@ -106,6 +122,10 @@ go-to: ccf_wins_weyburn if ccf_weyburn > lps_weyburn; lps_wins_weyburn if lps_we
 <div class="face-figure"><img class="face-img" src="img/cities/Weyburn_Overhead.jpg"></div>
 
 <br>
+<br>
+<br>
+<br>
+<br>
 
 <div style='justify-content: center; text-align: center;'>
 <div id="weyburn_results_bar"></div><br>
@@ -115,16 +135,14 @@ Liberal Result (J.H. Staveley) : [+ lps_weyburn_proportion_display +]% / [+ lps_
 
 [+ party_names.ccf +] Result (Oran Reiman) : [+ ccf_weyburn_proportion_display +]% / [+ ccf_weyburn_votes +]
 
-
-
 @ccf_wins_weyburn
 title: The CCF Wins Weyburn
-on-arrival: thatcher_ammunition -= 0.05
+on-arrival: thatcher_ammunition -= 0.05; medicare_fallout -= 0.1 if weyburn_medicare; anti_medicare_strength -= 0.05 if weyburn_medicare
 
-Perhaps this result was to be expected. A sign of good times, perhaps?
+As expected, we have returned triumphant in Weyburn. [? if weyburn_medicare : Our extensive campaigning for the medicare plan has both spread national awareness due to the campaign's publicity but also raised the legitimacy of our healthcare plan. ?]
 
 @lps_wins_weyburn
 title: The LPS Wins Weyburn
-on-arrival: thatcher_ammunition += 0.05; lps_seats += 1; ccf_seats -= 1
+on-arrival: thatcher_ammunition += 0.05; lps_seats += 1; ccf_seats -= 1; medicare_fallout += 0.1 if weyburn_medicare; anti_medicare_strength += 0.1 if weyburn_medicare
 
-In an upset victory, the LPS has taken control of Douglas' old riding. Certainly, this whole affair has given Thatcher's Liberals more media attention. Increasingly, Socred voters, it seems, are moving over to the LPS. 
+In an upset victory, Staveley has defeated Reiman in Tommy Douglas' old provincial seat. The LPS is taking the opportunity to portray the victory as a resounding rejection of both our plan and our socialism. 
