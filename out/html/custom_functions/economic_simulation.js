@@ -341,6 +341,12 @@ window.election_results_display = function(region_id, path) {
     return html;
 };
 
+document.addEventListener('click', function(event) {
+    if (!event.target.closest('.district')) {
+        document.getElementById('region-info-label')?.remove();
+    }
+});
+
 
 
 
@@ -359,6 +365,8 @@ window.election_map_colors = function() {
         el.style.fill = `color-mix(in srgb, ${Q.party_colours[d.winner]} ${intensity}%, white)`;
     }
 }
+
+
 
 
 

@@ -174,3 +174,370 @@ From AI:
   animation: slowZoom 20s linear infinite alternate;
   overflow: hidden; /* Prevents scrolling if the background scales up */
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* 
+
+Q.districts = {
+    "regina": { "seats": 2, "workers": 30, "old_middle": 20, "new_middle": 20, "unemployed": 30, "farmers": 0, "rural_workers": 0 },
+    "saskatoon": { "seats": 2, "workers": 25, "old_middle": 20, "new_middle": 25, "unemployed": 30, "farmers": 0, "rural_workers": 0 },
+    "moose_jaw": { "seats": 2, "workers": 40, "old_middle": 20, "new_middle": 10, "unemployed": 30, "farmers": 0, "rural_workers": 0 },
+    "prince_albert": { "seats": 0, "workers": 35, "old_middle": 15, "new_middle": 20, "unemployed": 30, "farmers": 0, "rural_workers": 0 },
+    "southwest": { "seats": 11, "workers": 15, "old_middle": 0, "new_middle": 0, "unemployed": 0, "farmers": 40, "rural_workers": 20 },
+    "southeast": { "seats": 13, "workers": 5, "old_middle": 0, "new_middle": 0, "unemployed": 20, "farmers": 40, "rural_workers": 10 },
+    "north": { "seats": 4, "workers": 20, "old_middle": 0, "new_middle": 0, "unemployed": 0, "farmers": 20, "rural_workers": 40 },
+    "central": { "seats": 21, "workers": 15, "old_middle": 0, "new_middle": 0, "unemployed": 20, "farmers": 35, "rural_workers": 15 }
+};
+
+*/ 
+/* 
+Q.districts = {
+    // --------------------------------------------------
+    // Regina — 2 seats
+    // --------------------------------------------------
+    regina: {
+        seats: 2,
+
+        demographics: {
+            workers: 30,
+            old_middle: 20,
+            new_middle: 20,
+            unemployed: 30,
+            farmers: 0,
+        },
+
+        constituencies: {
+            regina_1: {
+                seats: 1,
+                adjustments: {
+                    workers: 8,
+                    old_middle: -5,
+                    new_middle: 5,
+                    unemployed: -8
+                }
+            },
+
+            regina_2: {
+                seats: 1,
+                adjustments: {
+                    workers: -8,
+                    old_middle: 5,
+                    new_middle: -5,
+                    unemployed: 8
+                }
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // Saskatoon — 2 seats
+    // --------------------------------------------------
+    saskatoon: {
+        seats: 2,
+
+        demographics: {
+            workers: 25,
+            old_middle: 20,
+            new_middle: 25,
+            unemployed: 30,
+            farmers: 0,
+        },
+
+        constituencies: {
+            saskatoon_1: {
+                seats: 1,
+                adjustments: {
+                    workers: 6,
+                    old_middle: -2,
+                    new_middle: 3,
+                    unemployed: -7
+                }
+            },
+
+            saskatoon_2: {
+                seats: 1,
+                adjustments: {
+                    workers: -6,
+                    old_middle: 2,
+                    new_middle: -3,
+                    unemployed: 7
+                }
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // Moose Jaw — 2 seats
+    // --------------------------------------------------
+    moose_jaw: {
+        seats: 2,
+
+        demographics: {
+            workers: 40,
+            old_middle: 20,
+            new_middle: 10,
+            unemployed: 30,
+            farmers: 0,
+        },
+
+        constituencies: {
+            moose_jaw_1: {
+                seats: 1,
+                adjustments: {
+                    workers: 5,
+                    old_middle: -3,
+                    new_middle: 3,
+                    unemployed: -5
+                }
+            },
+
+            moose_jaw_2: {
+                seats: 1,
+                adjustments: {
+                    workers: -5,
+                    old_middle: 3,
+                    new_middle: -3,
+                    unemployed: 5
+                }
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // Prince Albert — 0 seats at start
+    // --------------------------------------------------
+    prince_albert: {
+        seats: 0,
+
+        demographics: {
+            workers: 35,
+            old_middle: 15,
+            new_middle: 20,
+            unemployed: 30,
+            farmers: 0,
+        },
+
+        constituencies: {}
+    },
+
+    // --------------------------------------------------
+    // Southwest — 11 seats
+    // --------------------------------------------------
+    southwest: {
+        seats: 11,
+
+        demographics: {
+            workers: 13,
+            old_middle: 7,
+            new_middle: 8,
+            unemployed: 2,
+            farmers: 55,
+        },
+
+        constituencies: {
+            southwest_towns: {
+                seats: 4,
+                adjustments: {
+                    workers: 5,
+                    farmers: -5
+                }
+            },
+
+            southwest_farmland: {
+                seats: 4,
+                adjustments: {
+                    workers: -5,
+                    farmers: 5
+                }
+            },
+
+            southwest_mixed: {
+                seats: 3,
+                adjustments: {}
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // Southeast — 13 seats
+    // --------------------------------------------------
+    southeast: {
+        seats: 13,
+
+        demographics: {
+            workers: 10,
+            old_middle: 3,
+            new_middle: 2,
+            unemployed: 20,
+            farmers: 55,
+        },
+
+        constituencies: {
+            southeast_towns: {
+                seats: 5,
+                adjustments: {
+                    workers: 4,
+                }
+            },
+
+            southeast_farmland: {
+                seats: 4,
+                adjustments: {
+                    workers: -5,
+                }
+            },
+
+            southeast_mixed: {
+                seats: 4,
+                adjustments: {}
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // North — 4 seats
+    // --------------------------------------------------
+    north: {
+        seats: 4,
+
+        demographics: {
+            workers: 15,
+            old_middle: 4,
+            new_middle: 10,
+            unemployed: 16,
+            farmers: 10,
+            indigenous: 45
+        },
+
+        constituencies: {
+            north_towns: {
+                seats: 2,
+                adjustments: {
+                    workers: 8,
+                }
+            },
+
+            north_rural: {
+                seats: 2,
+                adjustments: {
+                    workers: -8,
+                }
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // East Central — 10 seats
+    // --------------------------------------------------
+    east_central: {
+        seats: 10,
+
+        demographics: {
+            workers: 15,
+            old_middle: 7,
+            new_middle: 8,
+            unemployed: 20,
+            farmers: 50,
+        },
+
+        constituencies: {
+            east_central_towns: {
+                seats: 4,
+                adjustments: {
+                    workers: 5,
+                    unemployed: 3,
+                    farmers: -5,
+                }
+            },
+
+            east_central_farmland: {
+                seats: 5,
+                adjustments: {
+                    workers: -5,
+                    unemployed: -3,
+                    farmers: 5,
+                }
+            },
+
+            east_central_mixed: {
+                seats: 1,
+                adjustments: {}
+            }
+        }
+    },
+
+    // --------------------------------------------------
+    // West Central — 10 seats
+    // --------------------------------------------------
+    west_central : {
+        seats: 11,
+
+        demographics: {
+            workers: 15,
+            old_middle: 0,
+            new_middle: 0,
+            unemployed: 20,
+            farmers: 65,
+        },
+
+        constituencies: {
+            west_central_towns: {
+                seats: 2,
+                adjustments: {
+                    workers: 5,
+                    unemployed: 3,
+                    farmers: -5,
+                }
+            },
+
+            west_central_farmland: {
+                seats: 3,
+                adjustments: {
+                    workers: -5,
+                    unemployed: -3,
+                    farmers: 5,
+                }
+            },
+
+            west_central_farmland_2: {
+                seats: 4,
+                adjustments: {
+                    workers: -8,
+                    unemployed: -3,
+                    farmers: 13,
+                }
+            },
+
+            central_mixed: {
+                seats: 2,
+                adjustments: {}
+            }
+        }
+    }
+};
+*/
