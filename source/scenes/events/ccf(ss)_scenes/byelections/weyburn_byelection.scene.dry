@@ -13,14 +13,19 @@ on-arrival: {!
         Q.lps_weyburn_advantage += 2;
     }
 !}
+face-image: img/cities/Weyburn_Overhead.jpg
 
 = Douglas' Seat up for Grabs
 
+# <div class="face-figure"><img class="face-img" src="img/cities/Weyburn_Overhead.jpg"></div>
+
 Tommy Douglas' old provincial seat (now vacant), Weyburn, should by all accounts, be a safe seat for any [+ party_names.ccf +] candidate. 
 
-However, in recent weeks, Weyburn has experienced a flurry of political activity by the LPS which has been waging a determined campaign against our Medicare plan and our "socialism". The LPS candidate and former Weyburn mayor, Junior Staveley, has campaigned against T. C. Douglas personally, calling his influence on the province "poisonous". It seems we have an opportunity in Weyburn to prove the legitimacy of our Medicare plan. 
+However, in recent weeks, Weyburn has experienced a flurry of political activity by the LPS which has been waging a determined campaign against our Medicare plan and our "socialism". The LPS candidate and former Weyburn mayor, Junior Staveley, has campaigned against T. C. Douglas personally, calling his influence on the province "poisonous". It seems we have an opportunity in Weyburn to prove the legitimacy of our Medicare plan and embarrass the LPS in their constant complaining.
 
-[? if weyburn_medicare : We are attempting to legitimize our Medicare plan in the eyes of Weyburn residents. ?]
+Our own candidate, Oran Reiman, is a small-town principal who worked with Douglas during the late 50s. Douglas has personally spoken on his behalf.
+
+<hr>
 
 [? if weyburn_campaigning = 0 : We have done little to no campaigning in Weyburn for this by-election. ?]
 
@@ -28,7 +33,7 @@ However, in recent weeks, Weyburn has experienced a flurry of political activity
 
 [? if weyburn_campaigning >= 3 : We have done extensive campaigning in Weyburn ?]
 
-[? if weyburn_campaigning >= 2 : The Regina Leader-Post is describing the by-election as "the most costly byelection campaign ever waged on behalf of a government in Saskatchewan's history" and hopes that "the voters will not be bedazzled by the flamboyant [+ party_names.ccf +] campaign..." ?]
+[? if weyburn_campaigning >= 2 : The Regina Leader-Post is criticizing the government's expensive campaign and is calling for voter's to not be "bedazzled" by our "flamboyant campaign in electing Mr. Reiman".  ?]
 
 - @weyburn_medicare: Focus our campaign in Weyburn on the Medicare plan
 - @weyburn_campaigning: Let's campaign in Weyburn
@@ -37,6 +42,7 @@ However, in recent weeks, Weyburn has experienced a flurry of political activity
 @weyburn_medicare
 choose-if: weyburn_medicare == 0
 on-arrival: weyburn_medicare = 1
+unavailable-subtitle: We have already made Medicare part of our Weyburn campaign
 go-to: weyburn_byelection
 
 @weyburn_campaigning
@@ -118,14 +124,6 @@ go-to: ccf_wins_weyburn if ccf_weyburn > lps_weyburn; lps_wins_weyburn if lps_we
 
 
 = Weyburn By-Election Results
-
-<div class="face-figure"><img class="face-img" src="img/cities/Weyburn_Overhead.jpg"></div>
-
-<br>
-<br>
-<br>
-<br>
-<br>
 
 <div style='justify-content: center; text-align: center;'>
 <div id="weyburn_results_bar"></div><br>
