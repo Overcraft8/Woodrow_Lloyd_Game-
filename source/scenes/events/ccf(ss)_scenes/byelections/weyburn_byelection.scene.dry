@@ -13,11 +13,10 @@ on-arrival: {!
         Q.lps_weyburn_advantage += 2;
     }
 !}
-face-image: img/cities/Weyburn_Overhead.jpg
 
-= Douglas' Seat up for Grabs
+= Weyburn Byelection
 
-# <div class="face-figure"><img class="face-img" src="img/cities/Weyburn_Overhead.jpg"></div>
+<div class="face-figure"><img class="face-img" src="img/cities/Weyburn_Overhead.jpg"></div>
 
 Tommy Douglas' old provincial seat (now vacant), Weyburn, should by all accounts, be a safe seat for any [+ party_names.ccf +] candidate. 
 

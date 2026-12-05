@@ -344,6 +344,9 @@ window.election_results_display = function(region_id, path) {
 document.addEventListener('click', function(event) {
     if (!event.target.closest('.district')) {
         document.getElementById('region-info-label')?.remove();
+        document.querySelectorAll('.district.active').forEach(function(el) {
+            el.classList.remove('active');
+        });
     }
 });
 
@@ -352,19 +355,30 @@ document.addEventListener('click', function(event) {
 
 window.election_map_colors = function() {
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
+    if (!Q) return;
+    
+    const margin_colours = {
+        ccf:  ['#D29C28', '#B88720', '#956A16'],
+        pcps: ['#0055A5', '#004080', '#002B59'],
+        scps: ['#49BE39', '#329126', '#21651A'],
+        lps:  ['#BE0028', '#990020', '#700018']
+    };
 
-    for (var d of Q.district_results_legislative) {
+    for (var d of Q.district_results_legislative || []) {
         var el = document.getElementById(d.name);
         if (!el) continue;
+
+        var colors = margin_colours[d.winner];
+        if (!colors) continue;
 
         var votes = Object.values(d.votes).sort((a, b) => b - a);
         var margin = (votes[0] || 0) - (votes[1] || 0);
 
-        var intensity = Math.min(65 + margin * 0.5, 100);
+        var index = margin < 5 ? 0 : margin < 15 ? 1 : 2;
 
-        el.style.fill = `color-mix(in srgb, ${Q.party_colours[d.winner]} ${intensity}%, black)`;
+        el.style.fill = colors[index];
     }
-}
+};
 
 
 
