@@ -310,9 +310,9 @@ George Hara Williams is now an advisor.
 
 @add_cll
 title: Civic Labor League
-subtitle: <img src="img/protests/regina_riot_protest.jpg" class="face-image"><span>The CLL is an alliance of Social Democrats and Communists contesting Municipal Politics.</span>{!<br><br>!}
+subtitle: <img src="img/crowds/regina_riot_protest.jpg" class="face-image"><span>The CLL is an alliance of Social Democrats and Communists contesting Municipal Politics.</span>{!<br><br>!}
 is-card: true
-card-image: img/protests/regina_riot_protest.jpg
+card-image: img/crowds/regina_riot_protest.jpg
 tags: labour_advisor
 view-if: cll_advisor = 0 and n_advisors < 3 and labour_resign = 0
 on-arrival: cll_advisor = 1; n_advisors += 1; labour_strength += 5

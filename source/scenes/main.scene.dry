@@ -100,7 +100,7 @@ go-to: medicare_ground_response if medicare_strike > 0
 @medicare_ground_response
 title: Strike Response
 call: main
-set-bg: img/protests/anti_medicare_rally_colored.jpg
+set-bg: img/crowds/anti_medicare_rally_colored.jpg
 is-hand: true
 max-cards: 3
 
