@@ -31,8 +31,8 @@ style: start-scene
 [
 
 {!<div style="width: 30.7em;padding:  0 0 0 0;font-family: Isometra, monospace;line-height: 2em;text-shadow: 6px 2px 4px black;">
-    <!-- <h1 style="color:green;margin: 0 0 0 0;">Social Democracy: </h1> -->
-    <h1 style="color:orange;margin:0.5em 0 0 0;">The Lloyd Years</h1>
+    <h1 style="color:orange;margin:0.5em 0 0 0;">The Lloyd Years: </h1>
+    <h1 style="color:green;margin: 0 0 0 0;">An Alternate History</h1>
 </div>!}
 
 ]
