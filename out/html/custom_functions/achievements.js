@@ -45,7 +45,7 @@ window.achievements_list = {
     {
       "id": "sask-waffle",
       "name": "Towards a Socialist Saskatchewan",
-      "description": "Retain the Premiership whilst enacting policies of the 'Waffle Group'",
+      "description": "Retain the Premiership whilst enacting the policies of the 'Waffle Group'",
       "difficulty": 4,
       "image": "img/graphics/cd_waffle.jpg"
     },
@@ -72,10 +72,17 @@ window.achievements_list = {
     }, 
     {
       "id": "indigenous-responsibility",
-      "name": "Corralling the Buffallo",
+      "name": "Corralling the Buffalo",
       "description": "Negotiate the administering of Indian welfare and programs to the province of Saskatchewan",
       "difficulty": 4,
       "image": "img/misc_photos/big_bear_fort_pitt.jpg"
+    }, 
+    {
+      "id": "community-clinics",
+      "name": "Keeping the Doors Open",
+      "description": "The community clinics are preserved as an alternative to private physician services",
+      "difficulty": 4,
+      "image": "img/misc_photos/polio_clinic.jpg"
     }, 
   ]
 }

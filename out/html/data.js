@@ -354,7 +354,7 @@ const colourList = [{
     }, */
     // Ideologies
     {
-        word: ['The Lloyd Years', 'Social Democracy: The Lloyd Years'], 
+        word: ['The Lloyd Years'], 
         style: "color: #e06a2a; font-weight: bold;"
     },
     {

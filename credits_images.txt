@@ -163,8 +163,11 @@ cd_waffle.jpg - https://coat.ncf.ca/Roy/Peace.htm
 potash_operation.jpg - https://magazine.cim.org/en/mining-the-archives/potash-production-comes-to-the-prairies-en/
 more_abundant.png - https://www.saskarchives.com/sites/default/files/2022-09/doctor_strike_1962_combined_learning_package.pdf?
 safeguard_health.png - https://www.saskarchives.com/sites/default/files/2022-09/doctor_strike_1962_combined_learning_package.pdf?
+polio_clinic.jpg - https://thecanadianencyclopedia.ca/en/article/public-health
 
 Election Maps: https://www.election-atlas.ca/sask/
+
+
 
 # Misc
 

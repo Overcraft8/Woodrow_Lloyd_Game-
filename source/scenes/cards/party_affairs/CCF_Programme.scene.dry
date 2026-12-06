@@ -48,7 +48,7 @@ face-image: img/interiors/ipsco.jpg
 
 = Economic Plan
 
-Traditionally, our party has pursued a compromise economic policy designed to foster a mixed economy. It involves empowering the state corporations and cooperatives of all types while leaving room open for private enterprise where public funds are insufficient, technical expertise lacking, or political will nonexistent. Over the years, provincial capital has been seen by the party bureaucracy as insufficient to develop the province at the pace of neighbouring provinces. Thus, the party has moderated it's stance on private enterprise with business still controlling a large portion of the province's economy, most notably in mineral and manufacturing development.
+Traditionally, our party has pursued a compromise economic policy designed to foster public ownership where most needed. It has involved Crown Corporations managing utilities, telecommunications, and transportation while co-operatives are encouraged to compete with private enterprise. The party bureaucracy believes provincial capital insufficient to develop the economy at the pace of neighbouring provinces. Thus, the party has moderated it's stance on private enterprise with business still controlling a large portion of the province's economy, most notably in mineral and manufacturing development.
 
 Current Economic Direction : [+ economic_direction +]
 
@@ -68,7 +68,7 @@ subtitle: A rapid expansion of Crown Corporations in the Mineral and Manufacturi
 on-arrival: ccf_socialism += 3; state_plan += 1; managerial_dissent += 10
 
 @inducing_enterprise
-title: Private Capital has played a key role in the province's development, we should not disregard the benefits of them
+title: Private Capital has played a key role in the province's development, we should focus on getting them active in development
 subtitle: Attempt to develop the province's economy at a faster rate with generous incentives to private enterprise
 on-arrival: ccf_socialism -= 5; inducing_enterprise += 1; ccf_socialism -= 5; socialism_support -= 3
 
