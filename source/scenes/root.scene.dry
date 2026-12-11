@@ -15,7 +15,7 @@ on-arrival: {!
     // document.getElementById('header-links').style.display = 'none'; 
     document.getElementById('content').style.background = 'linear-gradient(rgba(232, 220, 195, 0), rgba(232, 220, 195, 0)), center 72% / cover no-repeat';
     document.getElementById('content').style.border = `0px solid #000`;
-    var collage = `<div id='start_collage' style="background: url('img/CCF/Lloyd_Years.png') center 72% / cover no-repeat;width: 25em;display: block;height: 20em;border: 3px ridge #4b422b;margin-top:2em;"></div>`
+    var collage = `<div id='start_collage' style="background: url('img/CCF/Lloyd_Years.png') center 72% / cover no-repeat;width: 30em;display: block;height: 24em;border: 3px ridge #4b422b;margin-top:2em;"></div>`
     var collage_div = document.createElement('div');
     collage_div.innerHTML = collage;
     document.getElementById('center_panel_holder').prepend(collage_div.firstChild);
@@ -2717,9 +2717,13 @@ In the poor and largely inaccessible north, dominated demographically by First N
 
 @Information
 
-This project is intended as a commemoration of two things. Firstly, the Canadian Medical Care system which I have personal experience with and gratitude for, and whose foundations were laid in the setting of this game. Secondly, I intend for this game to help keep the memory of Woodrow Stanley Lloyd, eighth premier of Saskatchewan alive, whose accomplishments are largely unrecognized (unfortunately!) by the broader public at the time of this message. I must give a thanks to Dianne Lloyd for producing such a compelling biography ("Woodrow | A Biography of W. S. Lloyd") on her father. It moved me deeply and encouraged me to venture on this expedition which I have no regrets for. 
+This project is intended as a commemoration of two things. Firstly, the Canadian Medical Care system which I have personal experience with and gratitude for, and whose foundations were laid in the setting of this game. 
+
+Secondly, I hope that this game will help keep the memory of Woodrow Stanley Lloyd, eighth premier of Saskatchewan alive, whose accomplishments are largely unrecognized (unfortunately!) by the broader public at the time of this message. I must give a thanks to Dianne Lloyd for producing such a compelling biography ("Woodrow | A Biography of W. S. Lloyd") on her father. It moved me deeply and encouraged me to venture on this expedition which I have no regrets for. 
 
 This mod reflects only on my views, not on the views of any third party. 
+
+<hr>
 
 *Terms Used*
 
