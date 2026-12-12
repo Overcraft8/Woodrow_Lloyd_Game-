@@ -1,11 +1,17 @@
 
+.pinned-card:has(> a.card[card-id="woodrow_lloyd"]) {
+    width: 155px;
+    max-width: 155px;
+}
+
 a.card[card-id="woodrow_lloyd"] {
-    width: 140px;
-    height: 175px;
+    width: 125px;
+    height: 160px;
     border-color: orange;
 }
 
 a.card[card-id="woodrow_lloyd"] .card-img {
-    width: 140px;
-    height: 175px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }

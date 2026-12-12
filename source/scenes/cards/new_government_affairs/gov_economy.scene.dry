@@ -20,22 +20,18 @@ on-display: {!
     d3.select("#economic_history").datum(Q.economic_records).call(lines_3);
 !}
 on-arrival: {!
-    if (Q.economic_direction === "Returning to Phelps") {
-    document.documentElement.style.setProperty(
-        '--economy-choice-background',
-        'url("img/portraits/PhelpsJoe.jpg")'
-    ); 
-    }
-    else if (Q.economic_direction === "Douglas Model") {
-    document.documentElement.style.setProperty(
-        '--economy-choice-background',
-        'url("img/portraits/DouglasTommy.jpg")'
-    );
-    }
-    else if (Q.economic_direction === "Inducing Enterprise") {
+    var portraits = {
+        "Returning to Phelps": "img/portraits/PhelpsJoe.jpg",
+        "Douglas Model": "img/portraits/DouglasTommy.jpg",
+        "Inducing Enterprise": "img/portraits/PhelpsJoe.jpg"
+    };
+
+    var portrait = portraits[Q.economic_direction];
+
+    if (portrait) {
         document.documentElement.style.setProperty(
             '--economy-choice-background',
-            'url("img/portraits/PhelpsJoe.jpg")'
+            `url("${portrait}")`
         );
     }
 !}
