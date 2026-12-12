@@ -10,7 +10,7 @@
                 },
                 {
                     title: "Coaxing The Piano - Willie Eckstine",
-                    src: "music/CoaxingThePiano.mp3"
+                    src: "music/CoaxingthePiano.mp3"
                 },
             ];
 
