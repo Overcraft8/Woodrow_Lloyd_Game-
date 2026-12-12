@@ -416,6 +416,16 @@
   min-width: 0;
 }
 
+.economy-scene .choices a[data-choice="4"] {
+    color: #b58b45;
+    font-weight: bold;
+}
+
+
+
+
+
+
 .panel_holder {
   text-align:center; 
   display:flex; 

@@ -2160,8 +2160,6 @@ Q.gov_timer = 0;
 
 Q.media_timer = 0;
 Q.media_established = 0;
-Q.media_construction_timer = 0;
-Q.media_power = 0;
 Q.agri_prog_timer = 0;
 Q.infra_prog_timer = 0;
 Q.labour_prog_timer = 0;

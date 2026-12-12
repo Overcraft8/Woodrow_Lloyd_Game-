@@ -2,16 +2,13 @@ title: Media
 new-page: true
 is-card: true
 tags: party_affairs
-view-if: media_timer <= 0 and media_power >= 1
+view-if: media_timer <= 0
 on-arrival: month_actions += 1; media_timer += 6
-card-image: img/Farmer_Labour_News.jpg
+card-image: img/CCF/sask_gov_humanity_first.png
 #subtitle: Setting the direction for our newspapers and radio.
 
-= Media
+The Saskatchewan CCF is aided by a small media presence through *The Commonwealth*, our weekly paper. 
 
-[? if media_power >= 3: The [+ party_names.ccf +] has little media presence and we are susceptible to the larger parties' monopoly on news...?]
-
-- @establishing
 - @commercial
 - @campaign
 - @ideological
@@ -23,19 +20,8 @@ card-image: img/Farmer_Labour_News.jpg
 - @easy_discard
 - @cancel_advisor_action
 
-@establishing
-title: We must first establish a media presence. 
-subtitle: -3 resources
-choose-if: media_established = 0
-view-if: media_established = 0
-on-arrival: media_established += 1;
-
-We have successfully bought out a small publisher in the largest city of Saskatoon. Our newspaper has been named "North Star". 
-
-
-
 @commercial
-title: Make our newspapers more commercialized by broadening their appeal beyond party supporters.
+title: Make our newspaper more commercialized by broadening its appeal beyond party supporters.
 subtitle: This might upset ideological purists, but it may bring in more funds and perhaps expose the middle class to socialist views.
 view-if: media_established = 1
 on-arrival: resources += 1; commercialized_media += 1; new_middle_ccf += 4*(1 - dissent); old_middle_ccf += 3*(1-dissent); left_dissent += 10; labour_dissent += 10
@@ -43,7 +29,7 @@ on-arrival: resources += 1; commercialized_media += 1; new_middle_ccf += 4*(1 - 
 Our commercialized newspapers are able to bring in more funds. However, the left and labour factions express their displeasure.
 
 @campaign
-title: The purpose of our media is to elect more Social Democrats.
+title: The purpose of our media is to elect more [? if party_names.ccf == 'CCF-NDP' : CCFers ?][? if party_names.ccf == 'SNDP' : NDPers ?]
 subtitle: Our newspapers will focus on the electoral campaign.
 view-if: media_established = 1
 on-arrival: campaign_media += 1; workers_ccf += 4*(1 - dissent); unemployed_ccf += 2*(1-dissent);

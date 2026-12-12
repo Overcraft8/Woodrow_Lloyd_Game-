@@ -1,6 +1,6 @@
 title: Economy
 new-page: true
-style: gov-scene
+style: gov-scene economy-scene
 on-display: {!
     var width = 500;
     var height = 500;

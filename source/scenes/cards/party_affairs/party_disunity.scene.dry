@@ -3,7 +3,7 @@ new-page: true
 is-card: true
 view-if: party_disunity_timer = 0 and (dissent >= 0.3 or (managerial_dissent > 30 and not moderates_resign) or (agrarian_dissent > 30 and not agrarians_resign) or (left_dissent > 30 and not sapd_formed) or (labour_dissent > 30 and not unions_independent) or (neorevisionist_dissent > 30 and neorevisionism))
 on-arrival: month_actions += 1; party_disunity_timer = 4
-card-image: img/Assemblysfraktion_der_[+ party_names.ccf +].jpg
+card-image: img/Calgary_Conference.jpg
 frequency: 200
 tags: party_affairs
 
@@ -13,10 +13,10 @@ tags: party_affairs
 
 The party is being torn apart by internal dissent. Upset at the leadership and general direction, factions have started sabotaging their rivals, hampering our efforts to win votes and carry out our policies.
 
-[? if managerial_dissent > 30 : The moderates are upset at our direction.  ?]
-[? if agrarian_dissent > 30 : The centrists are displeased with the direction of our party. ?]
-[? if labour_dissent > 30 : The trade unions disagree with our present course of action. ?]
-[? if left_dissent > 30: Leftists are making noises about another party split. ?]
+[? if managerial_dissent > 30 : The Managerial Wing are upset at our direction.  ?]
+[? if agrarian_dissent > 30 : The Agrarians are displeased with the direction of our party. ?]
+[? if labour_dissent > 30 : The unions disagree with our present course of action. ?]
+[? if left_dissent > 30: Leftists are disappointed in our noncommittance to socialism. ?]
 [? if neorevisionist_dissent > 30 and neorevisionism = 1 : Neorevisionists are in disagreement about our political direction. ?]
 
 Something must be done to reinforce party unity.
