@@ -25,7 +25,7 @@ on-departure: {!
     document.getElementById('content').style.border = ``;
     document.getElementById('start_collage').remove();
 !}
-set-bg: img/cities/rokeby_overhead.jpg
+set-bg: img/misc_photos/erikawittlieb-prairie-2667599.jpg
 style: start-scene
 
 [
