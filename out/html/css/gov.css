@@ -416,7 +416,7 @@
   min-width: 0;
 }
 
-.economy-scene .choices li:has(> a[data-choice="4"]) {
+.economy-scene .choices li:has(> a[data-choice="0"]) {
     padding-left: 12px;
     border-radius: 3px;
     background-image:

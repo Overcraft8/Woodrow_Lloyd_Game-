@@ -195,7 +195,7 @@ const colourList = [{
         style: "color: #d29c28; font-weight: bold;"
     },
     {
-        word: ['NDP', 'New Democratic Party', 'Saskatchewan New Democratic Party', 'SNDP', 'NDPers'], 
+        word: ['NDP', 'New Democratic Party', 'Saskatchewan New Democratic Party', 'SNDP', 'New Democrats'], 
         style: "color: #D26E28; font-weight: bold;"
     },
     {

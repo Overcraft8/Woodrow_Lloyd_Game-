@@ -2122,7 +2122,7 @@ Q.timers = ['advisor_action', 'confronting_scps', 'crisis_program',
             // New party ones
 
             'organizations_relations', 'riding_orgs', 'recruitment',
-            'intra_party_relations', 'programme', 
+            'intra_party_relations', 'programme', 'meetings',
 
             // new govt
             'gov', 
@@ -2156,6 +2156,7 @@ Q.international_relations_timer = 0;
 Q.iron_front_timer = 0;
 
 Q.gov_timer = 0;
+Q.meetings_timer = 0; 
 
 
 Q.media_timer = 0;
@@ -2410,7 +2411,7 @@ Q.medicare_panel = function() {
         content.style.cssText = `max-width: 100em;width: 50em;position: absolute;left: 1em;top: 5em;`
         content.style.backgroundColor = '#f6f1e5';
         right_sidebar.style.cssText = "position:fixed;top:10vh;right:0.5em;background-color:#f6f1e5";
-        window.ChangeTab('right', 'status_right.medicare_strike', 'none')
+        window.ChangeTab('right', 'status_right.medicare_strike', 'none');
     };
 
 
@@ -2514,6 +2515,7 @@ on-arrival: {!
     Q.party_names.ccf = 'SNDP';
     Q.premier_party = 'SNDP';
     window.ChangeTab('left', 'status', 'main_tab');
+    window.ChangeTab('left', 'status', 'main_tab');
 !}
 go-to: selecting_difficulty
 
@@ -2584,7 +2586,8 @@ on-departure: {!
 document.getElementById('topbar').style.display = ''; 
 document.getElementById('tools_wrapper').style.display = ''; 
 document.getElementById('game-title').style.display = ''; 
-document.getElementById('game-author').style.display = ''; 
+document.getElementById('game-author').style.display = '';
+window.ChangeTab('right', 'important_matters', 'important_matters_tab'); 
 !}
 go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 

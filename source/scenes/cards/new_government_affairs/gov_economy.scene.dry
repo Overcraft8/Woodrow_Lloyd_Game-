@@ -109,12 +109,12 @@ Government Economic Policy : [+ economic_direction +]
 
 [? if economic_direction == 'Inducing Enterprise' : [+ party_names.ccf +] has undergone another significant moderation in an attempt to attract private capital into the province. Private industry has already had a strong foothold in the mineral sector of Alberta and manufacturing sector of Manitoba. Perhaps this could be a harbinger of good things to come. ?]
 
+- @douglas_model
+- @return_phelps
 - @attract_industry
 - @cooperative_technical_aid
 - @cooperative_financial_aid
 - @housing_finance
-- @douglas_model
-- @return_phelps
 
 @housing_finance
 title: Financing Housing

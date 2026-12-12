@@ -7,7 +7,7 @@ on-arrival: month_actions += 1; media_timer += 6
 card-image: img/graphics/sask_gov_humanity_first.png
 #subtitle: Setting the direction for our newspapers and radio.
 
-The Saskatchewan CCF is aided by a small media presence through *The Commonwealth*, our weekly paper. 
+The [+ party_names.ccf +] is aided by a small media presence through *The Commonwealth*, our weekly paper. 
 
 - @commercial
 - @campaign
@@ -28,11 +28,11 @@ on-arrival: resources += 1; commercialized_media += 1; new_middle_ccf += 4*(1 - 
 Our commercialized newspapers are able to bring in more funds. However, the left and labour factions express their displeasure.
 
 @campaign
-title: The purpose of our media is to elect more [? if party_names.ccf == 'CCF-NDP' : CCFers ?][? if party_names.ccf == 'SNDP' : NDPers ?]
+title: The purpose of our media is to elect more [? if party_names.ccf == 'CCF-NDP' : CCFers ?][? if party_names.ccf == 'SNDP' : New Democrats ?]
 subtitle: Our newspapers will focus on the electoral campaign.
 on-arrival: campaign_media += 1; workers_ccf += 4*(1 - dissent); unemployed_ccf += 2*(1-dissent);
 
-Our campaign media is mostly reaching the workers who are already saturated with Socialist propaganda, but it must be doing *something*, or at least that is what we hope.
+Our campaign media is mostly reaching workers and farmers who are already inundated with our party after decades of close relations. 
 
 @ideological
 title: We will have vibrant ideological debate within our newspapers.
