@@ -21,9 +21,9 @@ on-display: {!
 !}
 on-arrival: {!
     var portraits = {
-        "Returning to Phelps": "img/portraits/PhelpsJoe.jpg",
-        "Douglas Model": "img/portraits/DouglasTommy.jpg",
-        "Inducing Enterprise": "img/portraits/PhelpsJoe.jpg"
+        "Returning to Phelps": "../img/portraits/PhelpsJoe.jpg",
+        "Douglas Model": "../img/portraits/DouglasTommy.jpg",
+        "Inducing Enterprise": "../img/portraits/PhelpsJoe.jpg"
     };
 
     var portrait = portraits[Q.economic_direction];
