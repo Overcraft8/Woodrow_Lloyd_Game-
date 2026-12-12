@@ -16,6 +16,7 @@ function addMonths(date, months) {
 d3.linegraph = function(noTicks, noDots, parties, partyColors, partyNames, dataMax, dataMin, additionalMonths) {
 
     var Q = window.dendryUI?.dendryEngine?.state?.qualities;
+    var ccf_name = Q.party_names.ccf || 'CCF-NDP';
     
     /* params */
     if (!parties) {
@@ -25,7 +26,7 @@ d3.linegraph = function(noTicks, noDots, parties, partyColors, partyNames, dataM
         partyColors = {'ccf': '#d29c28', 'cpc_s': '#920c0c', 'lps': '#BE0028', 'pps': '#7e741ab3', 'pcps': '#0055A5', 'scps': '#49be39', 'other': '#a0a0a0'};
     }
     if (!partyNames) {
-        partyNames = {'ccf': CCF-NDP, 'cpc_s': 'CPC(S)', 'lps': 'LPS', 'pps': 'PPS', 'pcps': 'PCPS', 'scps': 'SCPS', 'other': 'Others'};
+        partyNames = {'ccf': ccf_name, 'cpc_s': 'CPC(S)', 'lps': 'LPS', 'pps': 'PPS', 'pcps': 'PCPS', 'scps': 'SCPS', 'other': 'Others'};
     }
     if (!additionalMonths) {
         additionalMonths = 10;
