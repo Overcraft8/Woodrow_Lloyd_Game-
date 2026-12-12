@@ -101,13 +101,13 @@ on-arrival: {!
 {!</div>!}
 ]
 
-Government Economic Policy : [+ economic_direction +]
-
-[? if economic_direction == 'Douglas Model' : Current [+ party_names.ccf +] policy is to continue Douglas' approach of mixing state ownership, co-operatives, and private enterprise in a pragmatic manner, attempting to maintain the province's economic growth while producing a mixed economic outlook tailored to Saskatchewan needs. ?]
-
-[? if economic_direction == 'Returning to Phelps' : After much intra-party struggle, Joe Phelps' state-directed economic policy is back on the board. Necessarily, this means an expansion of Crown Corporations, particularly in the mineral and manfuacturing sectors which the Douglas administration largely left to private business. ?]
-
-[? if economic_direction == 'Inducing Enterprise' : [+ party_names.ccf +] has undergone another significant moderation in an attempt to attract private capital into the province. Private industry has already had a strong foothold in the mineral sector of Alberta and manufacturing sector of Manitoba. Perhaps this could be a harbinger of good things to come. ?]
+# Government Economic Policy : [+ economic_direction +]
+# 
+# [? if economic_direction == 'Douglas Model' : Current [+ party_names.ccf +] policy is to continue Douglas' approach of mixing state ownership, co-operatives, and private enterprise in a pragmatic manner, attempting to maintain the province's economic growth while producing a mixed economic outlook tailored to Saskatchewan needs. ?]
+# 
+# [? if economic_direction == 'Returning to Phelps' : After much intra-party struggle, Joe Phelps' state-directed economic policy is back on the board. Necessarily, this means an expansion of Crown Corporations, particularly in the mineral and manfuacturing sectors which the Douglas administration largely left to private business. ?]
+# 
+# [? if economic_direction == 'Inducing Enterprise' : [+ party_names.ccf +] has undergone another significant moderation in an attempt to attract private capital into the province. Private industry has already had a strong foothold in the mineral sector of Alberta and manufacturing sector of Manitoba. Perhaps this could be a harbinger of good things to come. ?]
 
 - @douglas_model
 - @return_phelps

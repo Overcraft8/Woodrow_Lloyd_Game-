@@ -2456,9 +2456,9 @@ For more information on the politics and government of Saskatchewan, see the "Li
 
 @game_intro
 subtitle: Our Party Darling is gone...
-audio: shuffle music/ccf_song.m4a music/WHITERIVERSTOMP.mp3
 face-image: img/cities/craven_scene.jpg
 new-page: true
+# audio: shuffle music/ccf_song.m4a music/WHITERIVERSTOMP.mp3
 
 = A Changing Saskatchewan
 
@@ -2579,7 +2579,6 @@ go-to: 1932_main
 
 @1932_main
 subtitle: The struggle begins
-audio: shuffle music/CoveredWagonDays.mp3 music/WhiteRiverStomp.mp3 music/CoaxingthePiano.mp3 music/OCanadaColdstreamGuards.mp3 music/COURAGE.mp3
 new-page: true
 on-departure: {!
     // Reverting start menu graphics
@@ -2590,6 +2589,7 @@ document.getElementById('game-author').style.display = '';
 window.ChangeTab('right', 'important_matters', 'important_matters_tab'); 
 !}
 go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
+# audio: shuffle music/CoveredWagonDays.mp3 music/WhiteRiverStomp.mp3 music/CoaxingthePiano.mp3 music/OCanadaColdstreamGuards.mp3 music/COURAGE.mp3
 
 = November 1961
 

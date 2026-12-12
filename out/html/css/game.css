@@ -1134,6 +1134,25 @@ a.status_panel_info {
   visibility: visible;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .election_results_display {
   background-color: var(--content-bg-color);
   padding: 6px 10px;
@@ -1160,4 +1179,64 @@ a.status_panel_info {
   cursor: pointer;
   stroke: #fff1c2;
   stroke-width: 2px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: #20242c;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+    width: 220px;
+    font-family: Arial, sans-serif;
+}
+
+#music-player-title {
+    font-size: 13px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#music-player-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+#music-player button {
+    background: #383e49;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#music-player button:hover {
+    background: #555e6d;
+}
+
+#music-player button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
 }

@@ -438,7 +438,7 @@
     text-shadow: 1px 2px 4px black;
 }
 
-.economy-scene .choices a[data-choice="4"] {
+.economy-scene .choices a[data-choice="0"] {
      color: white !important;
     display: block;
     width: 100%;

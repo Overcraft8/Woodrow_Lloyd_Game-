@@ -669,7 +669,7 @@ document.addEventListener('mouseover', function(e) {
     // Get the current shift amount (defaults to 0)
     var currentShift = parseFloat(tooltipText.style.getPropertyValue('--tt-shift')) || 0;
 
-    // Calculate where the edges WOULD be if the tooltip was perfectly centered
+    // Calculate where the edges would be if the tooltip was perfectly centered
     var naturalLeft = rect.left - currentShift;
     var naturalRight = rect.right - currentShift;
 
@@ -689,5 +689,27 @@ document.addEventListener('mouseover', function(e) {
         tooltipText.style.setProperty('--tt-shift', newShift + 'px');
     }
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 console.log('asdasdasdasd')
