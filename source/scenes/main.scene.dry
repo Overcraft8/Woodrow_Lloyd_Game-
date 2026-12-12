@@ -20,7 +20,7 @@ max-cards: 3
 - @party
 - @gov_direction
 - #advisor
-- @family_time
+- @woodrow_lloyd
 - @lloyd_government
 - @shuffle_leadership_pinned
 
@@ -50,7 +50,7 @@ max-cards: 4
 - @party
 - @gov_direction
 - #advisor
-- @family_time
+- @woodrow_lloyd
 - @lloyd_government
 # - @shuffle_leadership_pinned
 

@@ -4,7 +4,7 @@ is-card: true
 tags: party_affairs
 view-if: media_timer <= 0
 on-arrival: month_actions += 1; media_timer += 6
-card-image: img/CCF/sask_gov_humanity_first.png
+card-image: img/graphics/sask_gov_humanity_first.png
 #subtitle: Setting the direction for our newspapers and radio.
 
 The Saskatchewan CCF is aided by a small media presence through *The Commonwealth*, our weekly paper. 
@@ -23,7 +23,6 @@ The Saskatchewan CCF is aided by a small media presence through *The Commonwealt
 @commercial
 title: Make our newspaper more commercialized by broadening its appeal beyond party supporters.
 subtitle: This might upset ideological purists, but it may bring in more funds and perhaps expose the middle class to socialist views.
-view-if: media_established = 1
 on-arrival: resources += 1; commercialized_media += 1; new_middle_ccf += 4*(1 - dissent); old_middle_ccf += 3*(1-dissent); left_dissent += 10; labour_dissent += 10
 
 Our commercialized newspapers are able to bring in more funds. However, the left and labour factions express their displeasure.
@@ -31,7 +30,6 @@ Our commercialized newspapers are able to bring in more funds. However, the left
 @campaign
 title: The purpose of our media is to elect more [? if party_names.ccf == 'CCF-NDP' : CCFers ?][? if party_names.ccf == 'SNDP' : NDPers ?]
 subtitle: Our newspapers will focus on the electoral campaign.
-view-if: media_established = 1
 on-arrival: campaign_media += 1; workers_ccf += 4*(1 - dissent); unemployed_ccf += 2*(1-dissent);
 
 Our campaign media is mostly reaching the workers who are already saturated with Socialist propaganda, but it must be doing *something*, or at least that is what we hope.
@@ -39,7 +37,6 @@ Our campaign media is mostly reaching the workers who are already saturated with
 @ideological
 title: We will have vibrant ideological debate within our newspapers.
 subtitle: There will be space for all factions to air their views.
-view-if: media_established = 1
 on-arrival: left_dissent -= 6; labour_dissent -= 6; agrarian_dissent -= 6; managerial_dissent -= 6; neorevisionist_dissent -= 6
 
 This has been our media course historically, and it has successfully paved over the many tensions in our party.
@@ -49,7 +46,7 @@ title: Why not fund a radio station?
 subtitle: -2 resources
 choose-if: resources >= 2
 unavailable-subtitle: Not enough resources.
-view-if: radio = 0 and media_established = 1
+view-if: radio = 0
 on-arrival: radio += 1; resources -= 2; new_middle_ccf += 4*(1 - dissent); old_middle_ccf += 3*(1 - dissent); workers_ccf += 2*(1 - dissent); labour_dissent += 5; socialism += 3*(1 - dissent); nationalism -= 3*(1 - dissent) if pacifism > 1; pro_republic += 3*(1-dissent) if democratization > 1
 
 Our new radio station allows us to connect to people in a more intimate setting than before, spreading the message of socialism along with music and other popular content. Since most proletarians cannot afford family radios right now, we are reaching the middle class, a fact of which our labour comrades are painfully aware.
@@ -59,7 +56,7 @@ title: We must keep on building up our radio network.
 subtitle: -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-view-if: radio > 0 and radio <= 3 and media_established = 1
+view-if: radio > 0 and radio <= 3
 on-arrival: radio += 1; resources -= 1; new_middle_ccf += 5*(1 - dissent); old_middle_ccf += 3*(1 - dissent); workers_ccf += 3*(1 - dissent); socialism += 3*(1 - dissent); nationalism -= 3*(1 - dissent)*(pacifism-2) if pacifism > 2; pro_republic += 3*(1-dissent)*(democratization-2) if democratization > 2
 
 Our new radio network has a mix of popular and political programming, and is proving a success.
@@ -67,7 +64,7 @@ Our new radio network has a mix of popular and political programming, and is pro
 @radio_3
 title: We must keep on building up our radio network.
 subtitle: It is now financially self-sufficient, and does not require any more resources.
-view-if: radio > 3 and radio <= 5 and year <= 1931 and media_established == 1
+view-if: radio > 3 and radio <= 5 and year <= 1931
 on-arrival: radio += 1; new_middle_ccf += 5*(1 - dissent); old_middle_ccf += 4*(1 - dissent); workers_ccf += 4*(1 - dissent); farmers_ccf += 3*(1 - dissent); unemployed_ccf += 2*(1-dissent); socialism += 3*(1 - dissent); nationalism -= 3*(1 - dissent)*(pacifism-2) if pacifism > 2; pro_republic += 3*(1-dissent)*(democratization-2) if democratization > 2
 
 Our radio network has become a successful tool for spreading our message.
@@ -77,7 +74,7 @@ title: We should keep on supporting our radio network.
 subtitle: As radio becomes more common, the novelty is beginning to wear off, and radio is becoming saturated in society. -1 resources
 choose-if: resources >= 1
 unavailable-subtitle: Not enough resources.
-view-if: radio > 3 and (radio >= 6 or year >= 1932) and radio <= 9 and media_established == 1
+view-if: radio > 3 and (radio >= 6 or year >= 1932) and radio <= 9
 on-arrival: radio += 1; resources -= 1; new_middle_ccf += 3*(1 - dissent); old_middle_ccf += 2*(1 - dissent); workers_ccf += 3*(1 - dissent); farmers_ccf += 2*(1 - dissent); unemployed_ccf += 2*(1-dissent); socialism += 2*(1 - dissent); nationalism -= 2*(1 - dissent)*(pacifism-2) if pacifism > 2; pro_republic += 2*(1-dissent)*(democratization-2) if democratization > 2
 
 We are continuing to invest in our radio stations. Both commercial and political radio are becoming more prevalent, making it harder to spread our message amidst the competition.

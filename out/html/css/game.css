@@ -726,7 +726,6 @@ img {
     top: 50%;
 }
 
-/* smaller screens: hide left margin */
 @media screen and (max-width: 1200px) {
   .tools {
       margin-right: 0.4em;
@@ -736,13 +735,11 @@ img {
       margin-right: 0.4em;
   }
 }
-/* mobile: move the stat box to the top if the screen is too small,
- * and reduce font size slightly. */
 @media screen and (max-width: 560px) {
   body, #page {
   display: flex;
   flex-direction: column;
-  align-items: center;   /* horizontally centers children */
+  align-items: center;
   font-family: Verdana, Arial;
 }
   
@@ -765,7 +762,7 @@ img {
   }
   .tools {
     width: auto;
-    margin: 0.4em auto;   /* centers the panel */
+    margin: 0.4em auto; 
     text-align: center;
   }
   .tools.left {
@@ -837,7 +834,6 @@ img {
     border-bottom: none;
     box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
     
-    /* CRITICAL FOR IPHONE: Pushes button content up past iOS Home Indicator */
     padding-top: 0.5em;
     padding-left: 0.5em;
     padding-right: 0.5em;
@@ -849,14 +845,10 @@ img {
     padding: 10px;
   }
 
-  /* Add padding to page body so bottom bar doesn't obscure lowermost choices */
   body {
     padding-bottom: calc(5em + env(safe-area-inset-bottom)) !important;
   }
 }
-
-
-/* New stuff just for this game */
 
 /* colored box div */
 .box {

@@ -1,0 +1,11 @@
+
+a.card[card-id="woodrow_lloyd"] {
+    width: 140px;
+    height: 175px;
+    border-color: orange;
+}
+
+a.card[card-id="woodrow_lloyd"] .card-img {
+    width: 140px;
+    height: 175px;
+}

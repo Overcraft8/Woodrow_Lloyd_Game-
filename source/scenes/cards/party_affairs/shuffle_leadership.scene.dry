@@ -1,4 +1,4 @@
-title: Shuffle Leadership
+title: Shuffle Advisor
 new-page: true
 is-card: true
 tags: party_affairs
@@ -7,11 +7,11 @@ on-arrival: month_activities += 1; shuffle_leadership_timer = 8;
 card-image: img/CCF_Convention.jpg
 go-to: rm_main
 
-The various organizations of Saskatchewan exert considerable influence in both political and extrapolitical affairs. Our relationships and strategies regarding them owe much of the attention of the party. 
+The [+ party_names.ccf +] has no shortage of skilled politicans and public servants. Over the years, the mass of well trained and competent officials has become known as the "Saskatchewan Mafia". 
 
-- @rm_main: Remove Priority Organizations
-- @add_advisors: Add Priority Organizations
-- @remove_none: Don't change Priority Organizations.
+- @rm_main: Remove Advisor
+- @add_advisors: Add Advisor
+- @remove_none: Don't change our advisor.
 - @easy_discard
 
 
@@ -245,12 +245,12 @@ Underhill has been removed as a pinned organization.
 
 @add_advisors
 title: Add advisors
-choose-if: n_advisors < 3
-unavailable-subtitle: Maximum of 3 advisors.
+choose-if: n_advisors < 1
+unavailable-subtitle: We can only have 1 advisor.
 go-to: advisor_menu
 
 @advisor_menu
-title: Add other advisors.
+title: Add a different advisor.
 tags: agrarian_advisor, left_advisor, managerial_advisor, labour_advisor, neorev_advisor, party_advisor
 frequency: 1
 
