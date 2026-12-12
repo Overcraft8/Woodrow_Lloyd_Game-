@@ -19,6 +19,26 @@ on-display: {!
     lines_3.width(width).height(300);
     d3.select("#economic_history").datum(Q.economic_records).call(lines_3);
 !}
+on-arrival: {!
+    if (Q.economic_direction === "Returning to Phelps") {
+    document.documentElement.style.setProperty(
+        '--economy-choice-background',
+        'url("img/portraits/PhelpsJoe.jpg")'
+    );
+    if (Q.economic_direction === "Douglas Model") {
+    document.documentElement.style.setProperty(
+        '--economy-choice-background',
+        'url("img/portraits/DouglasTommy.jpg")'
+    );
+    }
+    if (Q.economic_direction === "Inducing Enterprise") {
+        document.documentElement.style.setProperty(
+            '--economy-choice-background',
+            'url("img/portraits/PhelpsJoe.jpg")'
+        );
+    }
+}
+!}
 
 [+ government_tabs +]
 
