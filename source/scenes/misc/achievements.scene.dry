@@ -1,4 +1,4 @@
-etitle: Achievements
+title: Achievements
 tags: endings
 on-arrival: {!
     window.achievements_loader('achievements_display');
