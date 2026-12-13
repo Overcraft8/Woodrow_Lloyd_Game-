@@ -134,12 +134,12 @@ Liberal Result (J.H. Staveley) : [+ lps_weyburn_proportion_display +]% / [+ lps_
 
 @ccf_wins_weyburn
 title: The CCF Wins Weyburn
-on-arrival: thatcher_ammunition -= 0.05; medicare_fallout -= 0.1 if weyburn_medicare; anti_medicare_strength -= 0.05 if weyburn_medicare
+on-arrival: thatcher_ammunition -= 0.05; medicare_fallout -= 1 if weyburn_medicare; anti_medicare_strength -= 0.05 if weyburn_medicare
 
 As expected, we have returned triumphant in Weyburn. [? if weyburn_medicare : Our extensive campaigning for the medicare plan has both spread national awareness due to the campaign's publicity but also raised the legitimacy of our healthcare plan. ?]
 
 @lps_wins_weyburn
 title: The LPS Wins Weyburn
-on-arrival: thatcher_ammunition += 0.05; lps_seats += 1; ccf_seats -= 1; medicare_fallout += 0.1 if weyburn_medicare; anti_medicare_strength += 0.1 if weyburn_medicare
+on-arrival: thatcher_ammunition += 0.05; lps_seats += 1; ccf_seats -= 1; medicare_fallout += 1 if weyburn_medicare; anti_medicare_strength += 0.1 if weyburn_medicare
 
 In an upset victory, Staveley has defeated Reiman in Tommy Douglas' old provincial seat. The LPS is taking the opportunity to portray the victory as a resounding rejection of both our plan and our socialism. 

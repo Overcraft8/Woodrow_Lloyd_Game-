@@ -1,0 +1,29 @@
+title: Potash Capital of the World
+subtitle: New Esterhazy Potash Mine
+new-page: true
+tags: event
+view-if: year = 1962 and month = 9
+max-visits: 1
+face-image: img/misc_photos/esterhazy_potash.jpg
+
+= Esterhazy Mine established
+
+It has been known since the 50s that Saskatchewan soil contains large amounts of potash, a potassium-containing mineral that is commonly used as a fertilizer. However, efforts to develop the province's potash resource have been shaky at best. Three companies in the 1950s had attempted to set up shop only to have development hampered by water seepage problems, ending short-lived production on the Patience Lake potash mine.  
+
+However, that trend seems to have been bucked. Inernational Minerals and Chemical Corporation has recently begun production at a mine near the small town of Esterhazy, an affirmative sign of the developing resource industry within our province. Repairs at Patience Lake are occuring as well, meaning production may begin again there in a few years time. All in all, royalties from potash bodes well for our fiscal standing in the coming years. 
+
+- @potash_good: Times are good!
+- @nationalize_potash: We should begin studying how to implement a government-owned Potash Company
+- @potash_encouragement: We should encourage potash development with tax concessions 
+
+@potash_good
+
+@nationalize_potash
+subtitle: Private Potash development was decided upon by the Douglas government's EAPB after extensive study. This may disunify the caucus. 
+choose-if: economic_direction == 'Returning to Phelps'
+
+@potash_encouragement
+unavailable-subtitle: This would affirm Thatcher's rhetoric and disunify the caucus. 
+choose-if: economic_direction == 'Inducing Enterprise'
+
+

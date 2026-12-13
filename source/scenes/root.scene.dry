@@ -27,6 +27,7 @@ on-departure: {!
 !}
 set-bg: img/misc_photos/erikawittlieb-prairie-2667599.jpg
 style: start-scene
+new-page: true
 
 [
 
@@ -324,7 +325,7 @@ Q.college_medicare = 0;
 Q.anti_medicare_strength = 0.60;
 Q.community_clinics = 0;
 Q.medicare_concessions = 3;
-Q.medicare_fallout = 0.2;
+Q.medicare_fallout = 2;
 
 
 
@@ -2721,9 +2722,9 @@ In the poor and largely inaccessible north, dominated demographically by First N
 
 This project is intended as a commemoration of two things. Firstly, the Canadian Medical Care system which I have personal experience with and gratitude for, and whose foundations were laid in the setting of this game. 
 
-Secondly, I hope that this game will help keep the memory of Woodrow Stanley Lloyd, eighth premier of Saskatchewan alive, whose accomplishments are largely unrecognized (unfortunately!) by the broader public at the time of this message. I must give a thanks to Dianne Lloyd for producing such a compelling biography ("Woodrow | A Biography of W. S. Lloyd") on her father. It moved me deeply and encouraged me to venture on this expedition which I have no regrets for. 
+Secondly, I hope that this game will help revitalize the memory of Woodrow Stanley Lloyd, eighth premier of Saskatchewan alive, whose accomplishments are largely unrecognized (unfortunately!) by the broader public at the time of writing this message. I must give a thanks to Dianne Lloyd for producing such a compelling biography ("Woodrow | A Biography of W. S. Lloyd") on her father. It moved me deeply and encouraged me to venture on this expedition.  
 
-This mod reflects only on my views, not on the views of any third party. 
+This game reflects only on my views, not on the views of any third party. 
 
 <hr>
 

@@ -138,6 +138,7 @@ Lloyd_and_wife.jpg - https://www.esask.uregina.ca/entry/lloyd_woodrow_stanley_19
 ipsco.jpg - https://esask.uregina.ca/entry/ipsco_inc.html
 air_ambulance.jpg - https://www.esask.uregina.ca/entry/air_ambulance.html
 DaviesBill.jpg - https://www.esask.uregina.ca/entry/davies_william_gwynne_1916-99.html
+esterhazy_potash.jpg - https://www.esask.uregina.ca/entry/potash_industry.html
 
 
 // ------------------------------------
