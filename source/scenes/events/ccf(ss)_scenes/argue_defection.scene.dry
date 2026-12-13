@@ -33,6 +33,13 @@ Q.district_party_favorization.bengough.lps = 3;
 Q.district_party_favorization.milestone.lps = 3; 
 !}
 
-In our own press conference answering to Argue, we dismiss Argue's attacks and 
+In our own press conference answering to Argue, we dismiss Argue's attacks. 
 
 @argue_silent
+subtitle: This may cause disunity in our caucus and with the NDP
+on-arrival: {!
+Q.farmers_ccf += 3; 
+Q.agrarian_dissent -= 5; 
+!}
+
+Newspapers are speculating why Premier Lloyd, representing the most agrarian province in the union, is remaining silent. 

@@ -4,6 +4,7 @@ on-arrival: {!
     window.achievements_loader('achievements_display');
 !}
 is-special: true
+new-page: true
 
 = Achievements
 
