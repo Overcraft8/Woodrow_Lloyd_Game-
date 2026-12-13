@@ -1,8 +1,9 @@
-title: Achievements
+etitle: Achievements
 tags: endings
 on-arrival: {!
     window.achievements_loader('achievements_display');
 !}
+is-special: true
 
 = Achievements
 
