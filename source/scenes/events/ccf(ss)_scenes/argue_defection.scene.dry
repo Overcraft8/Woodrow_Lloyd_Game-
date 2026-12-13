@@ -1,0 +1,38 @@
+title: Hazen Argue Defects
+new-page: true
+tags: event
+view-if: year = 1962 and month = 2 and week = 2
+priority: 100
+max-visits: 1
+face-image: img/portraits/ArgueHazen.jpg
+on-arrival: managerial_dissent += 5; movement_dissent += 5; thatcher_ammunition += 0.07; old_middle_ccf -= 2; new_middle_ccf -= 2
+
+= Argue Defects!
+
+Hazen Argue, former CCF leader and the last standing CCF MP in Saskatchewan, has been the most prominent intra-party opposition to the formation of the New Democratic Party. Representing a riding comprised largely of prairie farmers (incidentally overlapping with Douglas' own old provincial riding) and a proponent of agricultural issues in Parliament, he has come to be seen by the national leadership as representing an old agrarian sect of the party that must naturally make room for the unions. 
+
+"Blazen Hazen" became the CCF's short-lived national leader during it's transition into the NDP and ran against Douglas for leadership of the NDP wherein he charged Douglas with representing a 'right-wing' tendency within the party. In the aftermath of Douglas' resounding victory, Argue proclaimed to delegates "...I shall speak for you, I shall work for you, I shall never let you down". 
+
+<hr>
+
+It seems Argue has forgotten his promise. On February 16, he had been sitting between Premier Lloyd and T. C. Douglas at the [+ party_names.ccf +] Provincial Council meeting discussing the impending Federal election. The following day, Argue drove to Ross Thatcher's house, acquaintances from their times in the CCF. Ironically, the two drove to Regina together for a press conference during which he proclaimed that the NDP had become simply the tool of a small labor clique and charged that the three most powerful men in the party were the leaders of the United Auto Workers Union, United Steelworkers of America, and United Packhouse Workers of America. Argue has since resigned from the NDP. 
+
+- @attack_argue: Defend the NDP's ties to Labor
+- @argue_silent: Stay silent on the Argue issue
+
+
+
+@attack_argue
+on-arrival: {! 
+Q.farmers_ccf -= 2; 
+Q.agrarian_dissent += 7; 
+Q.workers_ccf += 3; 
+Q.labour_dissent -= 4; 
+Q.district_party_favorization.weyburn.lps = 3; 
+Q.district_party_favorization.bengough.lps = 3; 
+Q.district_party_favorization.milestone.lps = 3; 
+!}
+
+In our own press conference answering to Argue, we dismiss Argue's attacks and 
+
+@argue_silent

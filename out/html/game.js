@@ -35,8 +35,17 @@
   } else {
       window.dendryUI.dendryEngine.goToScene('library');
   }
-
   };
+
+  window.openAchievements = function() {
+    var scene = window.dendryUI.dendryEngine.state.sceneId;
+
+  if (scene.startsWith('achievements')) {
+      window.dendryUI.dendryEngine.goToScene('backSpecialScene');
+  } else {
+      window.dendryUI.dendryEngine.goToScene('achievements');
+  }
+  }
 
   window.showMods = function() {
     window.hideOptions();

@@ -50,9 +50,10 @@ style: start-scene
 
 
 @start
-set-bg: img/cities/regina_overhead.jpg
 new-page: true
 on-arrival: {!
+
+    // set-bg: img/cities/regina_overhead.jpg
 
 Q.started = 1;
 // time elapsed (in months)
