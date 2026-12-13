@@ -4,6 +4,7 @@ is-card: true
 view-if: shuffle_leadership_timer = 0 and difficulty >= 0
 on-arrival: month_activities += 1; shuffle_leadership_timer = 8;
 card-image: img/CCF_Convention.jpg
+tags: party_affairs
 go-to: rm_main
 
 The [+ party_names.ccf +] has no shortage of skilled politicans and public servants. Over the years, the mass of well trained and competent officials has become known as the "Saskatchewan Mafia". 

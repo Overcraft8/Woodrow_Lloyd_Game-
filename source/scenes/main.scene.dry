@@ -16,13 +16,13 @@ max-cards: 3
 
 # - @govt
 # - @govt_two
+# - @shuffle_leadership_pinned
 
 - @party
 - @gov_direction
 - #advisor
 - @woodrow_lloyd
 - @lloyd_government
-- @shuffle_leadership_pinned
 
 @main_easy
 set-bg: img/cities/regina_overhead.jpg

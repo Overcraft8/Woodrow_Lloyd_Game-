@@ -2593,7 +2593,7 @@ go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 
 = November 1961
 
-[? if party_names.ccf == 'SNDP' : Unrest is brewing over our renaming of the CCF(SS) to the SNDP. ?]
+[? if party_names.ccf == 'SNDP' : The grassroots is not feeling good about our recent renaming. ?]
 
 @intro_to_sask
 call: root
