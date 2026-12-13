@@ -9,7 +9,7 @@ on-arrival: managerial_dissent += 5; movement_dissent += 5; thatcher_ammunition 
 
 = Argue Defects!
 
-Hazen Argue, former CCF leader and the last standing CCF MP in Saskatchewan, has been the most prominent intra-party opposition to the formation of the New Democratic Party. Representing a riding comprised largely of prairie farmers (incidentally overlapping with Douglas' own old provincial riding) and a proponent of agricultural issues in Parliament, he has come to be seen by the national leadership as representing an old agrarian sect of the party that must naturally make room for the unions. 
+Hazen Argue, former CCF leader and the last standing CCF MP in Saskatchewan, has been the most prominent intra-party opposition to the formation of the New Democratic Party. Representing a riding comprised largely of prairie farmers and a proponent of agricultural issues in Parliament, he has come to be seen by the national leadership as representing an old agrarian sect of the party that must naturally make room for the unions. 
 
 "Blazen Hazen" became the CCF's short-lived national leader during it's transition into the NDP and ran against Douglas for leadership of the NDP wherein he charged Douglas with representing a 'right-wing' tendency within the party. In the aftermath of Douglas' resounding victory, Argue proclaimed to delegates "...I shall speak for you, I shall work for you, I shall never let you down". 
 
@@ -30,7 +30,8 @@ Q.workers_ccf += 3;
 Q.labour_dissent -= 4; 
 Q.district_party_favorization.weyburn.lps = 3; 
 Q.district_party_favorization.bengough.lps = 3; 
-Q.district_party_favorization.milestone.lps = 3; 
+Q.district_party_favorization.milestone.lps = 3;
+Q.thatcher_ammunition += 0.05; 
 !}
 
 In our own press conference answering to Argue, we dismiss Argue's attacks. 
@@ -42,4 +43,4 @@ Q.farmers_ccf += 3;
 Q.agrarian_dissent -= 5; 
 !}
 
-Newspapers are speculating why Premier Lloyd, representing the most agrarian province in the union, is remaining silent. 
+Newspapers are speculating why Premier Lloyd, representing the most agrarian province in confederation, is remaining silent. 

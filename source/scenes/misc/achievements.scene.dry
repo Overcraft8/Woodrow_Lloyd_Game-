@@ -2,6 +2,7 @@ title: Achievements
 tags: endings
 on-arrival: {!
     window.achievements_loader('achievements_display');
+    document.getElementById('')
 !}
 is-special: true
 new-page: true
@@ -10,4 +11,4 @@ new-page: true
 
 [+ achievements_display +]
 
-- @root: Return
+- @prevScene: Return
