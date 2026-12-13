@@ -49,7 +49,7 @@ unavailable-subtitle: Not enough resources.
 view-if: radio = 0
 on-arrival: radio += 1; resources -= 2; new_middle_ccf += 4*(1 - dissent); old_middle_ccf += 3*(1 - dissent); workers_ccf += 2*(1 - dissent); labour_dissent += 5; socialism += 3*(1 - dissent); nationalism -= 3*(1 - dissent) if pacifism > 1; pro_republic += 3*(1-dissent) if democratization > 1
 
-Our new radio station allows us to connect to people in a more intimate setting than before, spreading the message of socialism along with music and other popular content. Since most proletarians cannot afford family radios right now, we are reaching the middle class, a fact of which our labour comrades are painfully aware.
+Radio messaging is not a new concept to us; Douglas made sure use of it, bolstering his perception as a soft-hearted and genuine Premier. Our own 
 
 @radio_2
 title: We must keep on building up our radio network.

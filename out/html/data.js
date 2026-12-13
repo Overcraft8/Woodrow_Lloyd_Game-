@@ -310,6 +310,10 @@ const colourList = [{
         style: "color: #babe39; font-weight: bold;"
     },
     {
+        word: ['CPS'], 
+        style: 'border-bottom: dotted'
+    },
+    {
         word: ['Health Services Planning Commission', 'HSPC'], 
         style: 'border-bottom: dotted'
     },/*

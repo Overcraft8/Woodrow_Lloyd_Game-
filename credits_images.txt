@@ -166,6 +166,7 @@ safeguard_health.png - https://www.saskarchives.com/sites/default/files/2022-09/
 polio_clinic.jpg - https://thecanadianencyclopedia.ca/en/article/public-health
 lloyd_douglas.jpg - https://www.rankandfile.ca/saskatchewans-creeping-healthcare-privatization-an-interview-with-michael-butler/
 https://medium.com/%40rylee8ann/the-last-ccf-member-of-parliament-a6f69bca628f
+lloyd_v_md.png - https://www.saskarchives.com/sites/default/files/2022-09/doctor_strike_1962_combined_learning_package.pdf
 
 erikawittlieb-prairie-2667599.jpg - Erika Wittlieb, https://pixabay.com/photos/prairie-sky-grass-field-2667599/
 

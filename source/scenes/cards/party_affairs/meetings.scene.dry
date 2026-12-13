@@ -1,7 +1,7 @@
 title: Meetings
 new-page: true
 is-card: true
-view-if: meetings_timer >= 0
+view-if: meetings_timer <= 0
 on-arrival: month_actions += 1; meetings_timer = 4
 card-image: img/Banners.jpg
 tags: party_affairs
