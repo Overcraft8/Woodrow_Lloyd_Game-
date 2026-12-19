@@ -61,3 +61,31 @@ a.card[card-id="shuffle_leadership_pinned"] .card-img {
     margin-right: 1.4em;
     vertical-align: bottom;
 }
+
+@media screen and (max-width: 560px) {
+    .pinned-card:has(> a.card[card-id="woodrow_lloyd"]),
+    .pinned-card:has(> a.card[card-id="lloyd_government"]) {
+        width: 121px;
+        max-width: 121px;
+        margin-right: 0.1em;
+    }
+
+    a.card[card-id="woodrow_lloyd"],
+    a.card[card-id="lloyd_government"] {
+        width: 105px;
+        height: 131.25px;
+    }
+
+    ul.pinned-cards > li:first-child,
+    .pinned-card:has(> a.card[card-id="shuffle_leadership_pinned"]) {
+        width: 121px;
+        max-width: 121px;
+        margin-right: 0.1em;
+    }
+
+    ul.pinned-cards > li:first-child a.card,
+    a.card[card-id="shuffle_leadership_pinned"] {
+        width: 105px;
+        height: 131.25px;
+    }
+}

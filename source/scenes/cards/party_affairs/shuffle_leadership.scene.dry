@@ -27,6 +27,8 @@ frequency: 1
 
 @remove_none
 title: Stop changing advisors.
+choose-if: n_advisors >= 1
+unavailable-subtitle: We need an advisor
 go-to: root
 tags: remove_advisor
 

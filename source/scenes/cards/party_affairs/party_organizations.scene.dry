@@ -4,7 +4,7 @@ is-card: true
 tags: party_affairs
 view-if: party_organizations_timer <= 0
 on-arrival: month_actions += 1; party_organizations_timer = 6
-card-image: img/CCYM_sings.jpg
+card-image: img/CCYM_Sings.jpg
 
 # go-to syntax: go-to: main_rally; ful_disrupt if ful_strength > 180 and not ful_banned and not return_to_normalcy
 
@@ -18,11 +18,13 @@ The [+ party_names.ccf +] is not simply a
 
 
 @ccym_revitalize
+subtitle: The youth tend towards radical proposals
 on-arrival: ccf_socialism += 3; socialism_support += 2; labour_dissent += 4
 
 The Youth Wing in the past has been on the radical side of our movement, often participating openly with communist organizations. In recent years, it's membership has declined, in part because the burdens of government have tamed expectations. 
 
 @womens_groups
+subtitle: Women have gone largely unrecognized
 on-arrival: {!
     for (var c of Q.classes) {
         Q[c + '_ccf'] += 2;
