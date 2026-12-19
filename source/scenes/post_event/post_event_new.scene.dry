@@ -11,6 +11,8 @@ if (Q.socred_dying == 1) {
     Q[c + '_cps'] += 0.25;
 }
 
+Q.socialism_support -= 0.5;
+
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
@@ -72,6 +74,8 @@ if (Q.month >= 13) {
 
 console.log("Updating party membership");
 
+    Q.membership = Math.round(Q.membership);
+
     Q.membership += Q.membership_change;
 
     Q.membership_change_trend = Q.membership_change > 0
@@ -85,5 +89,12 @@ console.log("Updating party membership");
     Q.membership_change = 0;
 
     window.dendryUI.dendryEngine._runActions(window.dendryUI.game.scenes.post_event_special.onArrival);
+
+
+Q.time_since_last_convention += 1;
+
+
+
+
 
 !}

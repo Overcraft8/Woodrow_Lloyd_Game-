@@ -120,7 +120,7 @@ header {
 }
 #header-links a:hover {
   padding: 5px;
-  
+  background-color: #ebae63;
 }
 
 #header-links a:last-of-type {

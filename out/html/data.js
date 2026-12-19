@@ -191,7 +191,7 @@ const tooltipList = [{
 
 const colourList = [{
     // For organizations + parties
-        word: ['CCF(SS)', 'Co-operative Commonwealth Federation (Saskatchewan Section)', 'CCF-NDP', "CCFers", 'Co-operative Commonwealth Federation: The Saskatchewan Section of the New Democratic Party'],
+        word: ['CCF(SS)', 'Co-operative Commonwealth Federation (Saskatchewan Section)', 'CCF-NDP', "CCF-ers", 'Co-operative Commonwealth Federation: The Saskatchewan Section of the New Democratic Party'],
         style: "color: #d29c28; font-weight: bold;"
     },
     {

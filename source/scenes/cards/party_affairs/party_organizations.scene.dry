@@ -1,0 +1,85 @@
+title: Party Organizations
+new-page: true
+is-card: true
+tags: party_affairs
+view-if: party_organizations_timer <= 0
+on-arrival: month_actions += 1; party_organizations_timer = 6
+card-image: img/CCYM_sings.jpg
+
+# go-to syntax: go-to: main_rally; ful_disrupt if ful_strength > 180 and not ful_banned and not return_to_normalcy
+
+The [+ party_names.ccf +] is not simply a 
+
+- @ccym_revitalize: Revitalize the Youth Wing of our Party!
+- @womens_groups: Expand the role of Women
+- @membership_drive: Drive up Membership
+- @ccf_convention: Let's hold the Party Convention!
+
+
+
+@ccym_revitalize
+on-arrival: ccf_socialism += 3; socialism_support += 2; labour_dissent += 4
+
+The Youth Wing in the past has been on the radical side of our movement, often participating openly with communist organizations. In recent years, it's membership has declined, in part because the burdens of government have tamed expectations. 
+
+@womens_groups
+on-arrival: {!
+    for (var c of Q.classes) {
+        Q[c + '_ccf'] += 2;
+    }
+    Q.membership += 100;
+!}
+
+Women have played a key role in the development of our party yet the organizations representing them remain off to the side. Provide more opportunities for women to play a part in our party. 
+
+@membership_drive
+subtitle: [? if membership <= 2000 : Membership is at an all time low. ?]
+on-arrival: membership += 200; 
+
+More members is always good for a party. 
+
+
+@ccf_convention
+subtitle: A chance to settle our grudges
+view-if: year >= 1962
+choose-if: resources >= 2 and time_since_last_convention >= 18
+on-arrival: {!
+Q.resources -= 2; 
+Q.time_since_last_convention = 0; 
+Q.agrarian_dissent -= 5; 
+Q.labour_dissent -= 5 
+Q.left_dissent -= 5; 
+Q.managerial_dissent -= 5; 
+
+!}
+
+The annual party convention is a chance for our internal grudges to be resolved diplomatically or for the party to consolidate in another direction democratically. 
+
+Which direction will the party go at this convention?
+
+- @convention_all: Give all issues an equal chance to be heard
+- @convention_managerial: The party leadership and moderates command the convention
+- @convention_labour: Emphasize issues of Labour
+- @convention_agrarian: Emphasize the Farmers
+- @convention_left: Emphasize the Left
+
+@convention_all
+
+@convention_managerial
+on-arrival: managerial_dissent -= 5; left_dissent += 7;
+
+@convention_labour
+on-arrival: labour_dissent -= 5; agrarian_dissent += 7; labour_strength += 8
+choose-if: labour_strength >= 40
+unavailable-subtitle: Labour has not consolidated enough support
+
+@convention_agrarian
+on-arrival: agrarian_dissent -= 5; labour_dissent += 7; agrarian_strength += 8
+choose-if: agrarian_strength >= 40
+unavailable-subtitle: The farmers do not command enough of the party
+
+@convention_left
+on-arrival: left_dissent -= 5; managerial_dissent += 7; ccf_socialism += 11
+choose-if: ccf_socialism >= 40
+unavailable-subtitle: The Left is not strong enough to warrant this
+

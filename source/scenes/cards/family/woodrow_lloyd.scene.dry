@@ -3,6 +3,8 @@ is-pinned-card: true
 card-image: img/portraits/LloydWoodrow.jpg
 new-page: true
 
+Woodrow Lloyd is the Premier of Saskatchewan and leader of the [+ party_names.ccf +]. 
+
 - @calm_cabinet
 - @family_time
 

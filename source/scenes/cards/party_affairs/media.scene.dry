@@ -28,7 +28,7 @@ on-arrival: resources += 1; commercialized_media += 1; new_middle_ccf += 4*(1 - 
 Our commercialized newspapers are able to bring in more funds. However, the left and labour factions express their displeasure.
 
 @campaign
-title: The purpose of our media is to elect more [? if party_names.ccf == 'CCF-NDP' : CCFers ?][? if party_names.ccf == 'SNDP' : New Democrats ?]
+title: The purpose of our media is to elect more [? if party_names.ccf == 'CCF-NDP' : CCF-ers ?][? if party_names.ccf == 'SNDP' : New Democrats ?]
 subtitle: Our newspapers will focus on the electoral campaign.
 on-arrival: campaign_media += 1; workers_ccf += 4*(1 - dissent); unemployed_ccf += 2*(1-dissent);
 
