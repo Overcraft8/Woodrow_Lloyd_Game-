@@ -14,16 +14,16 @@ tags: party_affairs
 The party is being torn apart by internal dissent. Upset at the leadership and general direction, factions have started sabotaging their rivals, hampering our efforts to win votes and carry out our policies.
 
 [? if managerial_dissent > 30 : The Managerial Wing are upset at our direction.  ?]
-[? if agrarian_dissent > 30 : The Agrarians are displeased with the direction of our party. ?]
-[? if labour_dissent > 30 : The unions disagree with our present course of action. ?]
+[? if agrarian_dissent > 30 : The Agrarian Wing is displeased with the direction of our party. ?]
+[? if labour_dissent > 30 : The Labour Wing disagree with our present course of action. ?]
 [? if left_dissent > 30: Leftists are disappointed in our noncommittance to socialism. ?]
 [? if neorevisionist_dissent > 30 and neorevisionism = 1 : Neorevisionists are in disagreement about our political direction. ?]
 
 Something must be done to reinforce party unity.
 
 - @enforce_unity
-- @concessions_moderates
-- @concessions_center
+- @concessions_managerial
+- @concessions_agrarian
 - @concessions_left
 - @concessions_labour
 - @concessions_neorevisionists
@@ -32,7 +32,7 @@ Something must be done to reinforce party unity.
 
 @enforce_unity
 title: Enforce party discipline.
-on-arrival: managerial_dissent -= 5; agrarian_dissent -= 5; labour_dissent -= 5; left_dissent -= 5; neorevisionist_dissent -= 5; workers_ccf -= 4; new_middle_ccf -= 2; unemployed_ccf -= 2
+on-arrival: managerial_dissent -= 5; agrarian_dissent -= 5; labour_dissent -= 5; left_dissent -= 5; neorevisionist_dissent -= 5; workers_ccf -= 4; new_middle_ccf -= 2; unemployed_ccf -= 2; farmers_ccf -= 2
 
 Enforcing party discipline reduces dissent, but it could lead to an exit of dissenting members.
 
@@ -40,14 +40,14 @@ Enforcing party discipline reduces dissent, but it could lead to an exit of diss
 
 # each party has a concessions action and an expulsions action.
 
-@concessions_moderates
+@concessions_managerial
 title: Give concessions to the moderates.
 view-if: managerial_dissent > 30
 on-arrival: managerial_dissent -= 7; left_dissent += 5
 
 We have promised to adopt a more moderate posture. This may alienate the left, however.
 
-@concessions_center
+@concessions_agrarian
 title: Give concessions to the centrists.
 view-if: agrarian_dissent > 30
 on-arrival: agrarian_dissent -= 7; managerial_dissent += 2; left_dissent += 2; neorevisionist_dissent += 2

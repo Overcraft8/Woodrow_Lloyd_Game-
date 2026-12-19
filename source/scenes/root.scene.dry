@@ -2588,7 +2588,7 @@ document.getElementById('topbar').style.display = '';
 document.getElementById('tools_wrapper').style.display = ''; 
 document.getElementById('game-title').style.display = ''; 
 document.getElementById('game-author').style.display = '';
-window.ChangeTab('right', 'important_matters', 'important_matters_tab'); 
+window.ChangeTab('right', 'status_right.important_matters', 'important_matters_tab'); 
 !}
 go-to: main if difficulty >= 0; main.main_easy if difficulty < 0
 # audio: shuffle music/CoveredWagonDays.mp3 music/WhiteRiverStomp.mp3 music/CoaxingthePiano.mp3 music/OCanadaColdstreamGuards.mp3 music/COURAGE.mp3

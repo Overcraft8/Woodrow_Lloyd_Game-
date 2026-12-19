@@ -3,7 +3,12 @@ is-pinned-card: true
 card-image: img/portraits/LloydWoodrow.jpg
 new-page: true
 
+- @calm_cabinet
 - @family_time
+
+@calm_cabinet
+title: Initiate a Cabinet meeting to resolve disputes and set the initiative
+on-arrival: managerial_dissent -= 5
 
 @family_time
 title: Spend time with family

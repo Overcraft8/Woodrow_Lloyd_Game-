@@ -13,13 +13,34 @@ As both Premier and [+ party_names.ccf +] leader, we have the ability to meet wi
 - @cps_meeting: Let's talk things out with the CPS
 - @union_meeting: Let's organize a roundtable with the Unions
 - @sfu_meeting: Let's discuss with the Saskatchewan Farmers Union
-- @gov_employees_meeting: Let's mediate with the civil service
+- @gov_employees_meeting: Let's mediate with the Civil Service
 
 @cps_meeting
 subtitle: This seems fruitless currently
 
 @union_meeting
+on-arrival: workers_ccf += 3; labour_strength += 2; labour_dissent -= 3; 
+
+The [+ party_names.ccf +] has a rocky history with labor. In old times past, it was seen as largely a farmer's party, not even running urban candidates in the 1938 provincial election. However, as we have matured, and especially after the passage of the Trade Union Act, workers are warming up to us and now consist of a substantial voting bloc for our party. 
+
+The unions are glad that, with the recent disputes in our party over the NDP, we are still reaching out to them. 
+
 
 @sfu_meeting
+on-arrival: farmers_ccf += 2; agrarian_strength += 3; agrarian_dissent -= 5
+
+The Saskatchewan Farmer's Union has strong roots with us. Our lineage traces back to the Farmer-Labour Party, a merger of the UFC(SS)'s political wing and the Independent Labour Party, with the SFU being the direct successor of the UFC(SS). In recent years, the farming population has been growing fewer and more conservative, as small-lot family farms consolidate into larger, more efficient operations. 
+
+Still, it is useful to maintain ties to the farmer's them being a large demographic and not necessarily opposed to our social democracy. 
+
+- @root: Continue
+- @sfu_against_labor: Assure the SFU that we will not let Labor take over our party
+
+@sfu_against_labor
+subtitle: [? if managerial_strength <= 25 : The SFU isn't so sure that we mean what we say. ?]
+on-arrival: agrarian_dissent -= 2; labour_dissent += 3
 
 @gov_employees_meeting
+subtitle: Recent disputes make this a point of concern
+unavailable-subtitle: We are currently not in a dispute with the Civil Service
+choose-if: started != 1
