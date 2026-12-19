@@ -46,7 +46,7 @@ go-to: weyburn_byelection
 
 @weyburn_campaigning
 choose-if: resources >= 1 and weyburn_campaigning < 3
-on-arrival: weyburn_campaigning += 1
+on-arrival: weyburn_campaigning += 1; resources -= 1
 go-to: weyburn_byelection
 
 

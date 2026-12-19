@@ -40,7 +40,7 @@ on-arrival: {!
         Q.economic_direction = 'Returning to Phelps'; 
     }
     if (Q.state_plan > Q.inducing_enterprise) {
-        Q.economic_direction = 'Inducing Enterprise'; 
+        Q.economic_direction = 'The New Way'; 
     }
 !}
 face-image: img/interiors/ipsco.jpg

@@ -775,12 +775,13 @@ img {
       float: none;
   }
   #mid_panel {
-    font-size: 0.8em;
-    width: 100%;
+    font-size: 0.7em;
+    margin: 0 1.2em;
+     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
     margin: 0;
-    padding: 0 0.25em;
+    padding: 0 0.5em;
   }
   #center_panel_holder {
     width: 100%;
@@ -788,31 +789,29 @@ img {
     align-items: center;
   }
 
-  /* Cards are smaller on mobile. */
+  /* cards are smaller on mobile */
   .card-img {
-    width: 105px;
-    height: 131.25px;
+    width: 90px;
+    height: 112.5px;
   }
   a.card {
-    width: 105px;
-    height: 131.25px;
+    width: 90px;
+    height: 112.5px;
     border: 8px solid var(--card-border-color);
     margin-bottom: 0.5em;
     position: relative;
   }
   div.blank-card {
-    width: 105px;
-    height: 131.25px;
+    width: 100px;
+    height: 125px;
     border: 8px solid var(--card-border-color);
     margin-bottom: 0.5em;
   }
   .card-in-hand, .pinned-card, .deck {
-    margin-left: 0;
-    margin-right: 0.1em;
-    padding: 0;
-    width: 121px;
-    max-width: 121px;
-    height: 131.25px;
+    margin-left: 1.3em;
+    padding: 0.3em;
+    width: 90px;
+    height: 112.5px;
     margin-bottom: 4em;
     vertical-align: top;
   }

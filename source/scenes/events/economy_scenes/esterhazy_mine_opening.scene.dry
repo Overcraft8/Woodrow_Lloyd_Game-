@@ -24,6 +24,6 @@ choose-if: economic_direction == 'Returning to Phelps'
 
 @potash_encouragement
 unavailable-subtitle: This would affirm Thatcher's rhetoric and disunify the caucus. 
-choose-if: economic_direction == 'Inducing Enterprise'
+choose-if: economic_direction == 'The New Way'
 
 

@@ -2,14 +2,15 @@ title: Woodrow Lloyd
 is-pinned-card: true
 card-image: img/portraits/LloydWoodrow.jpg
 new-page: true
+face-image: img/portraits/LloydWoodrow.jpg
 
-Woodrow Lloyd is the Premier of Saskatchewan and leader of the [+ party_names.ccf +]. 
+Woodrow Lloyd is the Premier of Saskatchewan and leader of the [+ party_names.ccf +]. He is reflective by nature though certainly well respected among his colleagues. 
 
 - @calm_cabinet
 - @family_time
 
 @calm_cabinet
-title: Initiate a Cabinet meeting to resolve disputes and set the initiative
+title: Resolve government disputes with a cabinet meeting
 on-arrival: managerial_dissent -= 5
 
 @family_time

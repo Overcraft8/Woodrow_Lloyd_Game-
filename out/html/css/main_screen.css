@@ -62,30 +62,61 @@ a.card[card-id="shuffle_leadership_pinned"] .card-img {
     vertical-align: bottom;
 }
 
+
 @media screen and (max-width: 560px) {
+
+    /* Special cards: Woodrow Lloyd and Government */
     .pinned-card:has(> a.card[card-id="woodrow_lloyd"]),
     .pinned-card:has(> a.card[card-id="lloyd_government"]) {
-        width: 121px;
-        max-width: 121px;
-        margin-right: 0.1em;
+        width: 116.25px;
+        max-width: 116.25px;
     }
 
     a.card[card-id="woodrow_lloyd"],
     a.card[card-id="lloyd_government"] {
-        width: 105px;
-        height: 131.25px;
+        width: 93.75px;
+        height: 120px;
+        border-width: 6px;
+        box-sizing: content-box;
     }
 
+    a.card[card-id="woodrow_lloyd"] .card-img,
+    a.card[card-id="lloyd_government"] .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pinned-card:has(> a.card[card-id="woodrow_lloyd"]),
+    .pinned-card:has(> a.card[card-id="lloyd_government"]) {
+        margin-right: 0.225em;
+    }
+
+    /* Shuffle leadership card */
     ul.pinned-cards > li:first-child,
     .pinned-card:has(> a.card[card-id="shuffle_leadership_pinned"]) {
-        width: 121px;
-        max-width: 121px;
-        margin-right: 0.1em;
+        width: 82.5px;
+        max-width: 82.5px;
+        margin-bottom: 0.525em;
     }
 
     ul.pinned-cards > li:first-child a.card,
     a.card[card-id="shuffle_leadership_pinned"] {
-        width: 105px;
-        height: 131.25px;
+        width: 75px;
+        height: 97.5px;
+        border-width: 6px;
+        box-sizing: content-box;
+    }
+
+    ul.pinned-cards > li:first-child .card-img,
+    a.card[card-id="shuffle_leadership_pinned"] .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Captions */
+    .card-caption {
+        font-size: 0.85em;
     }
 }
