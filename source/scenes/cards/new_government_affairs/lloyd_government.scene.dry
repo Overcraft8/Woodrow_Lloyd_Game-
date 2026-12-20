@@ -55,15 +55,15 @@ Sales Tax: [+ sales_tax +]%
 - @civil_service_reduction
 
 @sales_tax_increase
-title: Sales Tax Increase
+title: Sales Tax Increase [+ add_two_budget +]
 subtitle: Levy a 1% increase on the provincial sales tax
-on-arrival: sales_tax += 1; budget += 1
+on-arrival: sales_tax += 1; budget += 2
 
 
 @sales_tax_decrease
 title: Sales Tax Decrease
 subtitle: Implement a 1% decrease on the provincial sales tax
-on-arrival: sales_tax -= 1; budget -= 1
+on-arrival: sales_tax -= 1; budget -= 2
 
 
 @income_taxation

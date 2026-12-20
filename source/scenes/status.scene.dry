@@ -288,44 +288,77 @@ Urban police loyalty: [+ city_police_loyalty : loyalty +]
 
 @interior
 
-= Infrastructure
+= Economic
+
+Economic Growth : [+ economic_growth_trend +][+ economic_growth_rounded : economic_growth_colorized +]
+
+Unemployment : [+ unemployed +]%
+
+Inflation : [+ inflation_2 +]%
+
+<hr>
+
+**Industry**
+
+Oil and Gas : Private
+
+Assorted Minerals and Metals : Primarily Private
+
+Potash : Private
+
+Lumber : State Monopoly 
+
+Utilities : State Monopoly 
+
+<hr>
+
+= Rural
+
+Branch Lines : Operating
+
+Rural Depopulation : Dire 
+
+Farm Consolidation : Rapid 
 
 
-Railway length: [+ railway_length +] km
-
-Road length: [+ road_length +] km
-
-= Rural Standards
-
-
-Farmers Electrification: [+ electrification +]%
-
-Farmers Sanitation Access: [+ rural_sanitation +]%
-
-Farmers Telephone Access: [+ rural_telephone +]%
-
-= Tax Rates 
-
-Lower income tax: [+ lower_tax_rates: tax +]%
-
-Middle income tax: [+ middle_tax_rates: tax +]%
-
-Upper income tax: [+ Upper_tax_rates: tax +]%
-
-Tariffs: [+ tariffs +]%
-
-
-= Living Standards
-
-Welfare: [+ welfare +]
-
-
-Basic Education quality: [+ educationquality +]
-
-Curriculum: [+ Curriculum +]
-
-
-Healthcare quality: [+ healthcarequality +]
+# = Infrastructure
+# 
+# 
+# Railway length: [+ railway_length +] km
+# 
+# Road length: [+ road_length +] km
+# 
+# = Rural Standards
+# 
+# 
+# Farmers Electrification: [+ electrification +]%
+# 
+# Farmers Sanitation Access: [+ rural_sanitation +]%
+# 
+# Farmers Telephone Access: [+ rural_telephone +]%
+# 
+# = Tax Rates 
+# 
+# Lower income tax: [+ lower_tax_rates: tax +]%
+# 
+# Middle income tax: [+ middle_tax_rates: tax +]%
+# 
+# Upper income tax: [+ Upper_tax_rates: tax +]%
+# 
+# Tariffs: [+ tariffs +]%
+# 
+# 
+# = Living Standards
+# 
+# Welfare: [+ welfare +]
+# 
+# 
+# Basic Education quality: [+ educationquality +]
+# 
+# Curriculum: [+ Curriculum +]
+# 
+# 
+# Healthcare quality: [+ healthcarequality +]
 
 @economy
 

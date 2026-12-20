@@ -221,6 +221,10 @@ subtitle: Party membership calls for a government-owned oil and gas (CC); Establ
 on-arrival: economic_growth += 0.3; unemployment -= 0.2; workers_ccf += 4; budget -= 3;
 choose-if: budget >= 3
 
+@expand_coop_refineries
+title: Expand the Co-op Refineries
+subtitle: Federated Co-operatives and various other small co-ops have participated in the oil industry by operating their own refineries; Provide funding to expand co-op
+
 
 
 
