@@ -761,15 +761,15 @@ Q.class_incomes = {
 }
 
 
-Q.one_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">-1</div>`;
-Q.two_budget = `<div class="box" style="background-color:#d2b34f;margin-right:0.4em;">-2</div>`;
-Q.three_budget = `<div class="box" style="background-color:#d47b35;margin-right:0.4em;">-3</div>`;
+Q.one_budget = `<div class="box" style="background-color:#f2c14e;margin-right:0.4em;">-1</div>`;
+Q.two_budget = `<div class="box" style="background-color:#e99438;margin-right:0.4em;">-2</div>`;
+Q.three_budget = `<div class="box" style="background-color:#d95738;margin-right:0.4em;">-3</div>`;
 Q.four_budget = `<div class="box" style="background-color:#b93838;margin-right:0.4em;">-4</div>`;
 
-Q.add_one_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">+1</div>`;
-Q.add_two_budget = `<div class="box" style="background-color:#d2b34f;margin-right:0.4em;">+2</div>`;
-Q.add_three_budget = `<div class="box" style="background-color:#d47b35;margin-right:0.4em;">+3</div>`;
-Q.add_four_budget = `<div class="box" style="background-color:#b93838;margin-right:0.4em;">+4</div>`;
+Q.add_one_budget = `<div class="box" style="background-color:#f2c14e;margin-right:0.4em;">+1</div>`;
+Q.add_two_budget = `<div class="box" style="background-color:#b8c96a;margin-right:0.4em;">+2</div>`;
+Q.add_three_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">+3</div>`;
+Q.add_four_budget = `<div class="box" style="background-color:#42966b;margin-right:0.4em;">+4</div>`;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////

@@ -287,6 +287,12 @@ Urban police: [+ city_police_strength : strength +]
 Urban police loyalty: [+ city_police_loyalty : loyalty +]
 
 @interior
+on-display: {!
+    document.getElementById('qualities').style.textAlign = 'left';
+!}
+on-departure: {!
+document.getElementById('qualities').style.textAlign = '';
+!}
 
 = Economic
 
@@ -298,7 +304,7 @@ Inflation : [+ inflation_2 +]%
 
 <hr>
 
-**Industry**
+<span style="font-size:1.2em;">**Industry**</span>
 
 Oil and Gas : Private
 
@@ -306,9 +312,9 @@ Assorted Minerals and Metals : Primarily Private
 
 Potash : Private
 
-Lumber : State Monopoly 
+Lumber : Socialized 
 
-Utilities : State Monopoly 
+Utilities : Socialized
 
 <hr>
 
