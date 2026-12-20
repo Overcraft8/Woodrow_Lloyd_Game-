@@ -33,11 +33,11 @@ The Saskatchewan Farmer's Union has strong roots with us. Our lineage traces bac
 
 Still, it is useful to maintain ties to the farmer's them being a large demographic and not necessarily opposed to our social democracy. 
 
-- @root: Continue
 - @sfu_against_labor: Assure the SFU that we will not let Labor take over our party
+- @root: Continue
 
 @sfu_against_labor
-subtitle: [? if managerial_strength <= 25 : The SFU isn't so sure that we mean what we say. ?]
+subtitle: [? if managerial_strength <= 25 : The SFU isn't so sure that we mean what we say. ?] This will certainly create tension with our labour wing. 
 on-arrival: agrarian_dissent -= 2; labour_dissent += 3
 
 @gov_employees_meeting
