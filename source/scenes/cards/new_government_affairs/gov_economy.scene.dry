@@ -198,6 +198,7 @@ view-if: economic_direction == 'Returning to Phelps'
 - @sask_mineral_expansion
 - @crown_pulp_mill
 - @sask_oil
+- @expand_coop_refineries
 - @gov_economy: Back
 
 @sask_mineral_expansion
@@ -220,9 +221,7 @@ choose-if: budget >= 3
 
 @expand_coop_refineries
 title: Expand the Co-op Refineries
-subtitle: Federated Co-operatives and various other small co-ops have participated in the oil industry by operating their own refineries; Provide funding to expand co-op
-
-
+subtitle: Provide funding for the Federated Co-operative and other smaller co-op refineries in operation across the province
 
 
 @new_way_model

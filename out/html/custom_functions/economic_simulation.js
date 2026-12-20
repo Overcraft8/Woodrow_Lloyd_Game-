@@ -52,7 +52,7 @@ window.economy_images = {
     'Agricultural Marketing' : 'grain_elevator.jpg',
     'Finance' : 'bank.png',
     'Government' : 'Saskatchewan_Legislature.jpg', 
-    'Foresty' : 'placeholder',
+    'forestry' : 'placeholder',
     'electricity' : 'powerhouse.jpg',
     'telecoms' : 'telecom_lines.jpg', 
     'transport' : 'regina_trolleybus.jpg'

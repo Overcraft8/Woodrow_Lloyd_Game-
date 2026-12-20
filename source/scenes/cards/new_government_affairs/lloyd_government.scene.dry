@@ -44,7 +44,9 @@ on-arrival: {!
 
 [+ gov_budget_display +]
 
-Budget: [+ budget +]
+<hr>
+
+Current Budget: [+ budget +]
 
 = Taxes
 

@@ -1818,7 +1818,7 @@ Q.full_cc_names = {
     'saskair' : 'Saskatchewan Government Airways', 
     'sgio' : 'Saskatchewan Government Insurance Office', 
     'saskminerals' : 'Saskatchewan Minerals', 
-    'saskforesty' : 'Saskatchewan Foresty Products', 
+    'saskforestry' : 'Saskatchewan Forestry Products', 
     'saskfisheries' : 'Saskatchewan Fish Products'
 }
 
@@ -1829,7 +1829,7 @@ Q.short_cc_names = {
     'saskair' : 'SaskAir', 
     'sgio' : 'SGIO', 
     'saskminerals' : 'SaskMinerals', 
-    'saskforesty' : 'SaskForestry', 
+    'saskforestry' : 'SaskForestry', 
     'saskfisheries' : 'SaskFish Products'
 }
 
