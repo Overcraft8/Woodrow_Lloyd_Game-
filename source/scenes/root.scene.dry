@@ -1822,6 +1822,17 @@ Q.full_cc_names = {
     'saskfisheries' : 'Saskatchewan Fish Products'
 }
 
+Q.short_cc_names = {
+    'sasktel' : 'SaskTel',
+    'saskpower' : 'SaskPower', 
+    'stc' : 'STC', 
+    'saskair' : 'SaskAir', 
+    'sgio' : 'SGIO', 
+    'saskminerals' : 'SaskMinerals', 
+    'saskforesty' : 'SaskForestry', 
+    'saskfisheries' : 'SaskFish Products'
+}
+
 
 // ----------------------------
 // Finance

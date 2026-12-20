@@ -1,6 +1,7 @@
 
 
 
+
 window.Budget = function(budget) {
 
     Q = window.dendryUI.dendryEngine.state.qualities;
@@ -12,13 +13,14 @@ window.Budget = function(budget) {
     var crown_revenue = budget.revenue || {};
 
     function format_name(name) {
-    return Q.full_cc_names?.[name] ||
-        name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+        return Q.short_cc_names?.[name] ||
+            name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
-   
     function generate_rows(obj, type) {
         var html = '';
+
+        var category_color = type === 'revenue' ? '#25834a' : '#c0392b';
 
         Object.entries(obj).forEach(([name, value]) => {
 
@@ -33,12 +35,15 @@ window.Budget = function(budget) {
 
                 html += `
                     <tr>
-                        <td><strong>${format_name(name)}</strong></td>
-                        <td style="text-align:right;">
+                        <td style="color:${category_color};">
+                            <strong>${format_name(name)}</strong>
+                        </td>
+                        <td style="text-align:right; color:${category_color};">
                             <strong>${subtotal}</strong>
                         </td>
                     </tr>`;
 
+                // Individual items: default text colour
                 Object.entries(value).forEach(([subname, amount]) => {
                     html += `
                         <tr style="font-size:0.8em;">
@@ -56,17 +61,21 @@ window.Budget = function(budget) {
                 if (type === 'revenue') total_revenue += Number(value || 0);
                 else total_expense += Number(value || 0);
 
+                // Standalone revenue and expense items
                 html += `
                     <tr>
-                        <td>${format_name(name)}</td>
-                        <td style="text-align:right;">${value}</td>
+                        <td style="color:${category_color};">
+                            ${format_name(name)}
+                        </td>
+                        <td style="text-align:right; color:${category_color};">
+                            ${value}
+                        </td>
                     </tr>`;
             }
         });
 
         return html;
     }
-
 
     var revenue_rows = generate_rows(crown_revenue, 'revenue');
     var expense_rows = generate_rows(crown_expense, 'expense');
@@ -147,5 +156,3 @@ window.Budget = function(budget) {
         </div>
     `;
 };
-
-
