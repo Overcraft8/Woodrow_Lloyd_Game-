@@ -32,7 +32,6 @@ on-display: {!
     lines_3.width(width).height(300);
     d3.select("#economic_history").datum(Q.economic_records).call(lines_3);
 !}
-
 on-arrival: {!
     var portraits = {
         "Returning to Phelps": "../img/portraits/PhelpsJoe.jpg",
