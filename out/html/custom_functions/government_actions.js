@@ -1,122 +1,119 @@
 
-window.generate_crown_info = function(crown_info) {
-    var Q = window.dendryUI?.dendryEngine?.state?.qualities;
 
-    var expense_list = ``;
-    var revenue_list = ``;
-    var total_expense = 0; 
+
+window.Budget = function(budget) {
+
+    var total_expense = 0;
     var total_revenue = 0;
 
-    var crown_expense = crown_info.expenses; 
-    var crown_revenue = crown_info.revenue; 
+    var crown_expense = budget.expenses || {};
+    var crown_revenue = budget.revenue || {};
 
+    function format_name(name) {
+        return name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+    }
 
-    var Expenses_HTML = `<div class="revenue_expense_panel">
-                        <div class="panel_title">
-                            Expenses
-                        </div>`;
-    Object.entries(crown_expense).forEach(([expense_name, expense_cost]) => {
-        var expense_capitalized = expense_name.charAt(0).toUpperCase() + expense_name.slice(1);
-        total_expense += Number(expense_cost);
-        expense_list += `<div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #9c8c64; padding: 4px 0;">
-                            <span>${expense_capitalized}</span>
-                            <span>${expense_cost}</span>
-                        </div>`; 
-    });
-    Expenses_HTML += `${expense_list}<div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 1.2em; border-top: 2px solid #9c8c64; padding-top: 8px; font-weight: bold;">
-                            <span>Total Expenses</span>
-                            <span style="color: #bc312f;">${total_expense}</span>
-                        </div>
-                    </div>`; 
+    function generate_rows(obj, type) {
+        var html = '';
 
-    var Revenue_HTML = `<div class="revenue_expense_panel">
-                        <div class="panel_title">
-                            Revenue
-                        </div>`; 
-    Object.entries(crown_revenue).forEach(([revenue_name, revenue_gain]) => {
-        var revenue_capitalized = revenue_name.charAt(0).toUpperCase() + revenue_name.slice(1);
-        total_revenue += Number(revenue_gain);
-        revenue_list += `<div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #9c8c64; padding: 4px 0;">
-                            <span>${revenue_capitalized}</span>
-                            <span>${revenue_gain}</span>
-                        </div>`; 
-    });
-    Revenue_HTML += `${revenue_list}<div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 1.2em; border-top: 2px solid #9c8c64; padding-top: 8px; font-weight: bold;">
-                            <span>Total Revenue</span>
-                            <span style="color: #2d662d;">${total_revenue}</span>
-                        </div>
-                    </div>`;
+        Object.entries(obj).forEach(([name, value]) => {
 
-    var Summary_Panel = `<div style="background: rgba(0, 0, 0, 0.05); background-image: url('img/blank_paper.jpg'); background-size: cover; background-position: center; border: 3px solid #9c8c64; border-radius: 4px; padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;width:100%">
-                    <span style="font-size: 1.3em; font-weight: bold; margin-right: 0.5em;">Annual Return</span>
-                    
-                    <span style="font-size: 1.4em; padding: 4px 16px; background-color: #2c2c2c; border: 2px ridge #6c512e; border-radius: 4px; text-shadow: 1px 1px 2px #000;">
-                        ${crown_info.profit}
-                    </span> 
-                </div>`;
+            if (value !== null && typeof value === 'object') {
 
-    var Ledger = `<!-- Financial Ledger Container -->
-                <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 1.5em; width: 100%; box-sizing: border-box;">
-                    <div style="display:flex;flex-direction:row;">
-                        ${Revenue_HTML}${Expenses_HTML}
-                    </div>
-                    ${Summary_Panel}
-                </div>`;
+                var subtotal = Object.values(value).reduce(
+                    (sum, amount) => sum + Number(amount || 0), 0
+                );
 
-    return Ledger
-    
-    var base = `<!-- Financial Ledger Container -->
-                <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 1.5em; width: 100%; box-sizing: border-box;">
+                if (type === 'revenue') total_revenue += subtotal;
+                else total_expense += subtotal;
 
-                    <!-- Revenue Panel -->
-                    <div style="flex: 1; min-width: 200px; background: rgba(0, 0, 0, 0.05); border: 3px solid #9c8c64; border-radius: 4px; padding: 12px; box-sizing: border-box;">
-                        <div style="background-color: #877b66; border: 2px ridge #6c512e; color: #ffffff; text-align: center; padding: 5px; font-size: 1.2em; margin-bottom: 10px; font-weight: bold;">
-                            Revenue
-                        </div>
-                        
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #9c8c64; padding: 4px 0;">
-                            <span>Rates</span>
-                            <span>[+ saskpower.revenue.rates +]</span>
-                        </div>
+                html += `
+                    <tr>
+                        <td colspan="2">
+                            <strong>${format_name(name)}</strong>
+                            <small>${subtotal}</small>
+                        </td>
+                    </tr>`;
 
-                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 1.2em; border-top: 2px solid #9c8c64; padding-top: 8px; font-weight: bold;">
-                            <span>Total Revenue</span>
-                            <span style="color: #2d662d;">4</span>
-                        </div>
-                    </div>
+                Object.entries(value).forEach(([subname, amount]) => {
+                    html += `
+                        <tr>
+                            <td><small>${format_name(subname)}</small></td>
+                            <td>${amount}</td>
+                        </tr>`;
+                });
 
-                    <!-- Expenses Panel -->
-                    <div style="flex: 1; min-width: 200px; background: rgba(0, 0, 0, 0.05); border: 3px solid #9c8c64; border-radius: 4px; padding: 12px; box-sizing: border-box;">
-                        <div style="background-color: #877b66; border: 2px ridge #6c512e; color: #ffffff; text-align: center; padding: 5px; font-size: 1.2em; margin-bottom: 10px; font-weight: bold;">
-                            Expenses
-                        </div>
-                        
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #9c8c64; padding: 4px 0;">
-                            <span>Administration</span>
-                            <span>[+ saskpower.expenses.admin +]</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; border-bottom: 1px dotted #9c8c64; padding: 4px 0;">
-                            <span>Maintenance</span>
-                            <span>[+ saskpower.expenses.maintenance +]</span>
-                        </div>
-                        
-                        <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 1.2em; border-top: 2px solid #9c8c64; padding-top: 8px; font-weight: bold;">
-                            <span>Total Expenses</span>
-                            <span style="color: #bc312f;">4</span>
-                        </div>
-                    </div>
+            } else {
 
-                </div>
+                if (type === 'revenue') total_revenue += Number(value || 0);
+                else total_expense += Number(value || 0);
 
-                <!-- Net Balance Summary Panel -->
-                <div style="background: rgba(0, 0, 0, 0.05); border: 3px solid #9c8c64; border-radius: 4px; padding: 10px 16px; margin-bottom: 1.5em; display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-size: 1.3em; font-weight: bold;">Annual Return</span>
-                    
-                    <!-- This calls the dynamic color-coded function we built earlier -->
-                    <span style="font-size: 1.4em; padding: 4px 16px; background-color: #2c2c2c; border: 2px ridge #6c512e; border-radius: 4px; text-shadow: 1px 1px 2px #000;">
-                        [+ saskpower.profit +]
-                    </span> 
-                </div>`
+                html += `
+                    <tr>
+                        <td>${format_name(name)}</td>
+                        <td>${value}</td>
+                    </tr>`;
+            }
+        });
 
-}
+        return html;
+    }
+
+    var revenue_rows = generate_rows(crown_revenue, 'revenue');
+    var expense_rows = generate_rows(crown_expense, 'expense');
+
+    var profit = budget.profit ?? (total_revenue - total_expense);
+
+    var rev = revenue_rows.match(/<tr[\s\S]*?<\/tr>/g) || [];
+    var exp = expense_rows.match(/<tr[\s\S]*?<\/tr>/g) || [];
+
+    var rows = Math.max(rev.length, exp.length);
+    var table_rows = '';
+
+    for (var i = 0; i < rows; i++) {
+        table_rows += `
+            <tr>
+                ${rev[i]
+                    ? rev[i].replace(/^<tr[^>]*>/, '').replace(/<\/tr>$/, '')
+                    : '<td colspan="2"></td>'}
+                ${exp[i]
+                    ? exp[i].replace(/^<tr[^>]*>/, '').replace(/<\/tr>$/, '')
+                    : '<td colspan="2"></td>'}
+            </tr>`;
+    }
+
+    return `
+        <table>
+            <thead>
+                <tr>
+                    <th colspan="2">Revenue</th>
+                    <th colspan="2">Expenses</th>
+                </tr>
+                <tr>
+                    <th>Source</th>
+                    <th>Amount</th>
+                    <th>Purpose</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${table_rows}
+
+                <tr>
+                    <td><strong>Total Revenue</strong></td>
+                    <td>${total_revenue}</td>
+                    <td><strong>Total Expenses</strong></td>
+                    <td>${total_expense}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div>
+            <strong>Annual Return</strong>
+            <span>${profit}</span>
+        </div>
+    `;
+};
+
 

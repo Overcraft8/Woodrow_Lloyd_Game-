@@ -11,6 +11,7 @@ Herein contains relevant information about the government and politics of Saskat
 @menu
 
 - @government: Saskatchewan's system of government
+- @economy_library: Economics
 - @Saskatchewan_timeline: Timeline of the Province of Saskatchewan
 - @curr_gov: Current government details
 - @demographics: Demographics
@@ -31,6 +32,20 @@ The Legislative Assembly is primarily elected based on a first-past-the-post sys
 The Province of Saskatchewan oversees various policy areas, including education, healthcare, gambling, and agriculture, among others. 
 
 Local politics are traditionally nonpartisan but can still be ideological. There are two main types of local government: Urban (UM) and Rural Municipalities (RM). Rural municipalities are traditionally more dominant in our sparsely populated province and have cooperated to form the Sasakatchewan Association of Rural Municipalities (SARM). 
+
+@economy_library
+
+The Saskatchewan economy is largely composed of agriculture with a smaller mix of resource exploitation. Our government has been trying to diversify the provincial economy since we first entered office to limited success.
+
+*Agriculture* - Agriculture in the province is largely conducted by family farms, increasing in size and capital since atleast the end of the war. There are a few co-operative farms, remnants of an old scheme to settle returning veterans in close-knit ventures to mixed success. Farmers also have a proud tradition of supporting producer's and consumer's cooperatives such as the Wheat Pool and various retail coops. 
+
+*Oil, Natural Gas, Minerals* - Saskatchewan now boasts substantial oil, natural gas, and mineral ventures, primarily operated by corporations. Saskatchewan Minerals (CC) is a small state venture operating a sodium sulphate plant. 
+
+*The North* - The Northern half of Saskatchewan is home to large quantities of fish, fur, and lumber. In these areas, we have established significant government oversight through Saskatchewan Fish Marketing Services (CC) which purchases, processes, and markets fish, and Saskatchewan Forest Products which markets timber. The mandatory fur marketing service was cancelled in the 1950s due to opposition from northern communities. 
+
+*Utilites* - Utilities have been the least controversial government ventures within the cabinet. Saskatchewan Power Corporation has in years past electrified much of the rural countryside and Saskatchewan Government Telephones has done the same with telecommunication services. Both operate as state monopolies. 
+
+*Transportation* - Transportation around the province is largely done by private vehicle though we provide bussing and air service to rural communities with Saskatchewan Transportation Company and Saskatchewan Government Airways. 
 
 @Saskatchewan_timeline
 go-to: menu
@@ -192,12 +207,10 @@ Indigenous: CCF(SS): [+ indigenous_ccf_display +]%, PPS: [+ indigenous_pps_displ
 @parties
 go-to: menu
 
-**CCF(SS)** - *Cooperative Commonwealth Federation (Saskatchewan Section)* - This is us. The CCF(SS) is a homegrown movement representing an alliance of farmers and workers committed to Democratic Socialism and Social Democracy. For the last 17 years, we have governed the province.
+[? if party_names.ccf == 'CCF-NDP' : Cooperative Commonwealth Federation: The Saskatchewan Section of the New Democratic Party ?] [? if party_names.ccf == 'SNDP' : Saskatchewan New Democratic Party ?]- This is us. The [+ party_names.ccf +] is a homegrown movement representing an alliance of farmers and workers committed to Democratic Socialism and Social Democracy. We have governed the province for the last decade and a half. 
 
-Current relations: [+ pps_relation : relationships +]
 
-# TODO: replace this with the german state party after 1930
-**LPS** - *Liberal Party* (The Grits) - a big tent liberal party.  
+**LPS** - *Liberal Party* (The Grits) - The Liberals are our main opponent, primarily 
 
 Current relations: [+ lps_relation : relationships +]
 

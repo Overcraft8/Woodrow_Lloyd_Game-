@@ -13,7 +13,7 @@ on-arrival: {!
     Q.monopoly_cost = Math.round((Q.private_share + Q.coop_share)*10);
     console.log(Q.monopoly_cost);
 
-    Q.saskpower_sheet = window.generate_crown_info(Q.saskpower);
+    // Q.saskpower_sheet = window.generate_crown_info(Q.saskpower);
     
     var sectorData = Q.economic_data['electricity'];
 

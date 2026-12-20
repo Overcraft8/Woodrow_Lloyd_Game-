@@ -1785,6 +1785,32 @@ Q.state_plan = 0;
 Q.enterprise_plan = 0;
 Q.economic_direction = 'Douglas Model';
 
+// BUDGET
+
+Q.gov_budget = {
+    'Revenue' : {
+        'Crowns' : {
+            'saskpower' : 10, 
+            'sasktel' : 5, 
+            'sgio' : 7, 
+            'saskminerals' : 2, 
+            'saskforestry' : 1, 
+            'saskfisheries' : 1
+        }, 
+        'Taxes' : {
+            'sales_tax' : 27, 
+            'income_tax' : 0, 
+            'corporate_tax' : 0
+        }, 
+    },
+    'Expenses' : {
+        'administration' : 12, 
+        'welfare' : 10, 
+        'education' : 5, 
+        'infrastructure' : 8
+    }
+}
+
 
 // ----------------------------
 // Finance

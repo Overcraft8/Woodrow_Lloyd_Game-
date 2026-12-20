@@ -34,8 +34,16 @@ go-to: root
 @gov_finance
 new-page: true
 style: gov-scene
+on-arrival: {!
+    Q.gov_budget = window.Budget({
+    revenue: Q.gov_budget.Revenue,
+    expenses: Q.gov_budget.Expenses,});
+
+!}
 
 [+ government_tabs +]
+
+[+ gov_budget +]
 
 Budget: [+ budget +]
 

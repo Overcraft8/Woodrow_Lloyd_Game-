@@ -659,7 +659,6 @@ window.toggleDistrict = function() {
 };
 
 
-// Dynamic Tooltip Edge Detection (Pixel-Perfect Nudge)
 document.addEventListener('mouseover', function(e) {
     var tooltipContainer = e.target.closest('.tooltip');
     if (!tooltipContainer) return;

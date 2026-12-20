@@ -287,12 +287,14 @@ Urban police: [+ city_police_strength : strength +]
 Urban police loyalty: [+ city_police_loyalty : loyalty +]
 
 @interior
-on-display: {!
-    document.getElementById('qualities').style.textAlign = 'left';
-!}
-on-departure: {!
-document.getElementById('qualities').style.textAlign = '';
-!}
+
+
+# on-display: {!
+#     document.getElementById('qualities').style.textAlign = 'left';
+# !}
+# on-departure: {!
+# document.getElementById('qualities').style.textAlign = '';
+# !}
 
 = Economic
 
