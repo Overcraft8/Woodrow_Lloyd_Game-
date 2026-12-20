@@ -92,38 +92,47 @@ window.Budget = function(budget) {
     }
 
     return `
-    <div style="display:flex; gap:15px; width:100%; flex-wrap:wrap;">
+        <div style="display:flex; gap:15px; width:100%; flex-wrap:wrap;">
 
-        <div style="flex:1; min-width:220px;">
-            <h3>Revenue</h3>
-            <table style="width:100%; table-layout:fixed;">
-                <thead>
-                    <tr>
-                        <th style="text-align:left;">Source</th>
-                        <th style="text-align:right;">Amount</th>
-                    </tr>
-                </thead>
+            <div style="flex:1; min-width:220px;">
+                <h3>Revenue</h3>
+                <table style="width:100%; table-layout:fixed;" class="budget_table">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;">Source</th>
+                            <th style="text-align:right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${revenue_rows}
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="flex:1; min-width:220px;">
+                <h3>Expenses</h3>
+                <table style="width:100%; table-layout:fixed;" class="budget_table">
+                    <thead>
+                        <tr>
+                            <th style="text-align:left;">Purpose</th>
+                            <th style="text-align:right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${expense_rows}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <div style="margin-top:20px;">
+            <table style="width:100%; border-top:2px solid; table-layout:fixed;">
                 <tbody>
-                    ${revenue_rows}
                     <tr>
                         <td><strong>Total Revenue</strong></td>
                         <td style="text-align:right;"><strong>${total_revenue}</strong></td>
                     </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div style="flex:1; min-width:220px;">
-            <h3>Expenses</h3>
-            <table style="width:100%; table-layout:fixed;">
-                <thead>
-                    <tr>
-                        <th style="text-align:left;">Purpose</th>
-                        <th style="text-align:right;">Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    ${expense_rows}
                     <tr>
                         <td><strong>Total Expenses</strong></td>
                         <td style="text-align:right;"><strong>${total_expense}</strong></td>
@@ -132,13 +141,11 @@ window.Budget = function(budget) {
             </table>
         </div>
 
-    </div>
-
-    <div>
-        <strong>Annual Return</strong>
-        <span>${profit}</span>
-    </div>
-`;
+        <div style="margin-top:12px; padding-top:8px; border-top:1px solid;">
+            <strong>Annual Return</strong>
+            <span style="float:right;"><strong>${profit}</strong></span>
+        </div>
+    `;
 };
 
 
