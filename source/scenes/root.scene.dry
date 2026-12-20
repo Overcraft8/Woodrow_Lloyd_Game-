@@ -1202,108 +1202,108 @@ Q.districts = {
     }
 };
 
-// Append this immediately after your Q.districts object.
 
 Q.demographic_types = {
     farms: {
-        workers: 20,
-        old_middle: 15,
-        new_middle: 10,
-        unemployed: 8,
-        farmers: 42,
+        workers: 18.81,
+        old_middle: 10.26,
+        new_middle: 8.18,
+        unemployed: 1.24,
+        farmers: 61.51,
         indigenous: 5
     },
 
     farms2: {
-        workers: 18,
-        old_middle: 11,
-        new_middle: 10,
-        unemployed: 6,
-        farmers: 50,
+        workers: 15.85,
+        old_middle: 7.05,
+        new_middle: 7.66,
+        unemployed: 0.87,
+        farmers: 68.57,
         indigenous: 5
     },
 
     mixed_rural: {
-        workers: 24,
-        old_middle: 14,
-        new_middle: 12,
-        unemployed: 10,
-        farmers: 32,
+        workers: 24.98,
+        old_middle: 10.60,
+        new_middle: 10.86,
+        unemployed: 1.71,
+        farmers: 51.85,
         indigenous: 8
     },
 
     northern: {
-        workers: 18,
-        old_middle: 12,
-        new_middle: 10,
-        unemployed: 20,
-        farmers: 8,
+        workers: 35.18,
+        old_middle: 17.06,
+        new_middle: 16.99,
+        unemployed: 6.42,
+        farmers: 24.35,
         indigenous: 32
     },
 
     northern_resource: {
-        workers: 30,
-        old_middle: 10,
-        new_middle: 12,
-        unemployed: 15,
-        farmers: 8,
+        workers: 47.91,
+        old_middle: 11.61,
+        new_middle: 16.66,
+        unemployed: 3.93,
+        farmers: 19.89,
         indigenous: 25
     },
 
     small_town: {
-        workers: 30,
-        old_middle: 18,
-        new_middle: 18,
-        unemployed: 12,
-        farmers: 17,
+        workers: 34.41,
+        old_middle: 15.02,
+        new_middle: 17.95,
+        unemployed: 2.26,
+        farmers: 30.36,
         indigenous: 5
     },
 
     resource_town: {
-        workers: 38,
-        old_middle: 12,
-        new_middle: 15,
-        unemployed: 15,
-        farmers: 10,
+        workers: 48.83,
+        old_middle: 11.22,
+        new_middle: 16.76,
+        unemployed: 3.17,
+        farmers: 20.02,
         indigenous: 10
     },
 
     regional_city: {
-        workers: 35,
-        old_middle: 18,
-        new_middle: 22,
-        unemployed: 12,
-        farmers: 8,
+        workers: 42.88,
+        old_middle: 16.03,
+        new_middle: 23.42,
+        unemployed: 2.41,
+        farmers: 15.26,
         indigenous: 5
     },
 
     regina: {
-        workers: 38,
-        old_middle: 18,
-        new_middle: 25,
-        unemployed: 12,
-        farmers: 2,
+        workers: 48.78,
+        old_middle: 16.80,
+        new_middle: 27.89,
+        unemployed: 2.53,
+        farmers: 4.00,
         indigenous: 5
     },
 
     moose_jaw: {
-        workers: 42,
-        old_middle: 16,
-        new_middle: 20,
-        unemployed: 12,
-        farmers: 5,
+        workers: 51.99,
+        old_middle: 14.41,
+        new_middle: 21.52,
+        unemployed: 2.44,
+        farmers: 9.64,
         indigenous: 5
     },
 
     saskatoon: {
-        workers: 35,
-        old_middle: 18,
-        new_middle: 30,
-        unemployed: 12,
-        farmers: 2,
+        workers: 44.15,
+        old_middle: 16.52,
+        new_middle: 32.91,
+        unemployed: 2.49,
+        farmers: 3.93,
         indigenous: 3
     }
 };
+
 
 Q.district_demographics = {
     // North

@@ -483,8 +483,6 @@ Q.tax_list = [
 on-arrival: {!
     var containerHtml = '<div style="display: flex; flex-wrap: wrap; gap: 0.5em; justify-content: center; margin: 0.5em;">';
 
-    // 1. Define your party colors here to feed the inline pie chart.
-    // Update these hex codes to match your specific CSS theme colors.
     Q.party_colours = {
         'ccf': '#d29c28',
         'cpc_s': '#920c0c',  
@@ -602,7 +600,6 @@ on-arrival: {!
     containerHtml += cardHtml;
     containerHtml += '</div>';
     
-    // Save to your display variable
     Q.general_polling = containerHtml;
 
     console.log(Q.workers_ccf, Q.farmers_ccf, Q.workers_ccf_display, Q.farmers_ccf_display);

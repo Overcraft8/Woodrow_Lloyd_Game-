@@ -1704,7 +1704,6 @@ for (var party of Q.parties) {
         ? Math.round((Q[party + "_raw_polls"] / totalPolls) * 1000) / 10
         : 0;
 
-    // Retain the existing quality name for compatibility with your UI.
     Q[party + "vote_change"] =
         Q[party + "_polls"] - (Q["old_" + party + "_polls"] || 0);
 }

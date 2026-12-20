@@ -193,9 +193,22 @@ style: gov-scene
 
 [+ government_tabs +]
 
+- @womens_rights
 - @housing_corp
 - @beautification
 - @provincial_parks
+
+
+@womens_rights
+title: Addressing Women's issues
+subtitle: Women have historically played a central role in Saskatchewan, as farm-wives, labourers, mothers, etc. It is only natural that we should address issues which plague them including harassment, discrimination, the pay gap, and the lack of maternity leave <br> -1 budget
+on-arrival: {!
+    for (var c of Q.classes) {
+        Q[c + '_ccf'] += 1;
+    }
+    Q.farmers_ccf += 1;
+    Q.treasury -= 1;
+!}
 
 @housing_corp
 title: A Housing Crown

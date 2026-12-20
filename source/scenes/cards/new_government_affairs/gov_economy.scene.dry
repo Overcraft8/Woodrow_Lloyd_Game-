@@ -137,13 +137,17 @@ on-arrival: unemployment -= 0.3; workers_ccf += 3
 
 @douglas_model
 title: The Douglas Model
-subtitle: We are continuing Tommy Douglas' "pragmatic" socialism, maintaining government ownership where necessary and providing co-operatives aid but otherwise leaving economic matters to enterprise
+subtitle: We are continuing T.C. Douglas' "pragmatic" socialism, maintaining government ownership where necessary and providing co-operatives aid but otherwise leaving economic matters to enterprise
 style: gov-scene
+view-if: economic_direction == 'The Douglas Model'
+
+[ The Douglas Approach ]
 
 - @private_potash
 - @provincial_utilities
 - @cooperative_development
 - @attract_industry
+- @gov_economy: Back
 
 @private_potash
 title: Encourage Private Potash Development
@@ -170,6 +174,9 @@ on-arrival: unemployment -= 0.5; economic_growth += 0.3; workers_ccf += 2; new_m
 title: Returning to Phelps
 subtitle: We have chosen to attempt to return to the late Cabinet Member, Joe Phelps' position of rapidly socializing primary production within our borders. 
 style: gov-scene
+view-if: economic_direction == 'Return to Phelps'
+
+[ The Phelps Approach ]
 
 - @sask_mineral_expansion
 - @crown_pulp_mill
@@ -198,3 +205,6 @@ on-arrival: economic_growth += 0.3; unemployment -= 0.2; workers_ccf += 4;
 title: The New Way
 subtitle: We have chosen to invigorate development with a variety of financial incentives designed to attract business to the province, seeking to make greater use of outside capital
 style: gov-scene
+view-if: economic_direction == 'The New Way'
+
+- @gov_economy: Back
