@@ -308,25 +308,85 @@ Inflation : [+ inflation_2 +]%
 
 <span style="font-size:1.2em;">**Industry**</span>
 
-Oil and Gas : Private
+<style>
 
-Assorted Minerals and Metals : Primarily Private
+.industry_table {
+    
+}
 
-Potash : Private
 
-Lumber : Socialized 
+</style>
 
-Utilities : Socialized
+<table>
+
+
+
+<table class="industry_table" style="width:100%;">
+    <thead>
+        <tr>
+            <th>Industry</th>
+            <th>Development Scale</th>
+            <th>Public-Private Ownership</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Oil and Gas</td>
+            <td>[+ oil_and_gas : contribution +]</td>
+            <td>[+ oil_and_gas_owner : ownership +]</td>
+        </tr>
+        <tr>
+            <td>Potash</td>
+            <td>[+ potash : contribution +]</td>
+            <td>[+ potash_owner : ownership +]</td>
+        </tr>
+        <tr>
+            <td>Minerals and Metals</td>
+            <td>[+ minerals_metals : contribution +]</td>
+            <td>[+ minerals_metals_owner : ownership +]</td>
+        </tr>
+        <tr>
+            <td>Agriculture</td>
+            <td>[+ agriculture : contribution +]</td>
+            <td>[+ agriculture_owner : ownership +]</td>
+        </tr>
+        <tr>
+            <td>Lumber</td>
+            <td>[+ lumber : contribution +]</td>
+            <td>[+ lumber_owner : ownership +]</td>
+        </tr>
+        <tr>
+            <td>Fishing</td>
+            <td>[+ fishing : contribution +]</td>
+            <td>[+ fishing_owner : ownership +]</td>
+        </tr>
+        <tr>
+            <td>Utilities</td>
+            <td>[+ utilities : contribution +]</td>
+            <td>[+ utilities_owner : ownership +]</td>
+        </tr>
+    </tbody>
+</table>
 
 <hr>
 
 = Rural
 
-Branch Lines : Operating
+Branch Lines : [+ branch_lines : branch_lines +]
 
-Rural Depopulation : Dire 
+Rural Depopulation : [+ rural_depopulation : rural_depop +]
 
-Farm Consolidation : Rapid 
+Farm Consolidation : [+ farm_consolidation : farm_consolid +]
+
+<hr>
+
+= North
+
+Northern Economy : [+ northern_economy : contribution +]
+
+Northern Standard of Living : [+ northern_qol : northern_qol +]
+
+Northern Economic Centralization : [+ northern_centralization : contribution +]
 
 
 # = Infrastructure
@@ -413,17 +473,17 @@ Farm Consolidation : Rapid
 
 = Nationalization
 
-[? if year <= 1940: Potash: [+ potash_nationalized : nationalization +] ?]
+[? if year <= 1940: Potash: [+ potash_nationalized : ownership +] ?]
 
-Healthcare: [+ universal_healthcare : nationalization +]
+Healthcare: [+ universal_healthcare : ownership +]
 
-Power: [+ power_nationalized : nationalization +]
+Power: [+ power_nationalized : ownership +]
 
-Oil: [+ oil_nationalized : nationalization +]
+Oil: [+ oil_nationalized : ownership +]
 
-Agricultural Marketing: [+ agri_marketing_nationalized : nationalization +]
+Agricultural Marketing: [+ agri_marketing_nationalized : ownership +]
 
-Auto Insurance: [+ auto_insurance_nationalized : nationalization +]
+Auto Insurance: [+ auto_insurance_nationalized : ownership +]
 
 
 @cooperatives

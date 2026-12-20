@@ -1,0 +1,6 @@
+
+(1..2) <span style='color: #b5362a'> Accelerating </span>
+(2..3) <span style='color: #b54f2a'> Rapid </span>
+(3..4) <span style='color: #b56b2a'> Steady </span>
+(4..5) <span style='color: #b0b52a'> Slowing </span>
+(5..6) <span style='color: #90b52a'> Stabilizing </span>

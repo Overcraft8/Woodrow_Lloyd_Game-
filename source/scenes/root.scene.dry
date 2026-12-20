@@ -321,22 +321,6 @@ Q.thatcher_ammunition = 0.50;
 
 
 
-Q.college_medicare = 0;
-Q.anti_medicare_strength = 0.60;
-Q.community_clinics = 0;
-Q.medicare_concessions = 3;
-Q.medicare_fallout = 2;
-
-
-
-
-Q.northern_qol = 0.20;
-Q.northern_centralization = 0.60;
-Q.socred_dying = 0; 
-
-
-
-
 Q.ccf_legislative_leader = "Williams";
 Q.ccf_president = "Williams";
 Q.cpc_s_leader = "Who cares?";
@@ -1769,7 +1753,7 @@ Q.transport_pie_chart = 0;
 
 // ----------------------------
 // ----------------------------
-// New Economy
+// New Economy   ECONOMICS HERE
 // ---------------------------
 // ---------------------------
 
@@ -1841,6 +1825,45 @@ Q.budget = 10;
 Q.sales_tax = 5;
 Q.income_tax_surcharge = 0; 
 Q.corporate_tax = 0; 
+
+// Industry Development
+
+Q.oil_and_gas = 5.5;
+Q.potash = 1.5;
+Q.minerals_metals = 3.5;
+Q.agriculture = 8;
+Q.lumber = 2.5;
+Q.fishing = 1.5;
+Q.utilities = 4.5;
+
+Q.oil_and_gas_owner = 2.5;
+Q.potash_owner = 0;
+Q.minerals_metals_owner = 1.5;
+Q.agriculture_owner = 0.5;
+Q.lumber_owner = 4.5;
+Q.fishing_owner = 5.5;
+Q.utilities_owner = 10;
+
+
+
+// idk
+
+Q.college_medicare = 0;
+Q.anti_medicare_strength = 0.60;
+Q.community_clinics = 0;
+Q.medicare_concessions = 3;
+Q.medicare_fallout = 2;
+
+
+Q.northern_qol = 0.20;
+Q.northern_centralization = 0.60;
+Q.northern_economy = 2.5;
+Q.socred_dying = 0; 
+
+// 0 not operating, 1 semi, 2 fully
+Q.branch_lines = 2;
+Q.rural_depopulation = 1;
+Q.farm_consolidation = 1;
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////

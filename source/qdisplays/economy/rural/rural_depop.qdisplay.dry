@@ -1,0 +1,7 @@
+
+(..0) <span style=''> Dire Decline </span>
+(0..1) <span style=''> Substantial Decline </span>
+(1..2) <span style=''> Gradual Decline </span>
+(2..3) <span style=''> In Stagnation </span>
+(3..4) <span style=''> In Stabilization </span>
+(4..5) <span style=''> In Recovery </span>

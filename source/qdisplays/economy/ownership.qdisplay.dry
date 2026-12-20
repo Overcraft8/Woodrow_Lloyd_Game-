@@ -1,0 +1,23 @@
+
+(..0) <span style=''> Fully Private </span>
+(0..0.5) <span style=''> Privatized </span>
+(0.5..1) <span style=''> Privatized </span>
+(1..1.5) <span style=''> Privatized </span>
+(1.5..2) <span style=''> Privatized </span>
+(2..2.5) <span style=''> Semi-Privatized </span>
+(2.5..3) <span style=''> Semi-Privatized </span>
+(3..3.5) <span style=''> Semi-Privatized </span>
+(3.5..4) <span style=''> Mixed Ownership </span>
+(4..4.5) <span style=''> Mixed Ownership </span>
+(4.5..5) <span style=''> Mixed Ownership </span>
+(5..5.5) <span style=''> Mixed Ownership </span>
+(5.5..6) <span style=''> Semi-Public</span>
+(6..6.5) <span style=''> Semi-Public</span>
+(6.5..7) <span style=''> Semi-Public</span>
+(7..7.5) <span style=''> Primarily Public </span>
+(7.5..8) <span style=''> Primarily Public </span>
+(8..8.5) <span style=''> Primarily Public </span>
+(8.5..9) <span style=''> Predominantly Public </span>
+(9..9.5) <span style=''> Predominantly Public </span>
+(9.5..10) <span style=''> Predominantly Public </span>
+(10..) <span style=''> Fully Public </span>
