@@ -86,37 +86,53 @@ window.Budget = function(budget) {
     }
 
     return `
-        <table>
-            <thead>
-                <tr>
-                    <th colspan="2">Revenue</th>
-                    <th colspan="2">Expenses</th>
-                </tr>
-                <tr>
-                    <th>Source</th>
-                    <th>Amount</th>
-                    <th>Purpose</th>
-                    <th>Amount</th>
-                </tr>
-            </thead>
+    <div style="display:flex; gap:15px; width:100%; flex-wrap:wrap;">
 
-            <tbody>
-                ${table_rows}
-
-                <tr>
-                    <td><strong>Total Revenue</strong></td>
-                    <td>${total_revenue}</td>
-                    <td><strong>Total Expenses</strong></td>
-                    <td>${total_expense}</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div>
-            <strong>Annual Return</strong>
-            <span>${profit}</span>
+        <div style="flex:1; min-width:220px;">
+            <h3>Revenue</h3>
+            <table style="width:100%; table-layout:fixed;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;">Source</th>
+                        <th style="text-align:right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${revenue_rows}
+                    <tr>
+                        <td><strong>Total Revenue</strong></td>
+                        <td style="text-align:right;"><strong>${total_revenue}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-    `;
+
+        <div style="flex:1; min-width:220px;">
+            <h3>Expenses</h3>
+            <table style="width:100%; table-layout:fixed;">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;">Purpose</th>
+                        <th style="text-align:right;">Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${expense_rows}
+                    <tr>
+                        <td><strong>Total Expenses</strong></td>
+                        <td style="text-align:right;"><strong>${total_expense}</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div>
+        <strong>Annual Return</strong>
+        <span>${profit}</span>
+    </div>
+`;
 };
 
 

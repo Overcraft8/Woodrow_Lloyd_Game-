@@ -546,3 +546,16 @@
 .status-warning {
     color: #c77313;
 }
+
+
+
+.budget_table {
+    width: 100%;
+    table-layout: fixed;
+    font-size:0.8em;
+}
+
+.budget_table td {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
