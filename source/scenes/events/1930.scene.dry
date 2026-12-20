@@ -5,8 +5,8 @@ on-arrival: {!
 // increase SCPS vote share 
 Q.unemployed += 6.8; 
 Q.inflation -= 4;
-if (Q.treasury) {
-    Q.treasury -= 1;
+if (Q.budget) {
+    Q.budget -= 1;
 }
 // historical: -1.4
 Q.economic_growth -= 1;

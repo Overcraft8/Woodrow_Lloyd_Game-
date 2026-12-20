@@ -37,7 +37,7 @@ style: gov-scene
 
 [+ government_tabs +]
 
-Budget: [+ treasury +]
+Budget: [+ budget +]
 
 = Taxes
 
@@ -57,13 +57,13 @@ Sales Tax: [+ sales_tax +]%
 @sales_tax_increase
 title: Sales Tax Increase
 subtitle: Levy a 1% increase on the provincial sales tax
-on-arrival: sales_tax += 1; treasury += 1
+on-arrival: sales_tax += 1; budget += 1
 
 
 @sales_tax_decrease
 title: Sales Tax Decrease
 subtitle: Implement a 1% decrease on the provincial sales tax
-on-arrival: sales_tax -= 1; treasury -= 1
+on-arrival: sales_tax -= 1; budget -= 1
 
 
 @income_taxation
@@ -84,15 +84,15 @@ on-arrival: corporate_tax += 1; new_middle_ccf -= 6; old_middle_ccf -= 6
 title: Selective Spending Cuts
 view-if: year >= 1962
 subtitle: Pursue expenditure cuts in select departments through deferred projects, unfilled vacancies, and cutting operating expenses where necessary.
-on-arrival: treasury += 1; workers_ccf -= 3; new_middle_ccf -= 3
+on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3
 
 
 @civil_service_reduction
 title: Reduce the Size of the Civil Service
-choose-if: treasury <= 0
+choose-if: budget <= 0
 subtitle: While typically not preferred, by Lloyd, the intense fiscal pressure on government budget leaves this option open. 
 unavailable-subtitle: The province is not in such a fiscal crisis as to necessitate this measure
-on-arrival: treasury += 2; workers_ccf -= 4; new_middle_ccf -= 6
+on-arrival: budget += 2; workers_ccf -= 4; new_middle_ccf -= 6
 
 
 
@@ -158,12 +158,12 @@ style: gov-scene
 @SaskLandBank
 title: Saskatchewan Land Bank
 subtitle: Approve the commission of a Saskatchewan “Land Bank” with a mandate to purchase retiring farmer’s land and lease it back at affordable rates to young startup farmers.
-on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 2; treasury -= 2
+on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 2; budget -= 2
 
 @Northern_Agriculture
 title: Open up Northern Lands
 subtitle: Open up new land in the north for agricultural production
-on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 3; treasury -= 1
+on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 3; budget -= 1
 
 @land_limits
 title: Impose limits on foreign and non-resident agricultural land ownership
@@ -207,7 +207,7 @@ on-arrival: {!
         Q[c + '_ccf'] += 1;
     }
     Q.farmers_ccf += 1;
-    Q.treasury -= 1;
+    Q.budget -= 1;
 !}
 
 @housing_corp

@@ -179,7 +179,7 @@ Assembly composition:
 [? if other_seats > 0: Independents: [+ other_seats +] ?]
 </div>
 
-Budget: [+ treasury +] 
+Budget: [+ budget +] 
 
 Next Legislative Election: [+ next_parl_election_month : month +] [+ next_parl_election_year +]
 

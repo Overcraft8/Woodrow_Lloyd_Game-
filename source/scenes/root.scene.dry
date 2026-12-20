@@ -546,7 +546,7 @@ Q.reparations_negotiation = 0;
 Q.nationalization_progress = 0;
 // socializations is part of the economic democracy card.
 Q.socializations = 0;
-Q.nationalize_treasury = 4;
+Q.nationalize_budget = 4;
 // have there been any factory takeovers?
 Q.factory_takeovers = 0;
 // progress on the moderate economic plan
@@ -761,7 +761,10 @@ Q.class_incomes = {
 }
 
 
-Q.one_budget = `<div class="box" style="background-color:#d29c28; outline: 2px; outline-style: solid;margin-right: 0.4em; "> </div>`;
+Q.one_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">-1</div>`;
+Q.two_budget = `<div class="box" style="background-color:#d2b34f;margin-right:0.4em;">-2</div>`;
+Q.three_budget = `<div class="box" style="background-color:#d47b35;margin-right:0.4em;">-3</div>`;
+Q.four_budget = `<div class="box" style="background-color:#b93838;margin-right:0.4em;">-4</div>`;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1781,7 +1784,7 @@ Q.economic_direction = 'Douglas Model';
 // ----------------------------
 // Finance
 
-Q.treasury = 10;
+Q.budget = 10;
 Q.sales_tax = 5;
 Q.income_tax_surcharge = 0; 
 Q.corporate_tax = 0; 
@@ -2551,7 +2554,7 @@ on-arrival: {!
   Q.pps_relation = 41;
   Q.cpc_s_relation = 16;
   Q.pcps_relation = 31;
-  Q.treasury = 5;
+  Q.budget = 5;
 !}
 choose-if: 1 = 2
 unavailable-subtitle: WIP!
@@ -2573,7 +2576,7 @@ Q.agrarian_dissent = 25;
 Q.pps_relation = 41;
 Q.cpc_s_relation = 16;
 Q.pcps_relation = 31;
-Q.treasury = 12;
+Q.budget = 12;
 this.state.disableSaves = true;
 !}
 choose-if: 1 = 2

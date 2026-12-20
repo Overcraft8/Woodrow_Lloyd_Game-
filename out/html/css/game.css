@@ -858,6 +858,25 @@ img {
   width: 1em;
 }
 
+/* Colored modifier box */
+ul.choices li a .box {
+    display: inline-flex;
+
+    box-sizing: border-box;
+    min-width: 2em;
+    height: 2em;
+
+    white-space: nowrap;
+    overflow: hidden;
+    line-height: 1;
+    font-size: 0.85em;
+    border: solid black 2px;
+    color: white;
+
+    margin-left: 0.4em;
+    margin-right: 0.4em;
+}
+
 table {
     border-spacing: 0.5em;
 }
