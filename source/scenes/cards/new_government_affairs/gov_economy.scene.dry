@@ -11,12 +11,16 @@ on-display: {!
         document.getElementById("assembly").style.height = screenWidth/2 + "px";
     }
 
-    var minInflation = d3.min(Q.economic_records, d => d.inflation);
-    var maxUnemployment = d3.max(Q.economic_records, d => d.unemployment);
-    var maxGrowth = d3.max(Q.economic_records, d => d.economic_growth);
+    var economicMetrics = ['inflation', 'unemployment', 'economic_growth'];
+    var dataMin = d3.min(Q.economic_records, d =>
+        d3.min(economicMetrics, metric => Number(d[metric]))
+    );
+    var dataMax = d3.max(Q.economic_records, d =>
+        d3.max(economicMetrics, metric => Number(d[metric]))
+    );
 
     var lines_3 = d3.linegraph(true, true,
-            ['inflation', 'unemployment', 'economic_growth'],
+            economicMetrics,
             {
                 'inflation': '#0000FF',
                 'unemployment': '#FF0000',
@@ -27,7 +31,7 @@ on-display: {!
                 'unemployment': 'Unemployment',
                 'economic_growth': 'Economic Growth'
             },
-            maxUnemployment + 5, minInflation - 5, 21);
+            dataMax + 5, dataMin - 5, 21);
 
     lines_3.width(width).height(300);
     d3.select("#economic_history").datum(Q.economic_records).call(lines_3);
@@ -162,7 +166,7 @@ view-if: economic_direction == 'Douglas Model'
 - @gov_economy: Back
 
 @private_potash
-title: Encourage Private Potash Development
+title: Encourage Private Potash Development [+ one_budget +]
 subtitle: Recognizing the difficulty in state potash ventures, we may encourage private potash development with loans and other financial agreements
 on-arrival: economic_growth += 0.4; unemployment -= 0.2; old_middle_ccf += 2; new_middle_ccf += 2
 
