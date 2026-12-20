@@ -157,12 +157,10 @@ subtitle: We are continuing T.C. Douglas' "pragmatic" socialism, maintaining gov
 style: gov-scene
 view-if: economic_direction == 'Douglas Model'
 
-[ The Douglas Approach ]
-
-- @private_potash
 - @provincial_utilities
 - @cooperative_development
 - @attract_industry
+- @private_potash
 - @gov_economy: Back
 
 
@@ -196,8 +194,6 @@ title: Returning to Phelps
 subtitle: We have chosen to attempt to return to the late Cabinet Member, Joe Phelps' position of rapidly socializing primary production within our borders. 
 style: gov-scene
 view-if: economic_direction == 'Returning to Phelps'
-
-[ The Phelps Approach ]
 
 - @sask_mineral_expansion
 - @crown_pulp_mill

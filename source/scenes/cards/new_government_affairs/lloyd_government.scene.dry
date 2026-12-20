@@ -35,15 +35,14 @@ go-to: root
 new-page: true
 style: gov-scene
 on-arrival: {!
-    Q.gov_budget = window.Budget({
+    Q.gov_budget_display = window.Budget({
     revenue: Q.gov_budget.Revenue,
     expenses: Q.gov_budget.Expenses,});
-
 !}
 
 [+ government_tabs +]
 
-[+ gov_budget +]
+[+ gov_budget_display +]
 
 Budget: [+ budget +]
 

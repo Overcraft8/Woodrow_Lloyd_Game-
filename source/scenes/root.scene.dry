@@ -1790,9 +1790,9 @@ Q.economic_direction = 'Douglas Model';
 Q.gov_budget = {
     'Revenue' : {
         'Crowns' : {
-            'saskpower' : 10, 
-            'sasktel' : 5, 
-            'sgio' : 7, 
+            'saskpower' : 7, 
+            'sasktel' : 4, 
+            'sgio' : 5, 
             'saskminerals' : 2, 
             'saskforestry' : 1, 
             'saskfisheries' : 1
