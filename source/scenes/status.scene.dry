@@ -338,12 +338,12 @@ Inflation : [+ inflation_2 +]%
 
 
 
-<table class="industry_table" style="width:100%;">
+<table class="industry-table" style="width:100%;">
     <thead>
         <tr>
             <th>Industry</th>
-            <th>Development Scale</th>
-            <th>Public-Private Ownership</th>
+            <th>Development</th>
+            <th>Ownership</th>
         </tr>
     </thead>
     <tbody>
@@ -399,11 +399,11 @@ Farm Consolidation : [+ farm_consolidation : farm_consolid +]
 
 = North
 
-Northern Economy : [+ northern_economy : contribution +]
+Economy : [+ northern_economy : contribution +]
 
-Northern Standard of Living : [+ northern_qol : northern_qol +]
+Standard of Living : [+ northern_qol : northern_qol +]
 
-Northern Economic Centralization : [+ northern_centralization : contribution +]
+Economic Centralization : [+ northern_centralization : contribution +]
 
 
 # = Infrastructure

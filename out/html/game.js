@@ -30,6 +30,10 @@
   window.showStats = function() {
   var scene = window.dendryUI.dendryEngine.state.sceneId;
 
+  document.getElementById('stats_sidebar').style.display = '';
+  document.getElementById('topbar').style.display = '';
+  document.getElementById('right_sidebar').style.display = '';
+
   if (scene.startsWith('library') || scene.startsWith('ccf_president')) {
       window.dendryUI.dendryEngine.goToScene('backSpecialScene');
   } else {
