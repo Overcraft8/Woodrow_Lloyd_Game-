@@ -16,6 +16,7 @@ window.Budget = function(budget) {
         name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
+   
     function generate_rows(obj, type) {
         var html = '';
 
@@ -32,17 +33,21 @@ window.Budget = function(budget) {
 
                 html += `
                     <tr>
-                        <td colspan="2">
-                            <strong>${format_name(name)}</strong>
-                            <small>${subtotal}</small>
+                        <td><strong>${format_name(name)}</strong></td>
+                        <td style="text-align:right;">
+                            <strong>${subtotal}</strong>
                         </td>
                     </tr>`;
 
                 Object.entries(value).forEach(([subname, amount]) => {
                     html += `
-                        <tr>
-                            <td><small>${format_name(subname)}</small></td>
-                            <td>${amount}</td>
+                        <tr style="font-size:0.8em;">
+                            <td style="padding-left:15px;">
+                                ${format_name(subname)}
+                            </td>
+                            <td style="text-align:right;">
+                                ${amount}
+                            </td>
                         </tr>`;
                 });
 
@@ -54,13 +59,14 @@ window.Budget = function(budget) {
                 html += `
                     <tr>
                         <td>${format_name(name)}</td>
-                        <td>${value}</td>
+                        <td style="text-align:right;">${value}</td>
                     </tr>`;
             }
         });
 
         return html;
     }
+
 
     var revenue_rows = generate_rows(crown_revenue, 'revenue');
     var expense_rows = generate_rows(crown_expense, 'expense');

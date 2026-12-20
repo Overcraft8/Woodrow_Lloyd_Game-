@@ -558,4 +558,11 @@
 .budget_table td {
     white-space: normal;
     overflow-wrap: break-word;
+    border-bottom: 1px dashed black; 
+    padding:0.2em;
+}
+
+.budget_table td:nth-child(2) {
+    text-align: right;
+    font-size:1.2em;
 }
