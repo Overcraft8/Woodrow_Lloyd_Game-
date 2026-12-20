@@ -1811,6 +1811,17 @@ Q.gov_budget = {
     }
 }
 
+Q.full_cc_names = {
+    'sasktel' : 'Saskatchewan Government Telephones',
+    'saskpower' : 'Saskatchewan Power Corporation', 
+    'stc' : 'Saskatchewan Transportation Company', 
+    'saskair' : 'Saskatchewan Government Airways', 
+    'sgio' : 'Saskatchewan Government Insurance Office', 
+    'saskminerals' : 'Saskatchewan Minerals', 
+    'saskforesty' : 'Saskatchewan Foresty Products', 
+    'saskfisheries' : 'Saskatchewan Fish Products'
+}
+
 
 // ----------------------------
 // Finance

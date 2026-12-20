@@ -10,7 +10,8 @@ window.Budget = function(budget) {
     var crown_revenue = budget.revenue || {};
 
     function format_name(name) {
-        return name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return Q.full_cc_names?.[name] //||
+        //name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
     function generate_rows(obj, type) {
