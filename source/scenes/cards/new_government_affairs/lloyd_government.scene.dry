@@ -69,38 +69,38 @@ on-arrival: sales_tax += 1; budget += 2
 
 
 @sales_tax_decrease
-title: Sales Tax Decrease
+title: Sales Tax Decrease [+ two_budget +]
 subtitle: Implement a 1% decrease on the provincial sales tax
 on-arrival: sales_tax -= 1; budget -= 2
 
 
 @income_taxation
-title: Income Tax Raise
+title: Income Tax Raise [+ add_two_budget +]
 view-if: year >= 1962
 subtitle: The federal government has decentralized the income tax system; Raise a 1% surcharge on top of any existing provincial surcharges to personal income tax payable under the Income Tax Act. 
 on-arrival: income_tax_surcharge += 1; workers_ccf -= 4; new_middle_ccf -= 5; old_middle_ccf -= 4; farmers_ccf -= 3
 
 
 @corporate_taxation
-title: Corporate Tax Raise
+title: Corporate Tax Raise [+ add_two_budget +]
 view-if: year >= 1962
 subtitle: The federal government has decentralized the corporate tax system; Implement a 1% increase on corporate income under the Income Tax Act.
 on-arrival: corporate_tax += 1; new_middle_ccf -= 6; old_middle_ccf -= 6 
 
 
 @spending_cuts
-title: Selective Spending Cuts
+title: Selective Spending Cuts [+ add_one_budget +]
 view-if: year >= 1962
 subtitle: Pursue expenditure cuts in select departments through deferred projects, unfilled vacancies, and cutting operating expenses where necessary.
-on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3
+on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3; gov_budget.Expenses.administration -= 1;
 
 
 @civil_service_reduction
-title: Reduce the Size of the Civil Service
+title: Reduce the Size of the Civil Service [+ add_three_budget +]
 choose-if: budget <= 0
 subtitle: While typically not preferred, by Lloyd, the intense fiscal pressure on government budget leaves this option open. 
 unavailable-subtitle: The province is not in such a fiscal crisis as to necessitate this measure
-on-arrival: budget += 2; workers_ccf -= 4; new_middle_ccf -= 6
+on-arrival: workers_ccf -= 4; new_middle_ccf -= 6; gov_budget.Expenses.administration -= 3;
 
 
 
