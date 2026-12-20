@@ -3,6 +3,8 @@
 
 window.Budget = function(budget) {
 
+    Q = window.dendryUI.dendryEngine.state.qualities;
+
     var total_expense = 0;
     var total_revenue = 0;
 
