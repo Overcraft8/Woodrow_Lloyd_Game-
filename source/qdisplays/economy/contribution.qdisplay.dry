@@ -3,7 +3,7 @@
 (0..0.5) <span style='color: #ff1a00'> Negligible </span>
 (0.5..1) <span style='color: #ff4000'> Negligible </span>
 (1..1.5) <span style='color: #ff6600'> Negligible </span>
-(1.5..2) <span style='color: #ff8c00'> Negligile </span>
+(1.5..2) <span style='color: #ff8c00'> Negligible </span>
 (2..2.5) <span style='color: #ffb300'> Marginal </span>
 (2.5..3) <span style='color: #ffd900'> Marginal </span>
 (3..3.5) <span style='color: #f2f000'> Marginal </span>

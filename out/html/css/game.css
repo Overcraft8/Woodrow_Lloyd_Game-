@@ -1151,7 +1151,29 @@ a.status_panel_info {
 }
 
 
+.industry-table {
+  font-size: 0.8em;         
+  line-height: 1.1;          
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+}
 
+.industry-table td {
+  border: 1px solid #808080;
+  padding: 2px 4px;
+}
+
+.industry-table td:nth-child(2) {
+  background-color: #f2d3a8;
+  text-shadow: 1px 1px 2px black;
+  font-weight: bold;
+}
+
+.dark-mode .industry-table tr:first-child td {
+  background-color: #252320;
+  font-weight: bold;
+}
 
 
 
