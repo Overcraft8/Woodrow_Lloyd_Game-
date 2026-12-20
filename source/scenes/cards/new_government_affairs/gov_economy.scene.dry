@@ -101,6 +101,10 @@ on-arrival: {!
 {!</div>!}
 ]
 
+# - @attract_industry
+# - @cooperative_technical_aid
+# - @cooperative_financial_aid
+# - @housing_finance
 # Government Economic Policy : [+ economic_direction +]
 # 
 # [? if economic_direction == 'Douglas Model' : Current [+ party_names.ccf +] policy is to continue Douglas' approach of mixing state ownership, co-operatives, and private enterprise in a pragmatic manner, attempting to maintain the province's economic growth while producing a mixed economic outlook tailored to Saskatchewan needs. ?]
@@ -108,11 +112,6 @@ on-arrival: {!
 # [? if economic_direction == 'Returning to Phelps' : After much intra-party struggle, Joe Phelps' state-directed economic policy is back on the board. Necessarily, this means an expansion of Crown Corporations, particularly in the mineral and manfuacturing sectors which the Douglas administration largely left to private business. ?]
 # 
 # [? if economic_direction == 'The New Way' : [+ party_names.ccf +] has undergone another significant moderation in an attempt to attract private capital into the province. Private industry has already had a strong foothold in the mineral sector of Alberta and manufacturing sector of Manitoba. Perhaps this could be a harbinger of good things to come. ?]
-
-# - @attract_industry
-# - @cooperative_technical_aid
-# - @cooperative_financial_aid
-# - @housing_finance
 
 - @douglas_model
 - @return_phelps
@@ -139,7 +138,7 @@ on-arrival: unemployment -= 0.3; workers_ccf += 3
 title: The Douglas Model
 subtitle: We are continuing T.C. Douglas' "pragmatic" socialism, maintaining government ownership where necessary and providing co-operatives aid but otherwise leaving economic matters to enterprise
 style: gov-scene
-view-if: economic_direction == 'The Douglas Model'
+view-if: economic_direction == 'Douglas Model'
 
 [ The Douglas Approach ]
 
