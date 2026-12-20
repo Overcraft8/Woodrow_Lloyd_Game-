@@ -108,6 +108,7 @@ craven_scene.jpg - https://www.prairie-towns.com/craven-images.html
 regina_overhead.jpg - https://www.prairie-towns.com/regina-234.html
 saskatoon_overhead.jpg - https://www.prairie-towns.com/saskatoon-170.html
 uranium_city_street.jpg - https://www.prairie-towns.com/uraniumcity-images.html
+estevan_rail.jpg - https://www.prairie-towns.com/estevan-146.html
 
 // -----------------------------------
 //  Reddit

@@ -192,7 +192,7 @@ Next Legislative Election: [+ next_parl_election_month : month +] [+ next_parl_e
 
 = Inter-party Relations
 
-{!<table class="industry-table">!}
+{!<table class="generic-table">!}
 
 {!<tr><td>Party</td><td>Relations</td></tr>!}
 
@@ -369,7 +369,7 @@ Farm Consolidation : [+ farm_consolidation : farm_consolid +]
 
 = North
 
-Economy : [+ northern_economy : contribution +]
+Economic Development : [+ northern_economy : contribution +]
 
 Standard of Living : [+ northern_qol : northern_qol +]
 

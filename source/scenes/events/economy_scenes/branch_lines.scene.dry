@@ -1,0 +1,37 @@
+title: Closure of the Branch Lines?
+new-page: true
+subtitle: Yet another cost-cutting measure
+tags: event
+view-if: year = 1962 and month = 3
+max-visits: 1
+face-image: img/misc_photos/estevan_rail.jpg
+
+= The Branch Lines
+
+The Branch lines are a series of rail lines running throughout sparsely populated prairie farmland, primarily serving shipments of grain and coal to larger urban centres where they can be processed or moved across the continent. Canadian Pacific Railway is the chief operator of these lines, having constructed them during more advantageous times for the transportation industry. 
+
+CPR is now arguing that the lines have become uneconomical though, bound by the *Railway Act of 1933*, they must firstly obtain permission from the federal government under whose jurisdiction the rail lines lay. Abandonment of the lines would leave many farmers resorting to the highway system to transport their grain and livestock, nowhere near as cheap.
+
+Premier Lloyd has already written to Diefenbaker to halt all abandonment applications until a new transportation policy can be devised. Unfortunately, Diefenbaker's government has ignored these appeals so far. 
+
+- @branch_lines_rally: Let's hold several rallies across Saskatchewan to petition in favour of the Branch Lines
+- @branch_line_meeting: Let's hold a conference with Alberta Premier Manning and Manitoba Premier Roblin to pressure Diefenbaker
+- @no_branch_lines: We don't have the leverage here, don't make it a huge issues
+
+
+@branch_lines_rally
+choose-if: resources >= 3
+on-arrival: resources -= 3; workers_ccf += 4; farmers_ccf += 4
+subtitle: -3 resources
+
+Our rallies naturally bring rural folk together in the name of fighting those eastern industrial interests. 
+
+@branch_line_meeting
+choose-if: resources >= 1
+on-arrival: resources -= 1
+workers_ccf += 1; farmers_ccf += 2
+subtitle: -1 resources
+
+@no_branch_lines
+on-arrival: farmers_ccf -= 6;
+go-to: root
