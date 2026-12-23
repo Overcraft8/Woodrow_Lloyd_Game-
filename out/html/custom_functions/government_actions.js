@@ -83,16 +83,22 @@ Budget = function(budget) {
                 `;
 
             } else {
-
                 html += `
                     <tr style="font-size:0.85em;">
 
-                        <td style="padding:6px 6px 6px ${12 + depth * 12}px;">
-                            ${format_name(name)}
+                        <td style="
+                            padding:6px 6px 6px ${12 + depth * 12}px;
+                            color:${category_color};
+                        ">
+                            <strong>${format_name(name)}</strong>
                         </td>
 
-                        <td style="text-align:right; padding:6px;">
-                            ${value}
+                        <td style="
+                            text-align:right;
+                            padding:6px;
+                            color:${category_color};
+                        ">
+                            <strong>${value}</strong>
                         </td>
 
                     </tr>

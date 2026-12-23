@@ -1774,37 +1774,48 @@ Q.business_climate = 70;
 // BUDGET
 
 Q.gov_budget = {
-    'Revenue' : {
-        'Crowns' : {
-            'saskpower' : 7, 
-            'sasktel' : 4, 
-            'sgio' : 5, 
-            'saskminerals' : 2, 
-            'saskforestry' : 1, 
-            'saskfisheries' : 1
-        }, 
-        'Taxes' : {
-            'sales_tax' : 22, 
-            'gasoline_tax' : 21,
-            'mineral_and_insurance_tax' : 2,
-            'income_tax' : 0, 
-            'corporate_tax' : 0, 
-        }, 
-        'Permits_and_Licenses' : {
-            'motor_vehicles' : 7.5, 
-            'mineral_resources' : 14
-        }
+    Revenue: {
+        Enterprises: {
+            liquor: 14,
+            government_finance_office: 1, 
+            school_lands_fund: 2.5
+        },
+        Taxes: {
+            education_tax: 22,
+            gasoline_tax: 22,
+            mineral_and_other_taxes: 3
+        },
+        federal_transfer: 45,
+        licences_and_fees: 27,
+        interest_and_investments: 1,
+        other: 5
     },
-    'Expenses' : {
-        'agriculture' : 6.5, 
-        'highways_and_transportation' : 24, 
-        'administration' : 12, 
-        'welfare' : 10, 
-        'education' : 5, 
-        'infrastructure' : 8, 
-        'interest' : 1
+
+    Expenses: {
+        education: 38,
+        health: 29,
+        social_welfare: 14,
+        highways_and_transportation: 24,
+        agriculture: 6,
+        natural_resources: 6,
+        municipal_affairs: 9,
+        public_works: 6,
+        justice_and_administration: 8,
+        debt_interest: 1,
+        other: 6
+    }, 
+
+    Crown_Corporations: {
+        saskpower: 13, 
+        sasktel: 5, 
+        sgio: 0.5, 
+        saskminerals: 0.3, 
+        timber_board: 0.2, 
+        stc: 0.1
     }
-}
+};
+
+
 
 Q.full_cc_names = {
     'sasktel' : 'Saskatchewan Government Telephones',
