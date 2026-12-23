@@ -1792,7 +1792,7 @@ Q.gov_budget = {
         }, 
         'Permits_and_Licenses' : {
             'motor_vehicles' : 7.5, 
-            'mineral_resources' : 
+            'mineral_resources' : 14
         }
     },
     'Expenses' : {
