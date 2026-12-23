@@ -1,0 +1,25 @@
+title: Oil Development
+subtitle: Proposing more incentives
+new-page: true
+tags: event
+view-if: year = 1963 and month = 4
+max-visits: 1
+face-image: img/misc_photos/coop_refinery.jpg
+
+= Mineral incentives
+
+Members of government have proposed new incentives to encourage further growth of the oil and mineral industry, to be administered by the Department of Mineral Resources. These include amending regulations concerning crown oil lands: the extension of term for exploratory permits, increased flexibility in exploration requirements, granting of lease rights to deeper geological formations, and more generous drilling credits. 
+
+Alongside these changes, they intend to encourage mineral development in Northern Saskatchewan, historically sidelined in terms of development, with grants of up to 25% on airborne surveys and 25% for access roads to exploration sites. 
+
+Finally, they have proposed an Industrial Advisory Council to formalize the advice and assistance being provided by the business industry on the government's industrial development programme. 
+
+- @no_oil_incentives: We should not subsidize the private oil industry
+- @yes_oil_incentives: This will encourage development! [+ two_budget +]
+
+@no_oil_incentives
+subtitle: Saskatchewan industries may turn to Ross Thatcher...
+
+
+@yes_oil_incentives
+on-arrival: unemployment -= 0.4; economic_growth += 0.5 

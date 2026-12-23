@@ -181,6 +181,10 @@ const tooltipList = [{
     searchString: "(CC)", 
     explanationText: "Crown Corporation",
 },
+{
+    searchString: "SEDCO", 
+    explanationText: "Saskatchewan Economic Development Corporation",
+},
 // People
 {
     searchString: ["Harold Dalgleish"], 
@@ -384,6 +388,10 @@ const colourList = [{
     }, 
     {
         word: "(CC)", 
+        style: "border-bottom: dotted;"
+    },
+    {
+        word: "SEDCO", 
         style: "border-bottom: dotted;"
     },
     // People

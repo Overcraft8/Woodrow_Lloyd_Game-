@@ -1,0 +1,27 @@
+title: Financing Development
+subtitle: Proposing SEDCO
+new-page: true
+tags: event
+view-if: year = 1963 and month = 3
+max-visits: 1
+face-image: img/misc_photos/innovation_place.png
+
+= Saskatchewan Economic Development Corporation
+
+Public financing of industrial endeavours has been an accepted practice in Saskatchewan, even through the Douglas government. The Industrial Development Office was established for exactly that purpose. However, Cabinet members have recently drafted a plan for a reorganization of the public financing element into a proper Crown Corporation, the Saskatchewan Economic Development Corporation. 
+
+The architects have highlighted two main functions of the public financing strategy. Firstly, the provision of industrial grants and loans to fund production capacity expansion, research and development, and training for the workforce. Secondly, the acquisition and construction of industrial sites and buildings to be made available on a lease-purchase basis. The government has been asked to advance $2 million for the new Crown Corporation though it is expected the corporation will rapidly outsize it's inital investment.
+
+- @no_sedco: This will not be our strategy
+- @yes_sedco: SEDCO will be our industrial strategy! [+ two_budget +]
+
+@no_sedco
+on-arrival: managerial_dissent += 5
+
+[? if economic_direction == 'Returning to Phelps' : The makers of the bill are disappointed but seem to have expected this outcome. ?]
+
+
+@yes_sedco
+choose-if: budget >= 2
+on-arrival: budget -= 2; business_climate += 5; unemployment -= 0.2; economic_growth += 0.5; managerial_dissent -= 5
+unavailable-subtitle: We do not have the budget for this

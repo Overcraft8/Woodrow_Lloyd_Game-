@@ -1769,6 +1769,8 @@ Q.state_plan = 0;
 Q.enterprise_plan = 0;
 Q.economic_direction = 'Douglas Model';
 
+Q.business_climate = 70;
+
 // BUDGET
 
 Q.gov_budget = {
@@ -2521,7 +2523,7 @@ Q.medicare_panel = function() {
 # 
 # > *"We wil agree that we want government by intelligent consent. Must we not agree just as heartily that government by intelligent consent does not really operate when there are serious inequalities in economic conditions and all that unsatisfactory economic conditions may imply? Can we agree also that our future society must be one in which all people have the opportunity to share adequately in the making of their environment and the opportunity to share in the end for which that environment is made? People really come alive and become creative when they have the opportunity of sharing; if they feel they are but instruments they remain apathetic. You and I must have our vision for society but it is not our function to say to the world - this I have planned for you, build it! The society we try to construct must be devised out of the minds and ideals of our people. Having our own vision we can go forth to our people, stimulate their vision and together plan and build a structure that is for us all, and of us all."*
 
-> *We should never, never be afraid or ashamed about dreams. The dreams won’t all come true, we won’t always make it, but where there is no vision a people perish. Where people have no dreams and no hopes and no aspirations, life becomes a dull and meaning less wilderness* 
+> *"We should never, never be afraid or ashamed about dreams. The dreams won’t all come true, we won’t always make it, but where there is no vision a people perish. Where people have no dreams and no hopes and no aspirations, life becomes a dull and meaning less wilderness"* 
 
  - Thomas Clement Douglas
 
@@ -2531,7 +2533,7 @@ Q.medicare_panel = function() {
 
 This is a game of alternate history. While historical accuracy is a major concern, keep in mind that this is a *game*, and that any divergence from actual events will necessarily have to involve some element of make-believe. Nevertheless, please let the author know if there are any glaring mistakes.
 
-This game is a total conversion mod for Autumn Chen's game - Social Democracy: An Alternate History.
+This game is a total conversion mod for Autumn Chen's game - Social Democracy: An Alternate History. Give the original a try sometime!
 
 For more information on the politics and government of Saskatchewan, see the "Library" page on the top left. If this is your first time playing the game, it is strongly recommended that you read at least some of this information.
 
@@ -2545,13 +2547,13 @@ new-page: true
 
 = A Changing Saskatchewan
 
-Saskatchewan is not the same place it was 17 years ago. Then, the province had been the poor country cousin of Confederation, still rotten from the despair of the 'Dirty Thirties' and the Great Depression. It's people were among the poorest in all of Canada and their work tied to the uncertain crop yields that had devasted them just a few years earlier. The Liberal Party's political machine and patronage appointees ran rampant through all corners of the government, supported by the masses of Liberal-aligned newspapers.
+Saskatchewan is not the same place it was 17 years ago. Then, the province had been the poor country cousin of Confederation, still rotten from the despair of the 'Dirty Thirties' and the Great Depression. It's people were among the poorest in all of Canada and their work tied to the ever changing crop yields that had devasted them just a few years earlier. The Liberal Party's political machine and patronage appointees ran rampant through all corners of the government, supported by the masses of Liberal-aligned newspapers.
 
-The loudest opposition was from the benches, our party. Coldwell, Williams, and Douglas; all had taken their turn attacking the Liberals for their rampant cronyism and promoting a greater society. All had offered a promise: Greater social security and public ownership than the old-line parties could ever conceive. And at the height of war with Germany, when government intervention managed to produce from a sparsely populated corner of the British Empire a terrifying war machine, the Saskatchewan people voted in a CCF government with a measly 5 seat Liberal opposition. Thus started the years of hope for us. That we could conceive a Cooperative Commonwealth in our little province. 
+Our party was their greatest opposition. Our leaders - Coldwell, Williams, Douglas - they had fought the battle against self-serving politics and proclaimed that if ever we could, we might as well now implement in our province a system of social insurance and public ownership that would leave nobody behind as the system had before. And at the height of war with Nazi Germany, when government-directed economic activity restored people's livelihood, the Saskatchewan people returned an overwhelming CCF government with a measly 5 seat Liberal opposition. Thus started the years of hope for us. That we could conceive a Cooperative Commonwealth in our little province. 
 
 <div class="face-figure"><img class="face-img" src="img/cities/saskatoon_overhead.jpg"></div>
 
-It's been 17 years since that day. The province, in many ways, is a lady of considerable prospects. Our socialized utilities keep rates low for citizens, our state-owned inter-city transit corporation connects hundreds of communities to the urban centres, and our expansion of healthcare programs, namely universal hospitalization and the air ambulance service, have brought modern medicine to those who may have gone without just 20 years earlier. The development of our oil, gas, and potash deposits have brought employment and opportunity to the corners of the province over and workers can now gloat that they work under the most comprehensive Labour legislation in North America.
+It's been 17 years since that day. The province, in many ways, is a lady of considerable prospects. Our socialized utilities keep rates low, our state-owned inter-city transit corporation connects hundreds of communities to the urban centres, and our expansion of healthcare programs, namely universal hospitalization and the air ambulance service, have brought modern medicine to those who may have gone without just 20 years earlier. The development of our oil, gas, and potash deposits have brought employment and opportunity to the corners of the province over and workers can now gloat that they work under the most comprehensive labour legislation in North America.
 
 - @woodrow_lloyd_start: But it wasn't you at the helm during all this
 
@@ -2559,13 +2561,13 @@ It's been 17 years since that day. The province, in many ways, is a lady of cons
 
 <div class="face-figure"><img class="face-img" src="img/portraits/DouglasTommy.jpg"></div>
 
-No, it was Tommy Douglas, ever charismatic and beloved by nearly everyone who comes upon him. The country son, actually born in Scotland, has amassed quite a following. His idealistic rhetoric in public has borne the party great fruit in our political endeavours. Simultaneously, his pragmatism in government has allowed the party leadership to navigate many a difficulties as a united front. 
+No, it was Tommy Douglas, ever charismatic and still beloved by nearly everyone who comes upon him. The country son, actually born in Scotland, has amassed quite a following. His idealistic rhetoric in public has borne the party great fruit in our political endeavours. Simultaneously, his pragmatism in government has allowed the party leadership to navigate many a difficulties as a united front. 
 
 But the steady and tested leadership of Douglas is gone. The NDP beckons him to lead the Federal party into Ottawa, attempting to overcome nearly a century of Tory and Grit rule. You, Woodrow Stanley Lloyd, are his replacement as Premier and Saskatchewan CCF leader. Douglas leaves behind a mass of unfinished business that we will have to clean up if we want to continue and preserve the legacy of Social Democracy in Saskatchewan. Chief among them: 
 
 <div class="face-figure"><img class="face-img" src="img/portraits/ThatcherRoss.jpg"></div>
 
-In 1958, Douglas had engaged the now (in?)famous Ross Thatcher, a defector from the CCF and now head of the Liberal Party, in a debate at Mossbank. While a member of our party, Thatcher had found himself on the pro-business, right wing flank of the movement, ultimately leaving over corporate taxation policy. Thatcher is now pushing aggressively against our social democratic tendencies, advocating for a united right-wing front under the LPS banner to wrest our party from the reins of government. A talented and biting speaker, he will be a force to reckon with. 
+In 1958, Douglas had engaged the now (in?)famous Ross Thatcher, a defector from the CCF and now head of the Liberal Party, in a debate at Mossbank. While a member of our party, Thatcher had found himself on the pro-business, right wing flank, ultimately leaving over corporate taxation policy. Thatcher is now pushing aggressively against our social democratic tendencies, advocating for a united right-wing front under the LPS banner to wrest our party from the reins of government. A talented and biting speaker, he will be a force to reckon with. 
 
 <div class="face-figure"><img class="face-img" src="img/CCF/health_pamphlet.jpg"></div>
 
