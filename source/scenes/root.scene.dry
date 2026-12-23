@@ -2507,9 +2507,6 @@ Q.medicare_panel = function() {
         right_sidebar.style.cssText = "position:fixed;top:10vh;right:0.5em;background-color:#f6f1e5";
         window.ChangeTab('right', 'status_right.medicare_strike', 'none');
     };
-
-
-
 !}
 
 # > *"Others might be concerned about the next election. Woodrow was always concerned about the next generation.*
