@@ -1784,16 +1784,25 @@ Q.gov_budget = {
             'saskfisheries' : 1
         }, 
         'Taxes' : {
-            'sales_tax' : 27, 
+            'sales_tax' : 22, 
+            'gasoline_tax' : 21,
+            'mineral_and_insurance_tax' : 2,
             'income_tax' : 0, 
-            'corporate_tax' : 0
+            'corporate_tax' : 0, 
         }, 
+        'Permits_and_Licenses' : {
+            'motor_vehicles' : 7.5, 
+            'mineral_resources' : 
+        }
     },
     'Expenses' : {
+        'agriculture' : 6.5, 
+        'highways_and_transportation' : 24, 
         'administration' : 12, 
         'welfare' : 10, 
         'education' : 5, 
-        'infrastructure' : 8
+        'infrastructure' : 8, 
+        'interest' : 1
     }
 }
 
