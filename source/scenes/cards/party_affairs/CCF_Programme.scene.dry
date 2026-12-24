@@ -52,12 +52,12 @@ Traditionally, our party has pursued a compromise economic policy designed to fo
 
 Current Economic Direction : [+ economic_direction +]
 
-- @three_point
+- @douglas_model
 - @state_plan
 - @inducing_enterprise
 - @path: Go Back
 
-@three_point
+@douglas_model
 title: Continue treading Douglas' Model
 subtitle: Our traditional economic direction
 on-arrival: economic_compromise += 1

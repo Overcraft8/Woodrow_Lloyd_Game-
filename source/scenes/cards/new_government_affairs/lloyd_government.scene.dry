@@ -46,7 +46,7 @@ on-arrival: {!
 
 <hr>
 
-Current Budget: [+ budget +]
+Last Year's Surplus: [+ budget +]
 
 = Taxes
 
@@ -66,7 +66,7 @@ Sales Tax: [+ sales_tax +]%
 @sales_tax_increase
 title: Sales Tax Increase [+ add_two_budget +]
 subtitle: Levy a 1% increase on the provincial sales tax
-on-arrival: sales_tax += 1; budget += 2
+on-arrival: sales_tax += 1; budget_f('Revenue.sales_tax', 5);
 
 
 @sales_tax_decrease

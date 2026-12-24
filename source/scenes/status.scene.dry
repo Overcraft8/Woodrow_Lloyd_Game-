@@ -104,7 +104,7 @@ window.westminster('westminster_legislature', false, data);
 
 !}
 
-<button class="status_tab_button" id="budget_tab" onclick="window.ChangeTab('left', 'status.budget', 'budget_tab');">Budget</button>
+# <button class="status_tab_button" id="budget_tab" onclick="window.ChangeTab('left', 'status.budget', 'budget_tab');">Budget</button>
 
 <div style="text-align: center; display:flex; align-items:flex-start;"> <div style="width:60%; text-align:center;">
     <img src="img/Red_Lily.png" style="max-width:100%;"></div>
@@ -300,9 +300,11 @@ Urban police loyalty: [+ city_police_loyalty : loyalty +]
 
 Economic Growth : [+ economic_growth_trend +][+ economic_growth_rounded : economic_growth_colorized +]
 
-Unemployment : [+ unemployed +]%
+Unemployment : [+ unemployed_rounded +]%
 
 Inflation : [+ inflation_2 +]%
+
+Business Climate : [+ business_climate : business_climate +]
 
 <hr>
 

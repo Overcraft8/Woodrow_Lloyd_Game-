@@ -750,7 +750,7 @@ Q.two_budget = `<div class="box" style="background-color:#e99438;margin-right:0.
 Q.three_budget = `<div class="box" style="background-color:#d95738;margin-right:0.4em;">-3</div>`;
 Q.four_budget = `<div class="box" style="background-color:#b93838;margin-right:0.4em;">-4</div>`;
 
-Q.add_one_budget = `<div class="box" style="background-color:#f2c14e;margin-right:0.4em;">+1</div>`;
+Q.add_one_budget = `<div class="box" style="background-color:#d5f24e;margin-right:0.4em;">+1</div>`;
 Q.add_two_budget = `<div class="box" style="background-color:#b8c96a;margin-right:0.4em;">+2</div>`;
 Q.add_three_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">+3</div>`;
 Q.add_four_budget = `<div class="box" style="background-color:#42966b;margin-right:0.4em;">+4</div>`;
@@ -1769,7 +1769,7 @@ Q.state_plan = 0;
 Q.enterprise_plan = 0;
 Q.economic_direction = 'Douglas Model';
 
-Q.business_climate = 70;
+Q.business_climate = 75;
 
 // BUDGET
 
@@ -1781,29 +1781,41 @@ Q.gov_budget = {
             school_lands_fund: 2.5
         },
         Taxes: {
-            education_tax: 22,
+            sales_tax: 22,
             gasoline_tax: 22,
             mineral_and_other_taxes: 3
         },
         federal_transfer: 45,
-        licences_and_fees: 27,
+        licences_and_fees: {
+            minerals: 14, 
+            vehicles: 7.5, 
+            other: 5.5
+        },
         interest_and_investments: 1,
         other: 5
     },
 
-    Expenses: {
-        education: 38,
-        health: 29,
-        social_welfare: 14,
-        highways_and_transportation: 24,
-        agriculture: 6,
-        natural_resources: 6,
-        municipal_affairs: 9,
-        public_works: 6,
-        justice_and_administration: 8,
+    Expenditure: {
+        social_services: {
+            education: 38,
+            health: 29,
+            welfare: 14
+        },
+        infrastructure: {
+            highways: 24,
+            public_works: 6
+        },
+        development: {
+            agriculture: 6,
+            natural_resources: 6
+        },
+        administration: {
+            municipal_affairs: 9,
+            justice: 8
+        },
         debt_interest: 1,
         other: 6
-    }, 
+    },
 
     Crown_Corporations: {
         saskpower: 13, 
@@ -1815,6 +1827,15 @@ Q.gov_budget = {
     }
 };
 
+Q.budget_f = function(budget_path, num) {
+    if (num < 0 && Q.budget > 0) {
+        let offset = Math.min(Q.budget, Math.abs(num));
+        Q.budget -= offset;
+        num += offset;
+    }
+
+    Q.gov_budget[budget_path] += num;
+};
 
 
 Q.full_cc_names = {
@@ -1826,7 +1847,7 @@ Q.full_cc_names = {
     'saskminerals' : 'Saskatchewan Minerals', 
     'saskforestry' : 'Saskatchewan Forestry Products', 
     'saskfisheries' : 'Saskatchewan Fish Products'
-}
+};
 
 Q.short_cc_names = {
     'sasktel' : 'SaskTel',
@@ -2542,7 +2563,7 @@ Q.medicare_panel = function() {
 
 > *"We should never, never be afraid or ashamed about dreams. The dreams won’t all come true, we won’t always make it, but where there is no vision a people perish. Where people have no dreams and no hopes and no aspirations, life becomes a dull and meaning less wilderness"* 
 
- - Thomas Clement Douglas
+ - Thomas "Tommy" C. Douglas
 
 > *"The extent of our sensitivity to the rights and needs of others is a very excellent measure of the maturity of the society in which we live."*
 

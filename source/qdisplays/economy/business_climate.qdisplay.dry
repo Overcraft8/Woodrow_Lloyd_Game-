@@ -1,0 +1,21 @@
+
+(0..5) <span style='color: #ff0000'> Nonexistent </span>
+(5..10) <span style='color: #ff1a00'> Negligible </span>
+(10..15) <span style='color: #ff4000'> Negligible </span>
+(15..20) <span style='color: #ff6600'> Negligible </span>
+(20..25) <span style='color: #ff8c00'> Poor </span>
+(25..30) <span style='color: #ffb300'> Poor </span>
+(30..35) <span style='color: #ffd900'> Poor </span>
+(35..40) <span style='color: #f2f000'> Subpar </span>
+(40..45) <span style='color: #ccff00'> Subpar </span>
+(45..50) <span style='color: #99ff00'> Subpar </span>
+(50..55) <span style='color: #66ff00'> Average </span>
+(55..60) <span style='color: #33ff00'> Average </span>
+(60..65) <span style='color: #00ff00'> Good </span>
+(65..70) <span style='color: #00e600'> Good </span>
+(70..75) <span style='color: #00cc00'> Good </span>
+(75..80) <span style='color: #00b300'> Strong </span>
+(80..85) <span style='color: #009900'> Strong </span>
+(85..90) <span style='color: #008000'> Strong </span>
+(90..95) <span style='color: #006600'> Excellent </span>
+(95..100) <span style='color: #004d00'> Excellent </span>

@@ -1,4 +1,4 @@
 
-(..1) <span style='color: #ff4000'> Abandoned </span>
+(..0) <span style='color: #ff4000'> Abandoned </span>
 (1..2) <span style='color: #ffd900'> Reduced Service </span>
-(1..2) <span style='color: #004d00'> In Operation </span>
+(2..) <span style='color: #004d00'> In Operation </span>

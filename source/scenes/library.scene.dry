@@ -13,19 +13,29 @@ on-arrival: {!
 
 Herein contains relevant information about the government and politics of Saskatchewan.
 
+# - @public_opinion: Public opinion (and projected election results)
+# - @organizations: Unions and Organizations
+# - @Saskatchewan_timeline: Timeline of the Province of Saskatchewan
+
 @menu
 
 - @government: Saskatchewan's system of government
 - @economy_library: Economics
-- @Saskatchewan_timeline: Timeline of the Province of Saskatchewan
+- @historical_context: Historical Coontext
 - @curr_gov: Current government details
 - @demographics: Demographics
 - @parties: Parties
-- @public_opinion: Public opinion (and projected election results)
-- @organizations: Unions and Organizations
 - @factions: Internal factions
 - @figures: Figures and charts
 - @backSpecialScene: Exit library.
+
+@historical_context
+go-to: menu
+
+In the years prior to the game's start, the CCF(SS) had governed for 17 years under Thomas "Tommy" Clement Douglas, a former Baptist minister. The CCF(SS) had made great strides in Saskatchewan, having completed much of the el
+
+The game takes place immediately after Woodrow Stanley Lloyd's inauguration as Premier of Saskatchewan on October 7, 1961. 
+
 
 @government
 go-to: menu
@@ -34,11 +44,10 @@ The Province of Saskatchewan has a unicameral legislature, the Legislative Assem
 
 The Legislative Assembly is primarily elected based on a first-past-the-post system divided into various electoral districts, colloquially referred to as "ridings". Some ridings are multi-member, elected using block voting. The candidate elected in each riding becomes an MLA (Member of the Legislative Assembly).
 
-The Province of Saskatchewan oversees various policy areas, including education, healthcare, gambling, and agriculture, among others. 
-
-Local politics are traditionally nonpartisan but can still be ideological. There are two main types of local government: Urban (UM) and Rural Municipalities (RM). Rural municipalities are traditionally more dominant in our sparsely populated province and have cooperated to form the Sasakatchewan Association of Rural Municipalities (SARM). 
+Like other Canadian provinces, Saskatchewan oversees various policy areas, including education, healthcare, and agriculture. Most notably, Saskatchewan is home to a "family" of Crown Corporations introduced by the Douglas administration to provide service and generate revenue for residents. These include larger ventures such as SaskPower, SaskTel, and STC, and smaller ventures such as SaskMinerals, the Timer Board, and Saskatchewan Clay Products. 
 
 @economy_library
+go-to: menu
 
 The Saskatchewan economy is largely composed of agriculture with a smaller mix of resource exploitation. Our government has been trying to diversify the provincial economy since we first entered office to limited success.
 
