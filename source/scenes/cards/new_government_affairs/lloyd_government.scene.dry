@@ -35,9 +35,7 @@ go-to: root
 new-page: true
 style: gov-scene
 on-arrival: {!
-    Q.gov_budget_display = window.Budget({
-    revenue: Q.gov_budget.revenue,
-    expenses: Q.gov_budget.expenditure,});
+    Q.gov_budget_display = window.Budget();
 
     Q.crown_corp_revenue = 0; 
     Q.crown_corp_revenue = Object.keys(Q.gov_budget.Crown_Corporations.revenue).forEach((crown) => {
