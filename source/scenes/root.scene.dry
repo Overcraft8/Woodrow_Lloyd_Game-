@@ -1774,16 +1774,19 @@ Q.business_climate = 75;
 // BUDGET
 
 Q.gov_budget = {
-    Revenue: {
-        Enterprises: {
+    revenue: {
+        enterprises: {
             liquor: 14,
             government_finance_office: 1, 
-            school_lands_fund: 2.5
+            school_lands_fund: 2.5, 
+            dividends: 0
         },
-        Taxes: {
+        taxes: {
             sales_tax: 22,
             gasoline_tax: 22,
-            mineral_and_other_taxes: 3
+            mineral_and_other_taxes: 3, 
+            income_tax: 0, 
+            corporate_tax: 0
         },
         federal_transfer: 45,
         licences_and_fees: {
@@ -1795,7 +1798,7 @@ Q.gov_budget = {
         other: 5
     },
 
-    Expenditure: {
+    expenditure: {
         social_services: {
             education: 38,
             health: 29,
@@ -1818,23 +1821,49 @@ Q.gov_budget = {
     },
 
     Crown_Corporations: {
-        saskpower: 13, 
-        sasktel: 5, 
-        sgio: 0.5, 
-        saskminerals: 0.3, 
-        timber_board: 0.2, 
-        stc: 0.1
+        revenue: {
+            saskpower: 13, 
+            sasktel: 5, 
+            sgio: 0.5, 
+            saskminerals: 0.3, 
+            timber_board: 0.2, 
+            stc: 0.1
+        }, 
+        // Not used for now?
+        dividend_payout: {
+            saskpower: 0, 
+            sasktel: 0, 
+            sgio: 0, 
+            saskminerals: 0, 
+            timber_board: 0, 
+            stc: 0
+        }
     }
 };
 
 Q.budget_f = function(budget_path, num) {
+    let path = budget_path.split(".");
+    let target = Q.gov_budget;
+
+    for (let i = 0; i < path.length - 1; i++) {
+        target = target[path[i]];
+    }
+
     if (num < 0 && Q.budget > 0) {
-        let offset = Math.min(Q.budget, Math.abs(num));
+        let offset = Math.min(Q.budget, -num);
         Q.budget -= offset;
         num += offset;
     }
 
-    Q.gov_budget[budget_path] += num;
+    target[path[path.length - 1]] += num;
+};
+
+Q.crown_corps_payout = function(crown, percentage = 1) {
+    var revenue = Q.gov_budget.Crown_Corporations.revenue[crown];
+    var payout = revenue * percentage;
+    Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
+    Q.gov_budget.revenue.enterprises.dividends += payout;
+    return payout;
 };
 
 
@@ -1858,15 +1887,15 @@ Q.short_cc_names = {
     'saskminerals' : 'SaskMinerals', 
     'saskforestry' : 'SaskForestry', 
     'saskfisheries' : 'SaskFish Products'
-}
+};
 
 
 // ----------------------------
 // Finance
 
 Q.budget = 10;
-Q.sales_tax = 5;
-Q.income_tax_surcharge = 0; 
+Q.sales_tax = 3;
+Q.income_tax = 0; 
 Q.corporate_tax = 0; 
 
 // Industry Development

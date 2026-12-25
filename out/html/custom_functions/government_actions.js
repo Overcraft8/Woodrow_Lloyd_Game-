@@ -6,8 +6,8 @@ Budget = function(budget) {
 
     Q = window.dendryUI.dendryEngine.state.qualities;
 
-    var crown_revenue = budget.revenue ?? budget.Revenue ?? {};
-    var crown_expense = budget.expenses ?? budget.Expenses ?? {};
+    var crown_revenue = budget.revenue ?? budget.revenue ?? {};
+    var crown_expense = budget.expenditure ?? budget.Expenditure ?? {};
 
     function format_name(name) {
         return Q.short_cc_names?.[name] ||
@@ -34,7 +34,11 @@ Budget = function(budget) {
 
         Object.entries(obj).forEach(([name, value]) => {
 
-            if (value !== null && typeof value === 'object') {
+            if (value === null || value === undefined) return;
+
+            if (typeof value === 'object') {
+
+                if (sum_values(value) === 0) return;
 
                 var subtotal = sum_values(value);
 
@@ -83,6 +87,10 @@ Budget = function(budget) {
                 `;
 
             } else {
+
+                // Skip zero-valued entries
+                if (Number(value) === 0) return;
+
                 html += `
                     <tr style="font-size:0.85em;">
 

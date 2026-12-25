@@ -36,8 +36,13 @@ new-page: true
 style: gov-scene
 on-arrival: {!
     Q.gov_budget_display = window.Budget({
-    revenue: Q.gov_budget.Revenue,
-    expenses: Q.gov_budget.Expenses,});
+    revenue: Q.gov_budget.revenue,
+    expenses: Q.gov_budget.expenditure,});
+
+    Q.crown_corp_revenue = 0; 
+    Q.crown_corp_revenue = Object.keys(Q.gov_budget.Crown_Corporations.revenue).forEach((crown) => {
+        Q.crown_corp_revenue += Q.gov_budget.Crown_Corporations.revenue[crown];
+    });
 !}
 
 [+ government_tabs +]
@@ -52,7 +57,7 @@ Last Year's Surplus: [+ budget +]
 
 Sales Tax: [+ sales_tax +]%
 
-[? if year >= 1962 : Income Tax Surcharge: [+ income_tax_surcharge +]% ?]
+[? if year >= 1962 : Income Tax Surcharge: [+ income_tax +]% ?]
 
 [? if year >= 1962 : Corporate Tax: [+ corporate_tax +]% ?]
 
@@ -60,40 +65,65 @@ Sales Tax: [+ sales_tax +]%
 - @sales_tax_decrease
 - @income_taxation
 - @corporate_taxation
+- @crown_corps_dividends
 - @spending_cuts
 - @civil_service_reduction
 
 @sales_tax_increase
 title: Sales Tax Increase [+ add_two_budget +]
 subtitle: Levy a 1% increase on the provincial sales tax
-on-arrival: sales_tax += 1; budget_f('Revenue.sales_tax', 5);
+on-arrival: {!
+Q.sales_tax += 1; 
+Q.budget_f('revenue.sales_tax', 5); !}
 
 
 @sales_tax_decrease
 title: Sales Tax Decrease [+ two_budget +]
 subtitle: Implement a 1% decrease on the provincial sales tax
-on-arrival: sales_tax -= 1; budget -= 2
+on-arrival: {! 
+Q.sales_tax -= 1; 
+Q.budget_f('revenue.sales_tax', -5); !}
 
 
 @income_taxation
 title: Income Tax Raise [+ add_two_budget +]
 view-if: year >= 1962
-subtitle: The federal government has decentralized the income tax system; Raise a 1% surcharge on top of any existing provincial surcharges to personal income tax payable under the Income Tax Act. 
-on-arrival: income_tax_surcharge += 1; workers_ccf -= 4; new_middle_ccf -= 5; old_middle_ccf -= 4; farmers_ccf -= 3
+subtitle: Raise a 1% surcharge on top of any existing provincial surcharges to personal income tax payable under the Income Tax Act. 
+on-arrival: {! 
+Q.budget_f('revenue.income_tax', 5); 
+Q.income_tax += 1;
+Q.workers_ccf -= 4; 
+Q.new_middle_ccf -= 5; 
+Q.old_middle_ccf -= 4; 
+Q.farmers_ccf -= 3 !}
 
 
 @corporate_taxation
 title: Corporate Tax Raise [+ add_two_budget +]
 view-if: year >= 1962
-subtitle: The federal government has decentralized the corporate tax system; Implement a 1% increase on corporate income under the Income Tax Act.
-on-arrival: corporate_tax += 1; new_middle_ccf -= 6; old_middle_ccf -= 6 
+subtitle: Implement a 1% increase on corporate income tax under the Income Tax Act.
+on-arrival: {! 
+Q.budget_f('revenue.corporate_tax', 4); 
+Q.corporate_tax += 1; 
+Q.new_middle_ccf -= 6; 
+Q.old_middle_ccf -= 6 !}
+
+
+@crown_corps_dividends
+title: Pay out Crown Corporation Dividends
+subtitle: Crown Corproation Revenue: [+ crown_corp_revenue +]
+on-arrival: {!
+Q.crown_corp_revenue = Object.keys(Q.gov_budget.Crown_Corporations.revenue).forEach((crown) => {
+   Q.crown_corps_payout(crown);
+});
+!}
 
 
 @spending_cuts
 title: Selective Spending Cuts [+ add_one_budget +]
 view-if: year >= 1962
 subtitle: Pursue expenditure cuts in select departments through deferred projects, unfilled vacancies, and cutting operating expenses where necessary.
-on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3; gov_budget.Expenses.administration -= 1;
+on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3; gov_budget.expenditure.administration.municipal_affairs -= 1;
 
 
 @civil_service_reduction
@@ -101,7 +131,7 @@ title: Reduce the Size of the Civil Service [+ add_three_budget +]
 choose-if: budget <= 0
 subtitle: While typically not preferred, by Lloyd, the intense fiscal pressure on government budget leaves this option open. 
 unavailable-subtitle: The province is not in such a fiscal crisis as to necessitate this measure
-on-arrival: workers_ccf -= 4; new_middle_ccf -= 6; gov_budget.Expenses.administration -= 3;
+on-arrival: workers_ccf -= 4; new_middle_ccf -= 6; gov_budget.expenditure.administration.municipal_affairs -= 3;
 
 
 
