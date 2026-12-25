@@ -118,16 +118,16 @@ title: Pay out Crown Corporation Dividends
 subtitle: Total Crown Corporation Revenue: [+ crown_corp_revenue +]
 choose-if: paid_crown_corp_dividends = 0
 unavailable-subtitle: We have already received Crown Corporation Dividends for this year
+style: gov-scene
 on-arrival: {!
 Q.crown_corp_revenue = Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach((crown) => {
    Q.crown_corps_payout(crown);
 });
-Q.paid_crown_corp_dividends = 1;
 
 
 // Dividend Types
 
-Q.full_dividend = Object.values(Q.gov_budget.Crown_Corporations.revenue)
+Q.full_dividend = Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
     .reduce((total, revenue) => total + revenue, 0);
 
 Q.half_dividend = Math.round(Q.full_dividend * 0.5 * 10) / 10;
@@ -143,7 +143,7 @@ Q.quarter_dividend = Math.round(Q.full_dividend * 0.25 * 10) / 10;
 @all_dividends
 subtitle: This leaves the Crown Corporations little room for expansion without outside investment
 on-arrival: {!
-Object.keys(Q.gov_budget.Crown_Corporations.revenue).forEach(crown => {
+Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach(crown => {
     Q.crown_corp_payout(crown, 1);
 });
 Q.paid_crown_corp_dividends = 1;
@@ -151,7 +151,7 @@ Q.paid_crown_corp_dividends = 1;
 
 @half_dividends
 on-arrival: {!
-Object.keys(Q.gov_budget.Crown_Corporations.revenue).forEach(crown => {
+Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach(crown => {
     Q.crown_corp_payout(crown, 0.5);
 });
 Q.paid_crown_corp_dividends = 1;
@@ -159,7 +159,7 @@ Q.paid_crown_corp_dividends = 1;
 
 @quarter_dividends
 on-arrival: {!
-Object.keys(Q.gov_budget.Crown_Corporations.revenue).forEach(crown => {
+Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach(crown => {
     Q.crown_corp_payout(crown, 0.25);
 });
 Q.paid_crown_corp_dividends = 1;
