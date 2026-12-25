@@ -748,12 +748,20 @@ Q.class_incomes = {
 Q.one_budget = `<div class="box" style="background-color:#f2c14e;margin-right:0.4em;">-1</div>`;
 Q.two_budget = `<div class="box" style="background-color:#e99438;margin-right:0.4em;">-2</div>`;
 Q.three_budget = `<div class="box" style="background-color:#d95738;margin-right:0.4em;">-3</div>`;
-Q.four_budget = `<div class="box" style="background-color:#b93838;margin-right:0.4em;">-4</div>`;
+Q.four_budget = `<div class="box" style="background-color:#c94b38;margin-right:0.4em;">-4</div>`;
+Q.five_budget = `<div class="box" style="background-color:#b93838;margin-right:0.4em;">-5</div>`;
+Q.six_budget = `<div class="box" style="background-color:#a52f38;margin-right:0.4em;">-6</div>`;
+Q.seven_budget = `<div class="box" style="background-color:#912638;margin-right:0.4em;">-7</div>`;
+Q.eight_budget = `<div class="box" style="background-color:#7d1d38;margin-right:0.4em;">-8</div>`;
 
 Q.add_one_budget = `<div class="box" style="background-color:#d5f24e;margin-right:0.4em;">+1</div>`;
-Q.add_two_budget = `<div class="box" style="background-color:#b8c96a;margin-right:0.4em;">+2</div>`;
-Q.add_three_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">+3</div>`;
-Q.add_four_budget = `<div class="box" style="background-color:#42966b;margin-right:0.4em;">+4</div>`;
+Q.add_two_budget = `<div class="box" style="background-color:#c5e85b;margin-right:0.4em;">+2</div>`;
+Q.add_three_budget = `<div class="box" style="background-color:#b8c96a;margin-right:0.4em;">+3</div>`;
+Q.add_four_budget = `<div class="box" style="background-color:#a4c276;margin-right:0.4em;">+4</div>`;
+Q.add_five_budget = `<div class="box" style="background-color:#8fba82;margin-right:0.4em;">+5</div>`;
+Q.add_six_budget = `<div class="box" style="background-color:#70aa78;margin-right:0.4em;">+6</div>`;
+Q.add_seven_budget = `<div class="box" style="background-color:#42966b;margin-right:0.4em;">+7</div>`;
+Q.add_eight_budget = `<div class="box" style="background-color:#287c59;margin-right:0.4em;">+8</div>`;
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1865,6 +1873,8 @@ Q.crown_corps_payout = function(crown, percentage = 1) {
     Q.gov_budget.revenue.enterprises.dividends += payout;
     return payout;
 };
+
+Q.paid_crown_corp_dividends = 0;
 
 
 Q.full_cc_names = {
