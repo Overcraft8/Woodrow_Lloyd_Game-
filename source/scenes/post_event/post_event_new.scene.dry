@@ -49,7 +49,7 @@ if (Q.month >= 13) {
 
     Q.income_tax_revenue = Q.lower_tax_rates + Q.middle_tax_rates + Q.upper_tax_rates;
         Q.corporation_income_tax_revenue = Q.small_business_tax + Q.big_business_tax;
-        Q.crown_corp_revenue = 0;
+        Q.crown_corp_earnings = 0;
         Q.other_revenue = Q.property_tax
         //for (crown_corp in Q.crown_corps) {
         console.log("Got into economic annual");

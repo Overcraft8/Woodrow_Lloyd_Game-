@@ -236,10 +236,11 @@ view-if: economic_direction == 'The New Way'
 
 @crown_corp_info
 title: Crown Corporation Returns
+subtitle: Look at the status of the Crown Corporations
 style: gov-scene
 new-page: true
 
-= Crown Corporation Returns
+= Crown Corporation Projected Returns
 
 Saskatchewan Power Corporation (SaskPower): [+ gov_budget.Crown_Corporations.net_earnings.saskpower +]
 

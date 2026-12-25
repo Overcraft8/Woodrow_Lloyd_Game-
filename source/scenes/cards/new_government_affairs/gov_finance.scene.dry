@@ -4,8 +4,8 @@ style: gov-scene
 on-arrival: {!
     Q.gov_budget_display = window.Budget();
 
-    Q.crown_corp_revenue = 0; 
-    Q.crown_corp_revenue = Object.values(Q.gov_budget.Crown_Corporations.net_earnings).reduce((total, revenue) => total + revenue, 0);
+    Q.crown_corp_earnings = 0; 
+    Q.crown_corp_earnings = Object.values(Q.gov_budget.Crown_Corporations.net_earnings).reduce((total, revenue) => total + revenue, 0);
 !}
 
 [+ government_tabs +]
@@ -115,12 +115,12 @@ Q.gov_budget.expenditure.other -= 1;
 
 @crown_corps_dividends
 title: Pay out Crown Corporation Dividends
-subtitle: Total Crown Corporation Revenue: [+ crown_corp_revenue +]
+subtitle: Total Crown Corporation Net Earnings: [+ crown_corp_earnings +]
 choose-if: paid_crown_corp_dividends = 0
 unavailable-subtitle: We have already received Crown Corporation Dividends for this year
 style: gov-scene
 on-arrival: {!
-Q.crown_corp_revenue = Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach((crown) => {
+Q.crown_corp_earnings = Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach((crown) => {
    Q.crown_corps_payout(crown);
 });
 
@@ -135,9 +135,10 @@ Q.quarter_dividend = Math.round(Q.full_dividend * 0.25 * 10) / 10;
 
 !}
 
-- @all_dividends: Pay out all Dividends: [+ full_dividend +]
-- @half_dividends: Pay out Half the Dividends: [+ half_dividend +]
-- @quarter_dividends: Pay out a Quarter of the Dividends: [+ quarter_dividend +]
+- @all_dividends: Return All of Net Earnings as Dividends: [+ full_dividend +]
+- @half_dividends: Return Half of Net Earnings as Dividends: [+ half_dividend +]
+- @quarter_dividends: Return a Quarter of Net Earnings as Dividends: [+ quarter_dividend +]
+- @retain_crown_earnings: Retain All Net Earnings within the Crowns
 - @gov_finance: Return
 
 @all_dividends
@@ -161,6 +162,15 @@ Q.paid_crown_corp_dividends = 1;
 on-arrival: {!
 Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach(crown => {
     Q.crown_corp_payout(crown, 0.25);
+});
+Q.paid_crown_corp_dividends = 1;
+!}
+
+@retain_crown_earnings
+subtitle: The Crowns can use this money to reinvest or as reserves
+on-arrival: {!
+Object.keys(Q.gov_budget.Crown_Corporations.net_earnings).forEach(crown => {
+    Q.crown_corp_payout(crown, 0);
 });
 Q.paid_crown_corp_dividends = 1;
 !}
