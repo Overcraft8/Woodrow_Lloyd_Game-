@@ -764,6 +764,25 @@ Q.add_seven_budget = `<div class="box" style="background-color:#42966b;margin-ri
 Q.add_eight_budget = `<div class="box" style="background-color:#287c59;margin-right:0.4em;">+8</div>`;
 
 
+Q.budget_visualizer = function(budget, variable_name = null) {
+    if (isNaN(budget)) return "";
+    var magnitude = Math.min(Math.abs(budget), 8);
+    var colours = budget < 0
+        ? ['#f2c14e', '#e99438', '#d95738', '#c94b38',
+           '#b93838', '#a52f38', '#912638', '#7d1d38']
+        : ['#d5f24e', '#c5e85b', '#b8c96a', '#a4c276',
+           '#8fba82', '#70aa78', '#42966b', '#287c59'];
+    var index = Math.max(0, Math.ceil(magnitude) - 1);
+    var colour = colours[index];
+    var display = (budget > 0 ? '+' : '') + budget;
+    var html = `<div class="box" style="background-color:${colour};margin-right:0.4em;">${display}</div>`;
+    if (variable_name) {
+        Q[variable_name] = html;
+    }
+    return html;
+};
+
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1849,6 +1868,10 @@ Q.gov_budget = {
     }
 };
 
+Q.round_one = function(value) {
+    return Math.round((value + Number.EPSILON) * 10) / 10;
+};
+
 Q.budget_f = function(budget_path, num) {
     let path = budget_path.split(".");
     let target = Q.gov_budget;
@@ -1898,6 +1921,25 @@ Q.short_cc_names = {
     'saskminerals' : 'SaskMinerals', 
     'saskforestry' : 'SaskForestry', 
     'saskfisheries' : 'SaskFish Products'
+};
+
+Q.cc_growth = {
+    'sasktel' : 0.3,
+    'saskpower' : 0.4,
+    'stc' : 0.1,
+    'saskair' : 0.05,
+    'sgio' : 0.2,
+    'saskminerals' : 0.3,
+    'saskforestry' : 0.4,
+    'saskfisheries' : 0.1,
+}; 
+
+Q.crown_corp_growth = function(dividend_rate = 1) {
+    var path = Q.gov_budget.Crown_Corporations.net_earnings;
+    Object.entries(path).forEach(([crown, earnings]) => {
+        var growth = Q.cc_growth[crown] || 0;
+        path[crown] = Math.round(earnings * (1 + (growth * dividend_rate)) * 10) / 10;
+    });
 };
 
 
