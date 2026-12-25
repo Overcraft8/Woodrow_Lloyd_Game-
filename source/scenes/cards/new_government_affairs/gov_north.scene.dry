@@ -1,0 +1,53 @@
+title: North
+new-page: true
+style: gov-scene
+
+[+ government_tabs +]
+
+- @northern_infrastructure1
+- @north_economic
+- @SaskForest_conversion
+- @SaskTrading_conversion
+- @northern_state_industry
+- @northern_qol
+
+@northern_infrastructure1
+title: Uranium City Highway
+subtitle: Currently, many northern communities are accessible only by ice road; begin the construction of a highway to uranium city and subsidiary roads to adjacent towns
+on-arrival: northern_qol += 0.1; indigenous_ccf += 4; workers_ccf += 3; unemployment -= 0.2
+
+@northern_qol
+title: Raise Northern Living Standards
+subtitle: Implement wide-ranging policies in the north to raise the standard of living; housing programs, local road improvements, renovation of public buildings, and expanding access to Kindergarten for Indigenous children
+on-arrival: northern_qol += 0.2; indigenous_ccf += 6; workers_ccf += 1
+
+
+@north_economic
+title: The Northern Economy
+subtitle: The North is the most impoverished of the Saskatchewan regions
+
+- @northern_feds_fish
+- @SaskForest_conversion
+- @SaskTrading_conversion
+- @northern_state_industry
+
+@northern_feds_fish
+title: Federal Fishing Request
+subtitle: Request the Federal Department of Indian Affairs for intervention in the fishing industry
+
+The Federal government does not want to 'subsidize' Indian fishing and the Department of Indian Affairs claims that it does not want to treat Indians as a special class of citizen. 
+
+@SaskForest_conversion
+title: Economic Decentralization
+subtitle: Continue the de-centralization of the northern economy with the conversion of Saskatchewan Fish Marketing Service (CC) into a consumer cooperative
+on-arrival: northern_qol += 0.1; indigenous_ccf += 4; workers_ccf += 1
+
+@SaskTrading_conversion
+title: Economic Decentralization
+subtitle: Continue the decentralization of the northern economy with the conversion of Saskatchewan Government Trading Services (CC) into a retail cooperative
+on-arrival: northern_qol += 0.1; indigenous_ccf += 4; workers_ccf += 1
+
+@northern_state_industry
+title: Expanding the Northern Fish Industry
+subtitle: Construct fish filleting and fish packing plants under the Saskatchewan Fish Marketing Services (CC) to provide employment and stimulate local economies
+on-arrival: northern_qol += 0.1; indigenous_ccf += 4; workers_ccf += 3; unemployment -= 0.2

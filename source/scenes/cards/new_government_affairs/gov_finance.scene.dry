@@ -5,7 +5,7 @@ on-arrival: {!
     Q.gov_budget_display = window.Budget();
 
     Q.crown_corp_earnings = 0; 
-    Q.crown_corp_earnings = Q.round_budget(
+    Q.crown_corp_earnings = Q.round_one(
     Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
         .reduce((total, revenue) => total + revenue, 0)
     );
@@ -123,7 +123,7 @@ choose-if: paid_crown_corp_dividends = 0
 unavailable-subtitle: We have already received Crown Corporation Dividends for this year
 style: gov-scene
 on-arrival: {!
-Q.crown_corp_earnings = Q.round_budget(
+Q.crown_corp_earnings = Q.round_one(
     Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
         .reduce((total, revenue) => total + revenue, 0)
 );
@@ -131,15 +131,19 @@ Q.crown_corp_earnings = Q.round_budget(
 
 // Dividend Types
 
-Q.full_dividend = Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
-    .reduce((total, revenue) => total + revenue, 0);
+Q.full_dividend = Q.round_one(
+    Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
+        .reduce((total, revenue) => total + revenue, 0)
+);
 
-Q.half_dividend = Math.round(Q.full_dividend * 0.5 * 10) / 10;
-Q.quarter_dividend = Math.round(Q.full_dividend * 0.25 * 10) / 10;
+Q.half_dividend = Q.round_one(Q.full_dividend * 0.5);
+Q.quarter_dividend = Q.round_one(Q.full_dividend * 0.25);
 
 Q.all_dividend_display = Q.budget_visualizer(Q.full_dividend);
 Q.half_dividend_display = Q.budget_visualizer(Q.half_dividend);
 Q.quarter_dividend_display = Q.budget_visualizer(Q.quarter_dividend);
+
+
 !}
 
 - @all_dividends: Return All of Net Earnings as Dividends: [+ all_dividend_display +]

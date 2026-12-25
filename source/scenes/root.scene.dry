@@ -1912,6 +1912,8 @@ Q.full_cc_names = {
     'saskfisheries' : 'Saskatchewan Fish Products'
 };
 
+
+// Saskatchewan Fish Products is called Co-operative Fisheries Limited by now
 Q.short_cc_names = {
     'sasktel' : 'SaskTel',
     'saskpower' : 'SaskPower', 
@@ -1920,7 +1922,6 @@ Q.short_cc_names = {
     'sgio' : 'SGIO', 
     'saskminerals' : 'SaskMinerals', 
     'saskforestry' : 'SaskForestry', 
-    'saskfisheries' : 'SaskFish Products'
 };
 
 Q.cc_growth = {
@@ -1931,7 +1932,6 @@ Q.cc_growth = {
     'sgio' : 0.2,
     'saskminerals' : 0.3,
     'saskforestry' : 0.4,
-    'saskfisheries' : 0.1,
 }; 
 
 Q.crown_corp_growth = function(dividend_rate = 1) {
