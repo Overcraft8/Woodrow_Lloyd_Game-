@@ -1864,6 +1864,7 @@ Q.budget_f = function(budget_path, num) {
     }
 
     target[path[path.length - 1]] += num;
+
 };
 
 Q.crown_corps_payout = function(crown, percentage = 1) {

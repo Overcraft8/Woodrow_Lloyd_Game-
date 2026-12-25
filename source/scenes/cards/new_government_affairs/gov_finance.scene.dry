@@ -72,6 +72,44 @@ Q.new_middle_ccf -= 6;
 Q.old_middle_ccf -= 6 !}
 
 
+@spending_cuts
+title: Selective Spending Cuts [+ add_one_budget +]
+view-if: year >= 1962
+subtitle: Pursue expenditure cuts in select departments through deferred projects, unfilled vacancies, and cutting operating expenses where necessary.
+on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3; gov_budget.expenditure.administration.municipal_affairs -= 1; gov_budget.expenditure.administration.justice -= 1; gov_budget.expenditure.social_services.education -= 1; gov_budget.expenditure.health -= 1; gov_budget.expenditure.welfare -= 1
+
+
+@civil_service_reduction
+title: Reduce the Size of the Civil Service [+ add_three_budget +]
+choose-if: budget <= 0
+subtitle: While typically not preferred, by Lloyd, the intense fiscal pressure on government budget leaves this option open. 
+unavailable-subtitle: The province is not in such a fiscal crisis as to necessitate this measure
+on-arrival: {! 
+Q.workers_ccf -= 4; 
+Q.new_middle_ccf -= 6;
+Q.gov_budget.expenditure.social_services.education -= 1;
+Q.gov_budget.expenditure.social_services.health -= 1;
+Q.gov_budget.expenditure.social_services.welfare -= 1;
+
+Q.gov_budget.expenditure.infrastructure.highways -= 1;
+Q.gov_budget.expenditure.infrastructure.public_works -= 1;
+
+Q.gov_budget.expenditure.development.agriculture -= 1;
+Q.gov_budget.expenditure.development.natural_resources -= 1;
+
+Q.gov_budget.expenditure.administration.municipal_affairs -= 1;
+Q.gov_budget.expenditure.administration.justice -= 1;
+
+// Q.gov_budget.expenditure.debt_interest -= 1;
+Q.gov_budget.expenditure.other -= 1;
+!}
+
+
+
+
+##### CROWN CORP DIVIDENDS
+
+
 @crown_corps_dividends
 title: Pay out Crown Corporation Dividends
 subtitle: Crown Corporation Revenue: [+ crown_corp_revenue +]
@@ -83,19 +121,3 @@ Q.crown_corp_revenue = Object.keys(Q.gov_budget.Crown_Corporations.revenue).forE
 });
 Q.paid_crown_corp_dividends = 1;
 !}
-
-
-@spending_cuts
-title: Selective Spending Cuts [+ add_one_budget +]
-view-if: year >= 1962
-subtitle: Pursue expenditure cuts in select departments through deferred projects, unfilled vacancies, and cutting operating expenses where necessary.
-on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3; gov_budget.expenditure.administration.municipal_affairs -= 1;
-
-
-@civil_service_reduction
-title: Reduce the Size of the Civil Service [+ add_three_budget +]
-choose-if: budget <= 0
-subtitle: While typically not preferred, by Lloyd, the intense fiscal pressure on government budget leaves this option open. 
-unavailable-subtitle: The province is not in such a fiscal crisis as to necessitate this measure
-on-arrival: workers_ccf -= 4; new_middle_ccf -= 6; gov_budget.expenditure.administration.municipal_affairs -= 3;
-

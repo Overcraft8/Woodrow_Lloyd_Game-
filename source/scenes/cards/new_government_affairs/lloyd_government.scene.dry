@@ -12,7 +12,7 @@ on-arrival: {!
     //document.getElementById('mid_panel').style.margin = '0 21em';
     Q.month_actions += 1;
     Q.government_tabs = `<div class="tab_container">
-    <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_finance');">Finance</button>
+    <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('gov_finance');">Finance</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('gov_economy');">Economy</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_north');">The North</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_agriculture');">Agriculture</button>
