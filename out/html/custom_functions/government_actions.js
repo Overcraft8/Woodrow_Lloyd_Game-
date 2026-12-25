@@ -1,10 +1,11 @@
 
 
 
-
-Budget = function(budget = Q.gov_budget) {
+Budget = function() {
 
     Q = window.dendryUI.dendryEngine.state.qualities;
+
+    var budget = Q.gov_budget;
 
     var crown_revenue = budget.revenue ?? {};
     var crown_expense = budget.expenditure ?? {};
