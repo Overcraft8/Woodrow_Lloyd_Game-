@@ -133,6 +133,7 @@ on-arrival: {!
 - @douglas_model
 - @return_phelps
 - @new_way_model
+- @crown_corp_info
 
 @housing_finance
 title: Financing Housing
@@ -231,3 +232,25 @@ style: gov-scene
 view-if: economic_direction == 'The New Way'
 
 - @gov_economy: Back
+
+
+@crown_corp_info
+title: Crown Corporation Returns
+style: gov-scene
+new-page: true
+
+= Crown Corporation Returns
+
+Saskatchewan Power Corporation (SaskPower): [+ gov_budget.Crown_Corporations.net_earnings.saskpower +]
+
+Saskatchewan Government Telephones (SaskTel): [+ gov_budget.Crown_Corporations.net_earnings.sasktel +]
+
+Saskatchewan Government Insurance (SGIO): [+ gov_budget.Crown_Corporations.net_earnings.sgio +]
+
+Saskatchewan Minerals: [+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]
+
+Saskatchewan Timber Board: [+ gov_budget.Crown_Corporations.net_earnings.timber_board +]
+
+Saskatchewan Transportation Company (STC): [+ gov_budget.Crown_Corporations.net_earnings.stc +]
+
+- @gov_economy: Return

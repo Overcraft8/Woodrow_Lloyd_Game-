@@ -1829,7 +1829,7 @@ Q.gov_budget = {
     },
 
     Crown_Corporations: {
-        revenue: {
+        net_earnings: {
             saskpower: 13, 
             sasktel: 5, 
             sgio: 0.5, 
@@ -1868,7 +1868,7 @@ Q.budget_f = function(budget_path, num) {
 };
 
 Q.crown_corps_payout = function(crown, percentage = 1) {
-    var revenue = Q.gov_budget.Crown_Corporations.revenue[crown];
+    var revenue = Q.gov_budget.Crown_Corporations.net_earnings[crown];
     var payout = revenue * percentage;
     Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
     Q.gov_budget.revenue.enterprises.dividends += payout;
