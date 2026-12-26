@@ -127,12 +127,13 @@ on-arrival: {!
         Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
             .reduce((total, revenue) => total + revenue, 0)
     );
+    Q.update_crown_dividend_visuals();
 !}
 
 - @choose_crown_dividends: Choose Which Crowns to Take Dividends From
-- @all_dividends: Return 100% of Selected Crown Earnings
-- @half_dividends: Return 50% of Selected Crown Earnings
-- @quarter_dividends: Return 25% of Selected Crown Earnings
+- @all_dividends: Return 100% of Selected Crown Earnings [+ crown_dividend_full_display +]
+- @half_dividends: Return 50% of Selected Crown Earnings [+ crown_dividend_half_display +]
+- @quarter_dividends: Return 25% of Selected Crown Earnings [+ crown_dividend_quarter_display +]
 - @retain_crown_earnings: Retain All Crown Earnings
 - @gov_finance: Return
 
@@ -164,6 +165,21 @@ on-arrival: {! Q.process_crown_dividends(0); !}
 @choose_crown_dividends
 title: Choose Crown Dividends
 style: gov-scene
+
+
+@choose_crown_dividends
+title: Choose Crown Dividends
+style: gov-scene
+on-arrival: {! Q.update_crown_dividend_visuals(); !}
+
+| Crown Corporation | 100% | 50% | 25% |
+|---|---:|---:|---:|
+| SaskPower | [+ saskpower_full_dividend_display +] | [+ saskpower_half_dividend_display +] | [+ saskpower_quarter_dividend_display +] |
+| SaskTel | [+ sasktel_full_dividend_display +] | [+ sasktel_half_dividend_display +] | [+ sasktel_quarter_dividend_display +] |
+| SGIO | [+ sgio_full_dividend_display +] | [+ sgio_half_dividend_display +] | [+ sgio_quarter_dividend_display +] |
+| Saskatchewan Minerals | [+ saskminerals_full_dividend_display +] | [+ saskminerals_half_dividend_display +] | [+ saskminerals_quarter_dividend_display +] |
+| Timber Board | [+ timber_board_full_dividend_display +] | [+ timber_board_half_dividend_display +] | [+ timber_board_quarter_dividend_display +] |
+| STC | [+ stc_full_dividend_display +] | [+ stc_half_dividend_display +] | [+ stc_quarter_dividend_display +] |
 
 - @saskpower_dividend
 - @sasktel_dividend

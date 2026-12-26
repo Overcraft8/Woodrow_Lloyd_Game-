@@ -783,6 +783,49 @@ Q.budget_visualizer = function(budget, variable_name = null) {
 };
 
 
+Q.update_crown_dividend_visuals = function() {
+    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
+    var selected = Q.take_crown_dividends;
+
+    var rates = {
+        full: 1,
+        half: 0.5,
+        quarter: 0.25
+    };
+
+    var totals = {
+        full: 0,
+        half: 0,
+        quarter: 0
+    };
+
+    Object.entries(earnings).forEach(([crown, revenue]) => {
+        Object.entries(rates).forEach(([rate_name, rate]) => {
+            var payout = selected[crown] === true
+                ? revenue * rate
+                : 0;
+
+            payout = Q.round_one(payout);
+
+            Q.budget_visualizer(
+                payout,
+                crown + "_" + rate_name + "_dividend_display"
+            );
+
+            totals[rate_name] += payout;
+        });
+    });
+
+    Q.crown_dividend_full = Q.round_one(totals.full);
+    Q.crown_dividend_half = Q.round_one(totals.half);
+    Q.crown_dividend_quarter = Q.round_one(totals.quarter);
+
+    Q.budget_visualizer(Q.crown_dividend_full, "crown_dividend_full_display");
+    Q.budget_visualizer(Q.crown_dividend_half, "crown_dividend_half_display");
+    Q.budget_visualizer(Q.crown_dividend_quarter, "crown_dividend_quarter_display");
+};
+
+
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1839,7 +1882,7 @@ Q.gov_budget = {
         mineral_resources: 1.4,
         agriculture: {
             ordinary: 6.6,
-            capital: 2.3, 
+            capital: 2.2, 
         },
         administration: {
             municipal_affairs: 9,
