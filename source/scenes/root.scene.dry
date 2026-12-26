@@ -1934,32 +1934,27 @@ Q.budget_f = function(budget_path, num) {
     target[path[path.length - 1]] += num;
 
 };
-
+/* 
 Q.crown_corps_payout = function(crown, percentage = 1) {
     var revenue = Q.gov_budget.Crown_Corporations.net_earnings[crown];
     var payout = revenue * percentage;
     Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
     Q.gov_budget.revenue.enterprises.dividends += payout;
     return payout;
-};
+}; */
 
 Q.paid_crown_corp_dividends = 0;
 
 
 Q.crown_corp_payout = function(crown, percentage = 1) {
-
     var revenue =
         Q.gov_budget.Crown_Corporations.net_earnings[crown];
-
     var payout = Q.round_one(revenue * percentage);
-
     Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
-
     Q.gov_budget.revenue.enterprises.dividends =
         Q.round_one(
             Q.gov_budget.revenue.enterprises.dividends + payout
         );
-
     return payout;
 };
 
