@@ -775,7 +775,7 @@ Q.budget_visualizer = function(budget, variable_name = null) {
     var index = Math.max(0, Math.ceil(magnitude) - 1);
     var colour = colours[index];
     var display = (budget > 0 ? '+' : '') + budget;
-    var html = `<div class="box" style="background-color:${colour};margin-right:0.4em;">${display}</div>`;
+    var html = `<div class="box" style="background-color:${colour};margin-right:0.4em;width:max-content">${display}</div>`;
     if (variable_name) {
         Q[variable_name] = html;
     }
