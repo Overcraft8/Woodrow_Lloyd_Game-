@@ -165,11 +165,6 @@ on-arrival: {! Q.process_crown_dividends(0); !}
 @choose_crown_dividends
 title: Choose Crown Dividends
 style: gov-scene
-
-
-@choose_crown_dividends
-title: Choose Crown Dividends
-style: gov-scene
 on-arrival: {! Q.update_crown_dividend_visuals(); !}
 
 | Crown Corporation | 100% | 50% | 25% |
