@@ -167,15 +167,6 @@ title: Choose Crown Dividends
 style: gov-scene
 on-arrival: {! Q.update_crown_dividend_visuals(); !}
 
-| Crown Corporation | 100% | 50% | 25% |
-|---|---:|---:|---:|
-| SaskPower | [+ saskpower_full_dividend_display +] | [+ saskpower_half_dividend_display +] | [+ saskpower_quarter_dividend_display +] |
-| SaskTel | [+ sasktel_full_dividend_display +] | [+ sasktel_half_dividend_display +] | [+ sasktel_quarter_dividend_display +] |
-| SGIO | [+ sgio_full_dividend_display +] | [+ sgio_half_dividend_display +] | [+ sgio_quarter_dividend_display +] |
-| Saskatchewan Minerals | [+ saskminerals_full_dividend_display +] | [+ saskminerals_half_dividend_display +] | [+ saskminerals_quarter_dividend_display +] |
-| Timber Board | [+ timber_board_full_dividend_display +] | [+ timber_board_half_dividend_display +] | [+ timber_board_quarter_dividend_display +] |
-| STC | [+ stc_full_dividend_display +] | [+ stc_half_dividend_display +] | [+ stc_quarter_dividend_display +] |
-
 - @saskpower_dividend
 - @sasktel_dividend
 - @sgio_dividend
@@ -185,27 +176,27 @@ on-arrival: {! Q.update_crown_dividend_visuals(); !}
 - @confirm_crown_dividends
 
 @saskpower_dividend
-title: [? if take_crown_dividends.saskpower : Don't take Dividends from SaskPower ?] [? if not take_crown_dividends.saskpower : Take Dividends from SaskPower ?]
+title: [? if take_crown_dividends.saskpower : Don't take Dividends from SaskPower ?] [? if not take_crown_dividends.saskpower : Take Dividends from SaskPower ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskpower +]
 on-arrival: {! Q.take_crown_dividends.saskpower = !Q.take_crown_dividends.saskpower; !}
 
 @sasktel_dividend
-title: [? if take_crown_dividends.sasktel : Don't take Dividends from SaskTel ?] [? if not take_crown_dividends.sasktel : Take Dividends from SaskTel ?]
+title: [? if take_crown_dividends.sasktel : Don't take Dividends from SaskTel ?] [? if not take_crown_dividends.sasktel : Take Dividends from SaskTel ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sasktel +]
 on-arrival: {! Q.take_crown_dividends.sasktel = !Q.take_crown_dividends.sasktel; !}
 
 @sgio_dividend
-title: [? if take_crown_dividends.sgio : Don't take Dividends from SGIO ?] [? if not take_crown_dividends.sgio : Take Dividends from SGIO ?]
+title: [? if take_crown_dividends.sgio : Don't take Dividends from SGIO ?] [? if not take_crown_dividends.sgio : Take Dividends from SGIO ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sgio +]
 on-arrival: {! Q.take_crown_dividends.sgio = !Q.take_crown_dividends.sgio; !}
 
 @saskminerals_dividend
-title: [? if take_crown_dividends.saskminerals : Don't take Dividends from Saskatchewan Minerals ?] [? if not take_crown_dividends.saskminerals : Take Dividends from Saskatchewan Minerals ?]
+title: [? if take_crown_dividends.saskminerals : Don't take Dividends from Saskatchewan Minerals ?] [? if not take_crown_dividends.saskminerals : Take Dividends from Saskatchewan Minerals ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]
 on-arrival: {! Q.take_crown_dividends.saskminerals = !Q.take_crown_dividends.saskminerals; !}
 
 @timber_board_dividend
-title: [? if take_crown_dividends.timber_board : Don't take Dividends from the Timber Board ?] [? if not take_crown_dividends.timber_board : Take Dividends from the Timber Board ?]
+title: [? if take_crown_dividends.timber_board : Don't take Dividends from the Timber Board ?] [? if not take_crown_dividends.timber_board : Take Dividends from the Timber Board ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.timber_board +]
 on-arrival: {! Q.take_crown_dividends.timber_board = !Q.take_crown_dividends.timber_board; !}
 
 @stc_dividend
-title: [? if take_crown_dividends.stc : Don't take Dividends from STC ?] [? if not take_crown_dividends.stc : Take Dividends from STC ?]
+title: [? if take_crown_dividends.stc : Don't take Dividends from STC ?] [? if not take_crown_dividends.stc : Take Dividends from STC ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.stc +]
 on-arrival: {! Q.take_crown_dividends.stc = !Q.take_crown_dividends.stc; !}
 
 @confirm_crown_dividends
