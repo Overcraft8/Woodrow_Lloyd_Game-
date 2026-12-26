@@ -1,0 +1,22 @@
+title: A Northern Development Programme
+subtitle: Provided by the Center for Community Studies
+new-page: true
+tags: event
+view-if: year = 1963 and month = 8
+max-visits: 1
+face-image: img/misc_photos/athabasca_steamship.jpg
+
+The Center for Community Studies, a policy group commissioned by our party and the University of Saskatchewan to undertake an extensive study of the North, has drafted a summary report intended to provide direction for northern endeavours. To a large extent, it necessitates us taking a larger role in the impoverished and largely Indigenous-populated North. 
+
+The Center recommends a 23 point development program including provisions for mining, forestry, mink ranching, agriculture, and general government service. It asserts that the ratepayer's assocations, fur area councils, and co-operatives are institutional parts of community development in the North. The cost of the plan totals to $1.8 million for the first year of operation. 
+
+However, the plan has come under fire from many of the Center's respected researchers. They claim that the "cultural pluralism" and self-development approach of the plan will not work and instead advocate for a large-scale migration of Northerners to southern urban centres. 
+
+- @accept_center_plan: We will implement the Center's Recommendations
+- @decline_center_plan: We will not accept the Center's Recommendations
+
+@accept_center_plan
+subtitle: This will pave the way for a better Northern society!
+on-arrival: center_plan = 1; gov_budget.public_works.capital += 1; gov_budget.social_welfare += 0.8
+
+@decline_center_plan

@@ -13,13 +13,19 @@ style: gov-scene
 
 @northern_infrastructure1
 title: Uranium City Highway
-subtitle: Currently, many northern communities are accessible only by ice road; begin the construction of a highway to uranium city and subsidiary roads to adjacent towns
+subtitle: Currently, many northern communities are accessible only by ice road. Begin the construction of a highway to uranium city and subsidiary roads to adjacent towns
 on-arrival: northern_qol += 0.1; indigenous_ccf += 4; workers_ccf += 3; unemployment -= 0.2
 
 @northern_qol
 title: Raise Northern Living Standards
-subtitle: Implement wide-ranging policies in the north to raise the standard of living; housing programs, local road improvements, renovation of public buildings, and expanding access to Kindergarten for Indigenous children
+subtitle: Implement wide-ranging policies in the north to raise the standard of living including co-operative housing programs, local road improvements, and the renovation of public buildings
 on-arrival: northern_qol += 0.2; indigenous_ccf += 6; workers_ccf += 1
+
+
+@northern_education
+title: Improve the Northern Education System
+subtitle: The North suffers from lack of high school access, counseling, and vocational training which must be improved in order to provide opportunities for Northerners outside of manual labor
+on-arrival: northern_qol += 0.2; indigenous_ccf += 3;
 
 
 @north_economic

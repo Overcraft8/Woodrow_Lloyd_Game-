@@ -1799,6 +1799,7 @@ Q.economic_direction = 'Douglas Model';
 Q.business_climate = 75;
 
 // BUDGET
+// For fiscal year ended March 31, 1962
 
 Q.gov_budget = {
     revenue: {
@@ -1809,9 +1810,10 @@ Q.gov_budget = {
             dividends: 0
         },
         taxes: {
-            sales_tax: 22,
-            gasoline_tax: 22,
-            mineral_and_other_taxes: 3, 
+            sales_tax: 21.6,
+            gasoline_tax: 25.5,
+            mineral_tax: 1.1, 
+            insurance_tax: 0.8,
             income_tax: 0, 
             corporate_tax: 0
         },
@@ -1826,18 +1828,18 @@ Q.gov_budget = {
     },
 
     expenditure: {
-        social_services: {
-            education: 38,
-            health: 29,
-            welfare: 14
+        education: 43.5, 
+        public_health: 29.4, 
+        social_welfare: 14.4,
+        // Split between Capital (mostly construction) and ordinary (maintenance and administration) for Infrastructure and Public Works classifcations
+        public_works: {
+            ordinary: 14.3, 
+            capital: 10.7
         },
-        infrastructure: {
-            highways: 24,
-            public_works: 6
-        },
-        development: {
-            agriculture: 6,
-            natural_resources: 6
+        mineral_resources: 1.4,
+        agriculture: {
+            ordinary: 6.6,
+            capital: 2.3, 
         },
         administration: {
             municipal_affairs: 9,
@@ -1908,7 +1910,7 @@ Q.full_cc_names = {
     'saskair' : 'Saskatchewan Government Airways', 
     'sgio' : 'Saskatchewan Government Insurance Office', 
     'saskminerals' : 'Saskatchewan Minerals', 
-    'saskforestry' : 'Saskatchewan Forestry Products', 
+    'timber_board' : 'Saskatchewan Forestry Products', 
     'saskfisheries' : 'Saskatchewan Fish Products'
 };
 
@@ -1921,7 +1923,7 @@ Q.short_cc_names = {
     'saskair' : 'SaskAir', 
     'sgio' : 'SGIO', 
     'saskminerals' : 'SaskMinerals', 
-    'saskforestry' : 'SaskForestry', 
+    'timber_board' : 'Timber Board', 
 };
 
 Q.cc_growth = {
@@ -1931,15 +1933,56 @@ Q.cc_growth = {
     'saskair' : 0.05,
     'sgio' : 0.2,
     'saskminerals' : 0.3,
-    'saskforestry' : 0.4,
+    'timber_board' : 0.4,
 }; 
 
-Q.crown_corp_growth = function(dividend_rate = 1) {
-    var path = Q.gov_budget.Crown_Corporations.net_earnings;
-    Object.entries(path).forEach(([crown, earnings]) => {
+Q.take_crown_dividends = {
+    'sasktel' : true, 
+    'saskpower' : false, 
+    'stc' : true, 
+    'sgio' : true, 
+    'saskminerals' : true, 
+    'timber_board': true, 
+    'saskair' : true
+};
+
+Q.crown_corp_growth = function() {
+    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
+    var payouts = Q.gov_budget.Crown_Corporations.dividend_payout;
+
+    Object.entries(earnings).forEach(([crown, revenue]) => {
         var growth = Q.cc_growth[crown] || 0;
-        path[crown] = Math.round(earnings * (1 + (growth * dividend_rate)) * 10) / 10;
+        var payout_ratio = revenue > 0
+            ? (payouts[crown] || 0) / revenue
+            : 0;
+        var retained_ratio = 1 - payout_ratio;
+        earnings[crown] = Q.round_one(
+            revenue * (1 + growth * retained_ratio)
+        );
+
     });
+};
+
+Q.process_crown_dividends = function(percentage = 1) {
+
+    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
+
+    Q.gov_budget.revenue.enterprises.dividends = 0;
+
+    Object.keys(earnings).forEach(crown => {
+
+        var selected = Q.take_crown_dividends[crown] === true;
+
+        var payout = selected ? percentage : 0;
+
+        Q.crown_corp_payout(crown, payout);
+
+    });
+
+    Q.paid_crown_corp_dividends = 1;
+
+    Q.crown_corp_growth();
+
 };
 
 
@@ -1989,6 +2032,31 @@ Q.socred_dying = 0;
 Q.branch_lines = 2;
 Q.rural_depopulation = 1;
 Q.farm_consolidation = 1;
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+///////////
+
+
+// North Northern Variables?/
+
+Q.center_plan = 0; 
+
+
+
+
+
 
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
