@@ -81,6 +81,8 @@ big_bear_fort_pitt.jpg - https://commons.wikimedia.org/w/index.php?search=saskat
 ndp_logo.png - https://commons.wikimedia.org/wiki/File:NDP_logo,_1974-1984.svg
 ArgueHazen.jpg - https://commons.wikimedia.org/wiki/File:Hazen_Argue.jpg
 athabasca_steamship.jpg - https://commons.wikimedia.org/wiki/File:Steamship_Athabasca_at_the_Tar_Island,_Alberta,_in_1928,_Shipyard_Institute_for_Northern_Studies_fonds,_University_of_Saskatchewan_Archives_INS-286_-_RG2100_INS_P1-286.jpg
+crescent_park.jpg - https://commons.wikimedia.org/wiki/File:Crescent_Park,_Moose_Jaw,_Saskatchewan_Parc_Crescent,_%C3%A0_Moose_Jaw_(Saskatchewan)_(33597143613).jpg
+
 
 
 1962 Canada Election Map - https://commons.wikimedia.org/wiki/File:1962_Canadian_General_Election.svg

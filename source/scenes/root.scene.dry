@@ -783,49 +783,6 @@ Q.budget_visualizer = function(budget, variable_name = null) {
 };
 
 
-Q.update_crown_dividend_visuals = function() {
-    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
-    var selected = Q.take_crown_dividends;
-
-    var rates = {
-        full: 1,
-        half: 0.5,
-        quarter: 0.25
-    };
-
-    var totals = {
-        full: 0,
-        half: 0,
-        quarter: 0
-    };
-
-    Object.entries(earnings).forEach(([crown, revenue]) => {
-        Object.entries(rates).forEach(([rate_name, rate]) => {
-            var payout = selected[crown] === true
-                ? revenue * rate
-                : 0;
-
-            payout = Q.round_one(payout);
-
-            Q.budget_visualizer(
-                payout,
-                crown + "_" + rate_name + "_dividend_display"
-            );
-
-            totals[rate_name] += payout;
-        });
-    });
-
-    Q.crown_dividend_full = Q.round_one(totals.full);
-    Q.crown_dividend_half = Q.round_one(totals.half);
-    Q.crown_dividend_quarter = Q.round_one(totals.quarter);
-
-    Q.budget_visualizer(Q.crown_dividend_full, "crown_dividend_full_display");
-    Q.budget_visualizer(Q.crown_dividend_half, "crown_dividend_half_display");
-    Q.budget_visualizer(Q.crown_dividend_quarter, "crown_dividend_quarter_display");
-};
-
-
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1827,6 +1784,9 @@ Q.transport_pie_chart = 0;
 // ---------------------------
 // ---------------------------
 
+Q.state_pulp_mill = 0;
+Q.private_pulp_mill = 0; 
+
 Q.economic_year = 1960;
 Q.crop_harvest_mbushels = 183.3;
 Q.crude_oil_mbarrels =	55.9;
@@ -1848,8 +1808,10 @@ Q.gov_budget = {
     revenue: {
         enterprises: {
             liquor: 14,
-            government_finance_office: 1,
-            school_lands_fund: 2.5
+            gfo: 0,
+            sasktel_dividend: 0, 
+            saskpower_dividend: 0,
+            other: 2.5
         },
         taxes: {
             sales_tax: 21.6,
@@ -1933,29 +1895,6 @@ Q.budget_f = function(budget_path, num) {
     target[path[path.length - 1]] += num;
 
 };
-/* 
-Q.crown_corps_payout = function(crown, percentage = 1) {
-    var revenue = Q.gov_budget.Crown_Corporations.net_earnings[crown];
-    var payout = revenue * percentage;
-    Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
-    Q.gov_budget.revenue.enterprises.dividends += payout;
-    return payout;
-}; 
-
-
-Q.crown_corp_payout = function(crown, percentage = 1) {
-    var revenue =
-        Q.gov_budget.Crown_Corporations.net_earnings[crown];
-    var payout = Q.round_one(revenue * percentage);
-    Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
-    Q.gov_budget.revenue.enterprises.dividends =
-        Q.round_one(
-            Q.gov_budget.revenue.enterprises.dividends + payout
-        );
-    return payout;
-}; */
-
-Q.paid_crown_corp_dividends = 0;
 
 
 Q.full_cc_names = {
@@ -2001,217 +1940,22 @@ Q.take_crown_dividends = {
     'saskair' : true
 };
 
-// Crown corporations whose earnings are managed by the
-// Government Finance Office.
-// SaskPower and SaskTel are deliberately excluded.
+Q.gfo_earnings = 0;
+Q.gfo_dividend_cashed = 0; 
 
-Q.finance_office_managed_crowns = [
-    "sgio",
-    "saskminerals",
-    "timber_board",
-    "stc",
-    // "saskair",
-    // "saskfisheries"
-];
-
-
-// The regular annual dividend contribution is $1 million.
-// The setting persists between financial years until changed.
-
-Q.finance_office_dividend_target = 1;
-
-Q.gfo_dividend_actual = 1;
-Q.gfo_dividend_max = 0;
-
-Q.paid_crown_corp_dividends = 0;
-
-
-// Calculate the maximum dividend available to the Finance Office.
-
-Q.get_finance_office_dividend_max = function() {
-
-    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
-
-    var total = Q.finance_office_managed_crowns.reduce(
-        (sum, crown) => {
-            return sum + Math.max(0, Number(earnings[crown]) || 0);
-        },
-        0
-    );
-
-    return Q.round_one(total);
-};
-
-
-// Change the Finance Office's desired dividend contribution.
-// The amount cannot exceed the available earnings.
-
-Q.set_finance_office_dividend = function(amount) {
-
-    var maximum = Q.get_finance_office_dividend_max();
-
-    amount = Number(amount);
-
-    if (!Number.isFinite(amount)) {
-        amount = 0;
-    }
-
-    Q.finance_office_dividend_target = Q.round_one(
-        Math.max(0, Math.min(amount, maximum))
-    );
-
-    return Q.update_finance_office_dividend();
-};
-
-
-// Distribute the contribution proportionately among the
-// participating Crown Corporations.
-//
-// Values are rounded to $100,000 increments.
-// A largest-remainder allocation prevents rounding from
-// causing the total dividend to exceed the target.
-
-Q.update_finance_office_dividend = function() {
-    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
-    var payouts = Q.gov_budget.Crown_Corporations.dividend_payout;
-    var shares = Q.finance_office_managed_crowns
-        .map(crown => {
-            var amount = Math.max(0, Number(earnings[crown]) || 0);
-            return {
-                crown: crown,
-                earnings_units: Math.round(amount * 10),
-                payout_units: 0,
-                remainder: 0
-            };
-        })
-        .filter(corp => corp.earnings_units > 0);
-    var total_earnings_units = shares.reduce(
-        (sum, corp) => sum + corp.earnings_units,
-        0
-    );
-    var target_units = Math.max(
-        0,
-        Math.round(Q.finance_office_dividend_target * 10)
-    );
-    var dividend_units = Math.min(
-        target_units,
-        total_earnings_units
-    );
-    Q.gfo_dividend_max = Q.round_one(total_earnings_units / 10);
-    // Reset all corporation payouts.
-    // This also ensures SaskPower and SaskTel retain their earnings.
-
-    Object.keys(earnings).forEach(crown => {
-        payouts[crown] = 0;
+Q.find_gfo_dividend = function() {
+    var crown_corps_earnings_path = Q.gov_budget.Crown_Corporations.net_earnings;
+    Object.entries(crown_corps_earnings_path).forEach(([crown, earnings]) => {
+        Q.gfo_earnings += earnings; 
     });
-    // Calculate each corporation's proportional share.
-    if (total_earnings_units > 0 && dividend_units > 0) {
-        var allocated_units = 0;
-        shares.forEach(corp => {
-            var exact_share =
-                dividend_units *
-                (corp.earnings_units / total_earnings_units);
-            corp.payout_units = Math.floor(exact_share);
-            corp.remainder = exact_share - corp.payout_units;
-            allocated_units += corp.payout_units;
-        });
-
-        // Distribute any remaining $100,000 increments to the
-        // corporations with the largest fractional shares.
-        var remaining_units = dividend_units - allocated_units;
-        var remainder_order = shares.slice().sort(
-            (a, b) => b.remainder - a.remainder
-        );
-        for (var i = 0; i < remaining_units; i++) {
-            remainder_order[i].payout_units += 1;
-        }
+    if (Q.gfo_earnings >= 1) {
+        Q.gfo_dividend = 1;
     }
-
-    // Record individual corporate payouts.
-    shares.forEach(corp => {
-        payouts[corp.crown] = Q.round_one(
-            corp.payout_units / 10
-        );
-
-    });
-
-
-    // Record the actual pooled dividend as government revenue.
-    var actual_units = shares.reduce(
-        (sum, corp) => sum + corp.payout_units,
-        0
-    );
-    Q.gfo_dividend_actual = Q.round_one(actual_units / 10);
-    Q.gov_budget.revenue.enterprises.government_finance_office =
-        Q.gfo_dividend_actual;
-    return Q.gfo_dividend_actual;
+    if (Q.gfo_earnings >= 2) { 
+        Q.gfo_dividend = 2
+    }
 };
 
-
-// Convenient function for changing an individual corporation's
-// net earnings elsewhere in the game.
-
-Q.set_crown_earnings = function(crown, amount) {
-    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
-    if (!Object.prototype.hasOwnProperty.call(earnings, crown)) {
-        return false;
-    }
-    amount = Number(amount);
-    if (!Number.isFinite(amount)) {
-        amount = 0;
-    }
-    earnings[crown] = Q.round_one(amount);
-    // Do not change an already-settled annual dividend.
-    if (Q.paid_crown_corp_dividends === 0) {
-        Q.update_finance_office_dividend();
-    } else {
-        Q.gfo_dividend_max = Q.get_finance_office_dividend_max();
-    }
-    return true;
-};
-
-
-// Crown Corporation growth.
-//
-// Corporations retain whatever earnings have not been paid out.
-// SaskPower and SaskTel retain 100% of their earnings under this system.
-
-Q.crown_corp_growth = function() {
-    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
-    var payouts = Q.gov_budget.Crown_Corporations.dividend_payout;
-    Object.entries(earnings).forEach(([crown, revenue]) => {
-        var growth = Q.cc_growth[crown] || 0;
-        var payout_ratio = revenue > 0
-            ? Math.min(1, (payouts[crown] || 0) / revenue)
-            : 0;
-        var retained_ratio = 1 - payout_ratio;
-        earnings[crown] = Q.round_one(
-            revenue * (1 + growth * retained_ratio)
-        );
-    });
-};
-
-
-// Finalize the annual dividend contribution and apply corporate growth.
-
-Q.process_crown_dividends = function() {
-    if (Q.paid_crown_corp_dividends === 1) {
-        return;
-    }
-    Q.update_finance_office_dividend();
-    Q.paid_crown_corp_dividends = 1;
-    Q.crown_corp_growth();
-    Q.gfo_dividend_max = Q.get_finance_office_dividend_max();
-};
-
-Q.begin_crown_corp_year = function() {
-    Q.paid_crown_corp_dividends = 0;
-    Q.update_finance_office_dividend();
-};
-
-// Establish the initial $1 million contribution.
-
-Q.update_finance_office_dividend();
 
 
 // ----------------------------

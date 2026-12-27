@@ -330,7 +330,7 @@ Business Climate : [+ business_climate : business_climate +]
             <td>[+ potash_owner : ownership +]</td>
         </tr>
         <tr>
-            <td>Minerals and Metals</td>
+            <td>Other Minerals and Metals</td>
             <td>[+ minerals_metals : contribution +]</td>
             <td>[+ minerals_metals_owner : ownership +]</td>
         </tr>

@@ -30,11 +30,12 @@ Sales Tax: [+ sales_tax +]%
 
 [? if year >= 1962 : Corporate Tax: [+ corporate_tax +]% ?]
 
+# - @crown_corps_dividends
+
 - @sales_tax_increase
 - @sales_tax_decrease
 - @income_taxation
 - @corporate_taxation
-- @crown_corps_dividends
 - @spending_cuts
 - @civil_service_reduction
 
@@ -124,89 +125,98 @@ Q.gov_budget.expenditure.other -= 1;
 ##### CROWN CORPORATION DIVIDENDS
 
 @crown_corps_dividends
-title: Government Finance Office Dividend
-subtitle: Annual Contribution: $[+ gfo_dividend_actual +] million | Maximum Available: $[+ gfo_dividend_max +] million
-choose-if: paid_crown_corp_dividends = 0
-unavailable-subtitle: The Crown Corporation dividend contribution has already been settled for this financial year.
-style: gov-scene
-on-arrival: {!
-    if (Q.paid_crown_corp_dividends === 0) {
-        Q.update_finance_office_dividend();
-    } else {
-        Q.gfo_dividend_max =
-            Q.get_finance_office_dividend_max();
-    }
+title: How are the Crown Corporations doing?
+subtitle: Raise the annual Crown Corporation contribution from $1 million to $2 million.
+choose-if: gfo_dividend_cashed = false
+unavailable-subtitle: Combined Crown Corporation earnings are insufficient to support a $2 million dividend while retaining $200,000 for corporate development.
+on-arrival: {! 
+    Q.find_gfo_dividend(); 
 !}
 new-page: true
 
 = Government Finance Office
 
-The Government Finance Office administers the dividend contributions of the provincial Crown Corporations, excluding Saskatchewan Power Corporation and Saskatchewan Government Telephones.
-
-The regular annual contribution is $1 million. The amount may be adjusted according to the financial requirements of government, but cannot exceed the combined net earnings available from the participating corporations.
-
-**Current contribution:** $[+ gfo_dividend_actual +] million
-
-**Available net earnings:** $[+ gfo_dividend_max +] million
-
-**Target contribution:** $[+ finance_office_dividend_target +] million
+The Government Finance Office administers the dividend contributions of the provincial Crown Corporations, excluding Saskatchewan Power Corporation and Saskatchewan Government Telephones. During the Douglas government, the GFO paid in a regular $1 million dividend to the treasury annually. 
 
 
-= Crown Corporation Accounts
-
-| Corporation | Net Earnings | Dividend |
-
-SGIO | $[+ gov_budget.Crown_Corporations.net_earnings.sgio +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.sgio +]m |
-
-Saskatchewan Minerals | $[+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskminerals +]m |
-
-Timber Board | $[+ gov_budget.Crown_Corporations.net_earnings.timber_board +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.timber_board +]m |
-
-STC | $[+ gov_budget.Crown_Corporations.net_earnings.stc +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.stc +]m |
-
-SaskAir | $[+ gov_budget.Crown_Corporations.net_earnings.saskair +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskair +]m |
+<table class="generic-table">
+    <thead>
+        <tr>
+            <th>Corporation</th>
+            <th>Net Earnings</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>SGIO</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.sgio +]m</td>
+        </tr>
+        <tr>
+            <td>Saskatchewan Minerals</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]m</td>
+        </tr>
+        <tr>
+            <td>Timber Board</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.timber_board +]m</td>
+        </tr>
+        <tr>
+            <td>STC</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.stc +]m</td>
+        </tr>
+        <tr>
+            <td>SaskAir</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.saskair +]m</td>
+        </tr>
+    </tbody>
+</table>
 
 = Independently Managed Corporations
 
-SaskPower: $[+ gov_budget.Crown_Corporations.net_earnings.saskpower +]m net earnings
-
-SaskTel: $[+ gov_budget.Crown_Corporations.net_earnings.sasktel +]m net earnings
-
-- @gfo_dividend_increase
-- @gfo_dividend_decrease
-- @gfo_dividend_maximum
-- @gfo_dividend_default
-- @confirm_gfo_dividend
-
-
-@gfo_dividend_increase
-title: Increase Dividend Contribution by $100,000
-subtitle: Raise the annual contribution, subject to available Crown Corporation earnings.
-on-arrival: {! Q.set_finance_office_dividend(Q.finance_office_dividend_target + 0.1); !}
-go-to: crown_corps_dividends
-
-
-@gfo_dividend_decrease
-title: Decrease Dividend Contribution by $100,000
-on-arrival: {! Q.set_finance_office_dividend(Q.finance_office_dividend_target - 0.1); !}
-go-to: crown_corps_dividends
+<table class="generic-table">
+    <thead>
+        <tr>
+            <th>Corporation</th>
+            <th>Net Earnings</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>SaskPower</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.saskpower +]m</td>
+        </tr>
+        <tr>
+            <td>SaskTel</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.sasktel +]m</td>
+        </tr>
+    </tbody>
+</table>
 
 
-@gfo_dividend_maximum
-title: Collect All Available Net Earnings
-subtitle: Set the contribution to the maximum amount that can be drawn from the participating Crown Corporations.
-on-arrival: {! Q.set_finance_office_dividend(Q.get_finance_office_dividend_max()); !}
-go-to: crown_corps_dividends
+
+- @gfo_dividend: Cash in on the GFO Dividend [? if gfo_earnings >= 1 and gfo_earnings < 2 : [+ add_one_budget +]?] [? if gfo_earnings >= 2 : [+ add_two_budget +] ?]
+- @saskpower_dividend: Order a SaskPower Dividend [+ add_five_budget +]
+- @sasktel_dividend: Order a Sasktel Dividend [+ add_three_budget +]
 
 
-@gfo_dividend_default
-title: Restore the Regular $1 Million Contribution
-on-arrival: {! Q.set_finance_office_dividend(1); !}
-go-to: crown_corps_dividends
+@gfo_dividend
+subtitle: This includes SaskMinerals, STC, the Timber Board, etc. 
+on-arrival: {!
+    Q.gov_budget.revenue.enterprise.gfo = Q.gfo_dividend; 
+    Q.gfo_dividend_cashed = true; 
+!}
 
 
-@confirm_gfo_dividend
-title: Confirm Government Finance Office Dividend
-subtitle: Settle the annual contribution and calculate retained Crown Corporation earnings.
-on-arrival: {! Q.process_crown_dividends(); !}
-go-to: crown_corps_dividends
+@saskpower_dividend
+subtitle: SaskPower is still completing it's rural electrification mandate...
+on-arrival: {!
+    Q.gov_budget.revenue.enterprises.saskpower_dividend = 5;
+!}
+choose-if: gov_budget.Crown_Corporations.net_earnings.saskpower >= 5
+
+
+
+@sasktel_dividend
+on-arrival: {!
+    Q.gov_budget.revenue.enterprises.sasktel_dividend = 3;
+!}
+choose-if: gov_budget.Crown_Corporations.net_earnings.sasktel >= 3

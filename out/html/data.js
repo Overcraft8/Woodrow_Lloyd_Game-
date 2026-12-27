@@ -185,6 +185,10 @@ const tooltipList = [{
     searchString: "SEDCO", 
     explanationText: "Saskatchewan Economic Development Corporation",
 },
+{
+    searchString: "GFO", 
+    explanationText: "Government Finance Office",
+},
 // People
 {
     searchString: ["Harold Dalgleish"], 
@@ -392,6 +396,10 @@ const colourList = [{
     },
     {
         word: "SEDCO", 
+        style: "border-bottom: dotted;"
+    },
+    {
+        word: "GFO", 
         style: "border-bottom: dotted;"
     },
     // People
