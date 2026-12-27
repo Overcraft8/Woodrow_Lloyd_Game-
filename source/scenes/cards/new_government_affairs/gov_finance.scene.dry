@@ -85,31 +85,36 @@ Q.business_climate -= 10;
 title: Selective Spending Cuts [+ add_one_budget +]
 view-if: year >= 1962
 subtitle: Pursue expenditure cuts in select departments through deferred projects, unfilled vacancies, and cutting operating expenses where necessary.
-on-arrival: budget += 1; workers_ccf -= 3; new_middle_ccf -= 3; gov_budget.expenditure.administration.municipal_affairs -= 1; gov_budget.expenditure.administration.justice -= 1; gov_budget.expenditure.social_services.education -= 1; gov_budget.expenditure.health -= 1; gov_budget.expenditure.welfare -= 1
+on-arrival: {!
+Q.budget += 1;
+Q.workers_ccf -= 3;
+Q.new_middle_ccf -= 3;
 
+Q.gov_budget.expenditure.administration.municipal_affairs -= 1;
+Q.gov_budget.expenditure.administration.justice -= 1;
+Q.gov_budget.expenditure.education -= 1;
+Q.gov_budget.expenditure.public_health -= 1;
+Q.gov_budget.expenditure.social_welfare -= 1;
+!}
 
 @civil_service_reduction
 title: Reduce the Size of the Civil Service [+ add_three_budget +]
 choose-if: budget <= 0
 subtitle: While typically not preferred, by Lloyd, the intense fiscal pressure on government budget leaves this option open. 
 unavailable-subtitle: The province is not in such a fiscal crisis as to necessitate this measure
-on-arrival: {! 
-Q.workers_ccf -= 4; 
+on-arrival: {!
+Q.workers_ccf -= 4;
 Q.new_middle_ccf -= 6;
-Q.gov_budget.expenditure.social_services.education -= 1;
-Q.gov_budget.expenditure.social_services.health -= 1;
-Q.gov_budget.expenditure.social_services.welfare -= 1;
 
-Q.gov_budget.expenditure.infrastructure.highways -= 1;
-Q.gov_budget.expenditure.infrastructure.public_works -= 1;
-
-Q.gov_budget.expenditure.development.agriculture -= 1;
-Q.gov_budget.expenditure.development.natural_resources -= 1;
-
+Q.gov_budget.expenditure.education -= 1;
+Q.gov_budget.expenditure.public_health -= 1;
+Q.gov_budget.expenditure.social_welfare -= 1;
+Q.gov_budget.expenditure.public_works.capital -= 1;
+Q.gov_budget.expenditure.public_works.ordinary -= 1;
+Q.gov_budget.expenditure.agriculture.ordinary -= 1;
+Q.gov_budget.expenditure.mineral_resources -= 1;
 Q.gov_budget.expenditure.administration.municipal_affairs -= 1;
 Q.gov_budget.expenditure.administration.justice -= 1;
-
-// Q.gov_budget.expenditure.debt_interest -= 1;
 Q.gov_budget.expenditure.other -= 1;
 !}
 
@@ -124,7 +129,14 @@ subtitle: Annual Contribution: $[+ gfo_dividend_actual +] million | Maximum Avai
 choose-if: paid_crown_corp_dividends = 0
 unavailable-subtitle: The Crown Corporation dividend contribution has already been settled for this financial year.
 style: gov-scene
-on-arrival: {! Q.update_finance_office_dividend(); !}
+on-arrival: {!
+    if (Q.paid_crown_corp_dividends === 0) {
+        Q.update_finance_office_dividend();
+    } else {
+        Q.gfo_dividend_max =
+            Q.get_finance_office_dividend_max();
+    }
+!}
 new-page: true
 
 = Government Finance Office
@@ -143,19 +155,22 @@ The regular annual contribution is $1 million. The amount may be adjusted accord
 = Crown Corporation Accounts
 
 | Corporation | Net Earnings | Dividend |
-|---|---:|---:|
-| SGIO | $[+ gov_budget.Crown_Corporations.net_earnings.sgio +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.sgio +]m |
-| Saskatchewan Minerals | $[+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskminerals +]m |
-| Timber Board | $[+ gov_budget.Crown_Corporations.net_earnings.timber_board +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.timber_board +]m |
-| STC | $[+ gov_budget.Crown_Corporations.net_earnings.stc +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.stc +]m |
-| SaskAir | $[+ gov_budget.Crown_Corporations.net_earnings.saskair +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskair +]m |
-| Co-operative Fisheries | $[+ gov_budget.Crown_Corporations.net_earnings.saskfisheries +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskfisheries +]m |
+
+SGIO | $[+ gov_budget.Crown_Corporations.net_earnings.sgio +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.sgio +]m |
+
+Saskatchewan Minerals | $[+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskminerals +]m |
+
+Timber Board | $[+ gov_budget.Crown_Corporations.net_earnings.timber_board +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.timber_board +]m |
+
+STC | $[+ gov_budget.Crown_Corporations.net_earnings.stc +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.stc +]m |
+
+SaskAir | $[+ gov_budget.Crown_Corporations.net_earnings.saskair +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskair +]m |
 
 = Independently Managed Corporations
 
-SaskPower: $[+ gov_budget.Crown_Corporations.net_earnings.saskpower +]m net earnings. No Finance Office dividend.
+SaskPower: $[+ gov_budget.Crown_Corporations.net_earnings.saskpower +]m net earnings
 
-SaskTel: $[+ gov_budget.Crown_Corporations.net_earnings.sasktel +]m net earnings. No Finance Office dividend.
+SaskTel: $[+ gov_budget.Crown_Corporations.net_earnings.sasktel +]m net earnings
 
 - @gfo_dividend_increase
 - @gfo_dividend_decrease

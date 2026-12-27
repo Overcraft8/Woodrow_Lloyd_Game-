@@ -1940,9 +1940,7 @@ Q.crown_corps_payout = function(crown, percentage = 1) {
     Q.gov_budget.Crown_Corporations.dividend_payout[crown] = payout;
     Q.gov_budget.revenue.enterprises.dividends += payout;
     return payout;
-}; */
-
-Q.paid_crown_corp_dividends = 0;
+}; 
 
 
 Q.crown_corp_payout = function(crown, percentage = 1) {
@@ -1955,7 +1953,9 @@ Q.crown_corp_payout = function(crown, percentage = 1) {
             Q.gov_budget.revenue.enterprises.dividends + payout
         );
     return payout;
-};
+}; */
+
+Q.paid_crown_corp_dividends = 0;
 
 
 Q.full_cc_names = {
@@ -2010,8 +2010,8 @@ Q.finance_office_managed_crowns = [
     "saskminerals",
     "timber_board",
     "stc",
-    "saskair",
-    "saskfisheries"
+    // "saskair",
+    // "saskfisheries"
 ];
 
 
@@ -2072,15 +2072,11 @@ Q.set_finance_office_dividend = function(amount) {
 // causing the total dividend to exceed the target.
 
 Q.update_finance_office_dividend = function() {
-
     var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
     var payouts = Q.gov_budget.Crown_Corporations.dividend_payout;
-
     var shares = Q.finance_office_managed_crowns
         .map(crown => {
-
             var amount = Math.max(0, Number(earnings[crown]) || 0);
-
             return {
                 crown: crown,
                 earnings_units: Math.round(amount * 10),
@@ -2089,76 +2085,50 @@ Q.update_finance_office_dividend = function() {
             };
         })
         .filter(corp => corp.earnings_units > 0);
-
     var total_earnings_units = shares.reduce(
         (sum, corp) => sum + corp.earnings_units,
         0
     );
-
     var target_units = Math.max(
         0,
         Math.round(Q.finance_office_dividend_target * 10)
     );
-
     var dividend_units = Math.min(
         target_units,
         total_earnings_units
     );
-
     Q.gfo_dividend_max = Q.round_one(total_earnings_units / 10);
-
-
     // Reset all corporation payouts.
     // This also ensures SaskPower and SaskTel retain their earnings.
 
     Object.keys(earnings).forEach(crown => {
         payouts[crown] = 0;
     });
-
-
     // Calculate each corporation's proportional share.
-
     if (total_earnings_units > 0 && dividend_units > 0) {
-
         var allocated_units = 0;
-
         shares.forEach(corp => {
-
             var exact_share =
                 dividend_units *
                 (corp.earnings_units / total_earnings_units);
-
             corp.payout_units = Math.floor(exact_share);
-
             corp.remainder = exact_share - corp.payout_units;
-
             allocated_units += corp.payout_units;
-
         });
-
 
         // Distribute any remaining $100,000 increments to the
         // corporations with the largest fractional shares.
-
         var remaining_units = dividend_units - allocated_units;
-
         var remainder_order = shares.slice().sort(
             (a, b) => b.remainder - a.remainder
         );
-
         for (var i = 0; i < remaining_units; i++) {
-
             remainder_order[i].payout_units += 1;
-
         }
-
     }
 
-
     // Record individual corporate payouts.
-
     shares.forEach(corp => {
-
         payouts[corp.crown] = Q.round_one(
             corp.payout_units / 10
         );
@@ -2167,19 +2137,14 @@ Q.update_finance_office_dividend = function() {
 
 
     // Record the actual pooled dividend as government revenue.
-
     var actual_units = shares.reduce(
         (sum, corp) => sum + corp.payout_units,
         0
     );
-
     Q.gfo_dividend_actual = Q.round_one(actual_units / 10);
-
     Q.gov_budget.revenue.enterprises.government_finance_office =
         Q.gfo_dividend_actual;
-
     return Q.gfo_dividend_actual;
-
 };
 
 
