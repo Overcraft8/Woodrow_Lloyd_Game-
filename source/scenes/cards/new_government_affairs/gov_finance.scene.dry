@@ -118,12 +118,13 @@ Q.gov_budget.expenditure.other -= 1;
 
 @crown_corps_dividends
 title: How are the Crown Corporations doing?
-subtitle: Raise the annual Crown Corporation contribution from $1 million to $2 million.
-choose-if: gfo_dividend_cashed = false
-unavailable-subtitle: Combined Crown Corporation earnings are insufficient to support a $2 million dividend while retaining $200,000 for corporate development.
+subtitle: We may choose to order in a Dividend
+choose-if: gfo_dividend_cashed = false or saskpower_dividend_cashed = false or sasktel_dividend_cashed = false
+unavailable-subtitle: We have cashed in all available Crown Corporation Dividends
 on-arrival: {! 
     Q.find_gfo_dividend(); 
 !}
+style: gov-scene
 new-page: true
 
 = Government Finance Office
@@ -196,19 +197,22 @@ on-arrival: {!
     Q.gov_budget.revenue.enterprises.gfo = Q.gfo_dividend; 
     Q.gfo_dividend_cashed = true; 
 !}
+choose-if: gfo_dividend_cashed = false
 
 
 @saskpower_dividend
 subtitle: SaskPower is still completing it's rural electrification mandate...
 on-arrival: {!
     Q.gov_budget.revenue.enterprises.saskpower_dividend = 5;
+    Q.saskpower_dividend_cashed = true;
 !}
-choose-if: gov_budget.Crown_Corporations.net_earnings.saskpower >= 5
+choose-if: gov_budget.Crown_Corporations.net_earnings.saskpower >= 5 and saskpower_dividend_cashed = false
 
 
 
 @sasktel_dividend
 on-arrival: {!
     Q.gov_budget.revenue.enterprises.sasktel_dividend = 3;
+    Q.sasktel_dividend_cashed = true; 
 !}
-choose-if: gov_budget.Crown_Corporations.net_earnings.sasktel >= 3
+choose-if: gov_budget.Crown_Corporations.net_earnings.sasktel >= 3 and sasktel_dividend_cashed = false
