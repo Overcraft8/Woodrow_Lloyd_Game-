@@ -193,23 +193,25 @@ Next Legislative Election: [+ next_parl_election_month : month +] [+ next_parl_e
 = Inter-party Relations
 
 {!<table class="generic-table">!}
+{!<thead>!}
+{!<tr><th>Party</th><th>Relations</th></tr>!}
+{!</thead>!}
+{!<tbody>!}
 
-{!<tr><td>Party</td><td>Relations</td></tr>!}
+[? if year == 1932 and month <= 4 : {!<tr><td>!} PPS {!</td><td>!}[+ pps_relation : relationships +] {!</td></tr>!} ?]
 
-[? if year == 1932 and month <= 4 : {!<tr><td>!} PPS {!</td><td>!}[+ pps_relation : relationships +] {!</td><tr>!} ?]
+{!<tr><td>!} LPS {!</td><td>!}[+ lps_relation : relationships +] {!</td></tr>!}
 
-{!<tr><td>!} LPS {!</td><td>!}[+ lps_relation : relationships +] {!</td><tr>!}
+{!<tr><td>!} PCPS {!</td><td>!}[+ pcps_relation : relationships +] {!</td></tr>!}
 
-{!<tr><td>!} PCPS {!</td><td>!}[+ pcps_relation : relationships +] {!</td><tr>!}
+{!<tr><td>!} CPC(S) {!</td><td>!}[+ cpc_s_relation : relationships +] {!</td></tr>!}
 
-# {!<tr><td>!} CPC(S) {!</td><td>!}[+ cpc_s_relation : relationships +] {!</td><tr>!}
+{!<tr><td>!} Others {!</td><td>!} Varied {!</td></tr>!}
 
-{!<tr><td>!} Others {!</td><td>!} Varied {!</td><tr>!}
+{!<tr><td>!} SCPS {!</td><td>!}[+ scps_relation : relationships +] {!</td></tr>!}
 
-{!<tr><td>!} SCPS {!</td><td>!}[+ scps_relation : relationships +] {!</td><tr>!}
-
+{!</tbody>!}
 {!</table>!}
-{!</div>!}
 
 = Polls
 

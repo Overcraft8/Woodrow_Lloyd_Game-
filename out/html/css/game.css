@@ -993,10 +993,11 @@ table {
 }
 
 
+
 /* Table styling */
 .generic-table {
-  font-size: 0.8em;         /* smaller font */
-  line-height: 1.1;          /* tight row */
+  font-size: 0.8em;        
+  line-height: 1.1;          
   border: 1px solid #6d6d6d;
   border-collapse: collapse;
   width: 100%;
@@ -1009,9 +1010,14 @@ table {
   padding: 2px 4px;
 }
 
-/* Header row styling */
+.generic-table th {
+    background-color: #f2d3a8;
+
+  border: 1px solid var(--content-bg-color);
+  padding: 2px 4px;
+}
+
 .generic-table tr:first-child td {
-  background-color: #f2d3a8;
   font-weight: bold;
 }
 
@@ -1019,6 +1025,8 @@ table {
   background-color: #252320;
   font-weight: bold;
 }
+
+
 
 /* Shrink party color boxes */
 .box {

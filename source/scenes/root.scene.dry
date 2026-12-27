@@ -1860,7 +1860,8 @@ Q.gov_budget = {
             sgio: 0.5, 
             saskminerals: 0.3, 
             timber_board: 0.2, 
-            stc: 0.1
+            stc: 0.1, 
+            saskair: 0.05
         }, 
         // Not used for now?
         dividend_payout: {
@@ -1869,7 +1870,8 @@ Q.gov_budget = {
             sgio: 0, 
             saskminerals: 0, 
             timber_board: 0, 
-            stc: 0
+            stc: 0, 
+            saskair: 0.05
         }
     }
 };
@@ -1942,7 +1944,10 @@ Q.take_crown_dividends = {
 
 Q.gfo_earnings = 0;
 Q.gfo_dividend = 0;
-Q.gfo_dividend_cashed = 0;
+
+Q.gfo_dividend_cashed = false;
+Q.sasktel_dividend_cashed = false;
+Q.saskpower_dividend_cashed = false;
 
 Q.find_gfo_dividend = function() {
     var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
