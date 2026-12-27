@@ -2,13 +2,16 @@ title: Finance
 new-page: true
 style: gov-scene
 on-arrival: {!
+
+    if (Q.paid_crown_corp_dividends === 0) {
+        Q.update_finance_office_dividend();
+    } else {
+        Q.gfo_dividend_max =
+            Q.get_finance_office_dividend_max();
+    }
+
     Q.gov_budget_display = window.Budget();
 
-    Q.crown_corp_earnings = 0; 
-    Q.crown_corp_earnings = Q.round_one(
-    Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
-        .reduce((total, revenue) => total + revenue, 0)
-    );
 !}
 
 [+ government_tabs +]
@@ -113,105 +116,82 @@ Q.gov_budget.expenditure.other -= 1;
 
 
 
-##### CROWN CORP DIVIDENDS
-
+##### CROWN CORPORATION DIVIDENDS
 
 @crown_corps_dividends
-title: Crown Corporation Dividends
-subtitle: Total Crown Corporation Net Earnings: [+ crown_corp_earnings +]
+title: Government Finance Office Dividend
+subtitle: Annual Contribution: $[+ gfo_dividend_actual +] million | Maximum Available: $[+ gfo_dividend_max +] million
 choose-if: paid_crown_corp_dividends = 0
-unavailable-subtitle: We have already received Crown Corporation dividends for this year.
+unavailable-subtitle: The Crown Corporation dividend contribution has already been settled for this financial year.
 style: gov-scene
-on-arrival: {!
-    Q.crown_corp_earnings = Q.round_one(
-        Object.values(Q.gov_budget.Crown_Corporations.net_earnings)
-            .reduce((total, revenue) => total + revenue, 0)
-    );
-    Q.update_crown_dividend_visuals();
-!}
-
-- @choose_crown_dividends: Choose Which Crowns to Taking Dividends from
-- @all_dividends: Return 100% of Selected Crown Earnings [+ crown_dividend_full_display +]
-- @half_dividends: Return 50% of Selected Crown Earnings [+ crown_dividend_half_display +]
-- @quarter_dividends: Return 25% of Selected Crown Earnings [+ crown_dividend_quarter_display +]
-- @retain_crown_earnings: Retain All Crown Earnings
-- @gov_finance: Return
-
-
-
-
-@all_dividends
-title: All Earnings from the Crown Corporations will be given as a dividend
-subtitle: This leaves the Corporations little room for expansion
-on-arrival: {! Q.process_crown_dividends(1); !}
-
-
-@half_dividends
-title: Pay out 50% of Earnings as a Dividend
-on-arrival: {! Q.process_crown_dividends(0.5); !}
-
-
-@quarter_dividends
-title: Pay out 25% of Earnings as a Dividend
-on-arrival: {! Q.process_crown_dividends(0.25); !}
-
-
-@retain_crown_earnings
-title: Don't make the Crowns divy out a Dividend
-subtitle: All earnings will remain with the Crowns
-on-arrival: {! Q.process_crown_dividends(0); !}
-
-
-@choose_crown_dividends
-title: Choose Crown Dividends
-style: gov-scene
-on-arrival: {! Q.update_crown_dividend_visuals(); !}
+on-arrival: {! Q.update_finance_office_dividend(); !}
 new-page: true
 
-= Dividends 
+= Government Finance Office
 
-<div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Selected for Dividends
+The Government Finance Office administers the dividend contributions of the provincial Crown Corporations, excluding Saskatchewan Power Corporation and Saskatchewan Government Telephones.
 
-<div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Will not give out a Dividend
+The regular annual contribution is $1 million. The amount may be adjusted according to the financial requirements of government, but cannot exceed the combined net earnings available from the participating corporations.
 
-- @saskpower_dividend
-- @sasktel_dividend
-- @sgio_dividend
-- @saskminerals_dividend
-- @timber_board_dividend
-- @stc_dividend
-- @confirm_crown_dividends
+**Current contribution:** $[+ gfo_dividend_actual +] million
 
-@saskpower_dividend
-title: [? if take_crown_dividends.saskpower : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from SaskPower ?] [? if not take_crown_dividends.saskpower : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from SaskPower ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskpower +]
-on-arrival: {! Q.take_crown_dividends.saskpower = !Q.take_crown_dividends.saskpower; !}
-go-to: choose_crown_dividends
+**Available net earnings:** $[+ gfo_dividend_max +] million
 
-@sasktel_dividend
-title: [? if take_crown_dividends.sasktel : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from SaskTel ?] [? if not take_crown_dividends.sasktel : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from SaskTel ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sasktel +]
-on-arrival: {! Q.take_crown_dividends.sasktel = !Q.take_crown_dividends.sasktel; !}
-go-to: choose_crown_dividends
+**Target contribution:** $[+ finance_office_dividend_target +] million
 
-@sgio_dividend
-title: [? if take_crown_dividends.sgio : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from SGIO ?] [? if not take_crown_dividends.sgio : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from SGIO ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sgio +]
-on-arrival: {! Q.take_crown_dividends.sgio = !Q.take_crown_dividends.sgio; !}
-go-to: choose_crown_dividends
 
-@saskminerals_dividend
-title: [? if take_crown_dividends.saskminerals : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from Saskatchewan Minerals ?] [? if not take_crown_dividends.saskminerals : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from Saskatchewan Minerals ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]
-on-arrival: {! Q.take_crown_dividends.saskminerals = !Q.take_crown_dividends.saskminerals; !}
-go-to: choose_crown_dividends
+= Crown Corporation Accounts
 
-@timber_board_dividend
-title: [? if take_crown_dividends.timber_board : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from the Timber Board ?] [? if not take_crown_dividends.timber_board : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from the Timber Board ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.timber_board +]
-on-arrival: {! Q.take_crown_dividends.timber_board = !Q.take_crown_dividends.timber_board; !}
-go-to: choose_crown_dividends
+| Corporation | Net Earnings | Dividend |
+|---|---:|---:|
+| SGIO | $[+ gov_budget.Crown_Corporations.net_earnings.sgio +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.sgio +]m |
+| Saskatchewan Minerals | $[+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskminerals +]m |
+| Timber Board | $[+ gov_budget.Crown_Corporations.net_earnings.timber_board +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.timber_board +]m |
+| STC | $[+ gov_budget.Crown_Corporations.net_earnings.stc +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.stc +]m |
+| SaskAir | $[+ gov_budget.Crown_Corporations.net_earnings.saskair +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskair +]m |
+| Co-operative Fisheries | $[+ gov_budget.Crown_Corporations.net_earnings.saskfisheries +]m | $[+ gov_budget.Crown_Corporations.dividend_payout.saskfisheries +]m |
 
-@stc_dividend
-title: [? if take_crown_dividends.stc : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from STC ?] [? if not take_crown_dividends.stc : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from STC ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.stc +]
-on-arrival: {! Q.take_crown_dividends.stc = !Q.take_crown_dividends.stc; !}
-go-to: choose_crown_dividends
+= Independently Managed Corporations
 
-@confirm_crown_dividends
-title: Confirm Dividend Selection
+SaskPower: $[+ gov_budget.Crown_Corporations.net_earnings.saskpower +]m net earnings. No Finance Office dividend.
+
+SaskTel: $[+ gov_budget.Crown_Corporations.net_earnings.sasktel +]m net earnings. No Finance Office dividend.
+
+- @gfo_dividend_increase
+- @gfo_dividend_decrease
+- @gfo_dividend_maximum
+- @gfo_dividend_default
+- @confirm_gfo_dividend
+
+
+@gfo_dividend_increase
+title: Increase Dividend Contribution by $100,000
+subtitle: Raise the annual contribution, subject to available Crown Corporation earnings.
+on-arrival: {! Q.set_finance_office_dividend(Q.finance_office_dividend_target + 0.1); !}
+go-to: crown_corps_dividends
+
+
+@gfo_dividend_decrease
+title: Decrease Dividend Contribution by $100,000
+on-arrival: {! Q.set_finance_office_dividend(Q.finance_office_dividend_target - 0.1); !}
+go-to: crown_corps_dividends
+
+
+@gfo_dividend_maximum
+title: Collect All Available Net Earnings
+subtitle: Set the contribution to the maximum amount that can be drawn from the participating Crown Corporations.
+on-arrival: {! Q.set_finance_office_dividend(Q.get_finance_office_dividend_max()); !}
+go-to: crown_corps_dividends
+
+
+@gfo_dividend_default
+title: Restore the Regular $1 Million Contribution
+on-arrival: {! Q.set_finance_office_dividend(1); !}
+go-to: crown_corps_dividends
+
+
+@confirm_gfo_dividend
+title: Confirm Government Finance Office Dividend
+subtitle: Settle the annual contribution and calculate retained Crown Corporation earnings.
+on-arrival: {! Q.process_crown_dividends(); !}
 go-to: crown_corps_dividends
