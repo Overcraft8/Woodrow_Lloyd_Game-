@@ -166,12 +166,13 @@ on-arrival: {! Q.process_crown_dividends(0); !}
 title: Choose Crown Dividends
 style: gov-scene
 on-arrival: {! Q.update_crown_dividend_visuals(); !}
+new-page: true
 
-= Dividends
+= Dividends 
 
-<div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Selected for Dividends
+<div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Selected for Dividends
 
-<div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Will not give out a Dividend
+<div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Will not give out a Dividend
 
 - @saskpower_dividend
 - @sasktel_dividend
