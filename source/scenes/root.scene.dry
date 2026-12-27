@@ -2019,23 +2019,20 @@ Q.saskpower_dividend_cashed = false;
 Q.find_gfo_dividend = function() {
     var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
 
-    Q.gfo_earnings = Q.round_six(
+    Q.gfo_earnings =
         earnings.sgio +
         earnings.saskminerals +
         earnings.timber_board +
-        earnings.stc
-    );
+        earnings.stc;
 
     Q.gfo_dividend = 0;
 
-    // Dividend thresholds remain based on annual earnings
     if (Q.gfo_earnings >= 2) {
-        Q.gfo_dividend = Q.half_monthly_amount(2);
+        Q.gfo_dividend = 2;
     }
     else if (Q.gfo_earnings >= 1) {
-        Q.gfo_dividend = Q.half_monthly_amount(1);
+        Q.gfo_dividend = 1;
     }
-
     Q.gfo_earnings = 0;
 };
 
