@@ -335,10 +335,10 @@ Business Climate : [+ business_climate : business_climate +]
             <td>[+ industry_growth.potash : growth +]</td>
         </tr>
         <tr>
-            <td>Other Minerals and Metals</td>
-            <td>[+ minerals_metals : contribution +]</td>
-            <td>[+ minerals_metals_owner : ownership +]</td>
-            <td>[+ industry_growth.minerals_metals : growth +]</td>
+            <td>Other Minerals</td>
+            <td>[+ minerals : contribution +]</td>
+            <td>[+ minerals_owner : ownership +]</td>
+            <td>[+ industry_growth.minerals : growth +]</td>
         </tr>
         <tr>
             <td>Manufacturing</td>

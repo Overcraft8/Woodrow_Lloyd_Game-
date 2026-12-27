@@ -1865,7 +1865,7 @@ Q.gov_budget = {
                 oil_and_gas: 0,
                 potash: 0,
                 manufacturing: 0,
-                minerals_metals: 0,
+                minerals: 0,
                 agriculture: 0,
                 lumber: 0,
                 fishing: 0,
@@ -1877,7 +1877,7 @@ Q.gov_budget = {
                 oil_and_gas: 0,
                 potash: 0,
                 manufacturing: 0,
-                minerals_metals: 0,
+                minerals: 0,
                 agriculture: 0,
                 lumber: 0,
                 fishing: 0,
@@ -2046,7 +2046,7 @@ Q.industry_growth = {
     'oil_and_gas' : 1.05,
     'potash' : 1.10,
     'manufacturing' : 1.05,
-    'minerals_metals' : 1.02,
+    'minerals' : 1.02,
     'agriculture' : 0.95,
     'lumber' : 1.03,
     'fishing' : 0.95,
@@ -2198,7 +2198,7 @@ Q.industries = [
     'oil_and_gas', 
     'potash', 
     'manufacturing',
-    'minerals_metals', 
+    'minerals', 
     'agriculture', 
     'lumber', 
     'fishing', 
@@ -2207,7 +2207,7 @@ Q.industries = [
 
 Q.oil_and_gas = 5.5;
 Q.potash = 1.5;
-Q.minerals_metals = 3.5;
+Q.minerals = 3.5;
 Q.manufacturing = 2.5;
 Q.agriculture = 8;
 Q.lumber = 2.5;
@@ -2216,7 +2216,7 @@ Q.utilities = 4.5;
 
 Q.oil_and_gas_owner = 2.5;
 Q.potash_owner = 0;
-Q.minerals_metals_owner = 1.5;
+Q.minerals_owner = 1.5;
 Q.manufacturing_owner = 1.5;
 Q.agriculture_owner = 0.5;
 Q.lumber_owner = 4.5;
