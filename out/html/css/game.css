@@ -1172,7 +1172,7 @@ a.status_panel_info {
   padding: 2px 4px;
 }
 
-.industry-table td:nth-child(2)
+.industry-table td:nth-child(2), 
 .industry-table td:nth-child(3) {
   background-color: #f2d3a8;
   text-shadow: 1px 1px 2px black;

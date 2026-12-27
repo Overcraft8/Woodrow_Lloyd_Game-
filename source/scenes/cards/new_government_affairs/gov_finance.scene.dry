@@ -226,6 +226,8 @@ on-arrival: {!
     Q.gfo_dividend_cashed = true; 
 !}
 choose-if: gfo_dividend_cashed = false
+unavailable-subtitle: [? if gfo_dividend_cashed = true : We have already cashed out on the GFO's Dividend ?]
+go-to: crown_corps_dividends
 
 
 @saskpower_dividend
@@ -235,7 +237,8 @@ on-arrival: {!
     Q.saskpower_dividend_cashed = true;
 !}
 choose-if: gov_budget.Crown_Corporations.net_earnings.saskpower >= 5 and saskpower_dividend_cashed = false
-
+unavailable-subtitle: [? if gov_budget.Crown_Corporations.net_earnings.saskpower < 5 : SaskPower did not earn enough this year to warrant a dividend. ?] [? if saskpower_dividend_cashed = true : We have already cashed out on SaskPower's Dividend ?]
+go-to: crown_corps_dividends
 
 
 @sasktel_dividend
@@ -244,3 +247,5 @@ on-arrival: {!
     Q.sasktel_dividend_cashed = true; 
 !}
 choose-if: gov_budget.Crown_Corporations.net_earnings.sasktel >= 3 and sasktel_dividend_cashed = false
+unavailable-subtitle: [? if gov_budget.Crown_Corporations.net_earnings.sasktel < 3 : SaskTel did not earn enough this year to warrant a dividend. ?] [? if sasktel_dividend_cashed = true : We have already cashed out on Sasktel's Dividend ?]
+go-to: crown_corps_dividends
