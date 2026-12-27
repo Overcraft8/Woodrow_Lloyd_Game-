@@ -3,13 +3,6 @@ new-page: true
 style: gov-scene
 on-arrival: {!
 
-    if (Q.paid_crown_corp_dividends === 0) {
-        Q.update_finance_office_dividend();
-    } else {
-        Q.gfo_dividend_max =
-            Q.get_finance_office_dividend_max();
-    }
-
     Q.gov_budget_display = window.Budget();
 
 !}
@@ -30,12 +23,11 @@ Sales Tax: [+ sales_tax +]%
 
 [? if year >= 1962 : Corporate Tax: [+ corporate_tax +]% ?]
 
-# - @crown_corps_dividends
-
 - @sales_tax_increase
 - @sales_tax_decrease
 - @income_taxation
 - @corporate_taxation
+- @crown_corps_dividends
 - @spending_cuts
 - @civil_service_reduction
 
