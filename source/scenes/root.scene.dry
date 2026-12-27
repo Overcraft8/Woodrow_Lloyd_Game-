@@ -2037,9 +2037,7 @@ Q.find_gfo_dividend = function() {
 };
 
 
-// ================================================
-// ECONOMIC ORGAN
-// ================================================
+// Economic Organ
 
 // So Industries can grow through here per turn by a flat rate reduced by crown corp activity or high corporation taxes
 // Or directly through crown corporations / state investment
@@ -2055,18 +2053,6 @@ Q.industry_growth = {
     'utilities' : 1.02
 };
 
-// Economic Organ
-
-Q.industry_growth = {
-    'oil_and_gas' : 1.05,
-    'potash' : 1.10,
-    'manufacturing' : 1.05,
-    'minerals_metals' : 1.02,
-    'agriculture' : 0.95,
-    'lumber' : 1.03,
-    'fishing' : 0.95,
-    'utilities' : 1.02
-};
 
 
 // Industry Development
