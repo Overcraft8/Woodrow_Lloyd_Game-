@@ -130,7 +130,7 @@ on-arrival: {!
     Q.update_crown_dividend_visuals();
 !}
 
-- @choose_crown_dividends: Choose Which Crowns to Take Dividends From
+- @choose_crown_dividends: Choose Which Crowns to Taking Dividends from
 - @all_dividends: Return 100% of Selected Crown Earnings [+ crown_dividend_full_display +]
 - @half_dividends: Return 50% of Selected Crown Earnings [+ crown_dividend_half_display +]
 - @quarter_dividends: Return 25% of Selected Crown Earnings [+ crown_dividend_quarter_display +]
@@ -167,6 +167,12 @@ title: Choose Crown Dividends
 style: gov-scene
 on-arrival: {! Q.update_crown_dividend_visuals(); !}
 
+= Dividends
+
+<div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Selected for Dividends
+
+<div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> = Will not give out a Dividend
+
 - @saskpower_dividend
 - @sasktel_dividend
 - @sgio_dividend
@@ -176,32 +182,32 @@ on-arrival: {! Q.update_crown_dividend_visuals(); !}
 - @confirm_crown_dividends
 
 @saskpower_dividend
-title: [? if take_crown_dividends.saskpower : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Don't take Dividends from SaskPower ?] [? if not take_crown_dividends.saskpower : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Take Dividends from SaskPower ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskpower +]
+title: [? if take_crown_dividends.saskpower : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from SaskPower ?] [? if not take_crown_dividends.saskpower : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from SaskPower ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskpower +]
 on-arrival: {! Q.take_crown_dividends.saskpower = !Q.take_crown_dividends.saskpower; !}
 go-to: choose_crown_dividends
 
 @sasktel_dividend
-title: [? if take_crown_dividends.sasktel : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Don't take Dividends from SaskTel ?] [? if not take_crown_dividends.sasktel : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Take Dividends from SaskTel ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sasktel +]
+title: [? if take_crown_dividends.sasktel : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from SaskTel ?] [? if not take_crown_dividends.sasktel : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from SaskTel ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sasktel +]
 on-arrival: {! Q.take_crown_dividends.sasktel = !Q.take_crown_dividends.sasktel; !}
 go-to: choose_crown_dividends
 
 @sgio_dividend
-title: [? if take_crown_dividends.sgio : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Don't take Dividends from SGIO ?] [? if not take_crown_dividends.sgio : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Take Dividends from SGIO ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sgio +]
+title: [? if take_crown_dividends.sgio : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from SGIO ?] [? if not take_crown_dividends.sgio : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from SGIO ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.sgio +]
 on-arrival: {! Q.take_crown_dividends.sgio = !Q.take_crown_dividends.sgio; !}
 go-to: choose_crown_dividends
 
 @saskminerals_dividend
-title: [? if take_crown_dividends.saskminerals : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Don't take Dividends from Saskatchewan Minerals ?] [? if not take_crown_dividends.saskminerals : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Take Dividends from Saskatchewan Minerals ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]
+title: [? if take_crown_dividends.saskminerals : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from Saskatchewan Minerals ?] [? if not take_crown_dividends.saskminerals : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from Saskatchewan Minerals ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]
 on-arrival: {! Q.take_crown_dividends.saskminerals = !Q.take_crown_dividends.saskminerals; !}
 go-to: choose_crown_dividends
 
 @timber_board_dividend
-title: [? if take_crown_dividends.timber_board : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Don't take Dividends from the Timber Board ?] [? if not take_crown_dividends.timber_board : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Take Dividends from the Timber Board ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.timber_board +]
+title: [? if take_crown_dividends.timber_board : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from the Timber Board ?] [? if not take_crown_dividends.timber_board : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from the Timber Board ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.timber_board +]
 on-arrival: {! Q.take_crown_dividends.timber_board = !Q.take_crown_dividends.timber_board; !}
 go-to: choose_crown_dividends
 
 @stc_dividend
-title: [? if take_crown_dividends.stc : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Don't take Dividends from STC ?] [? if not take_crown_dividends.stc : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Take Dividends from STC ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.stc +]
+title: [? if take_crown_dividends.stc : <div class="box" style="background-color:green;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Taking Dividends from STC ?] [? if not take_crown_dividends.stc : <div class="box" style="background-color:red;margin-right:0.4em;min-width:1.5em;height:1.5em;"></div> Not Taking Dividends from STC ?] | Revenue: [+ gov_budget.Crown_Corporations.net_earnings.stc +]
 on-arrival: {! Q.take_crown_dividends.stc = !Q.take_crown_dividends.stc; !}
 go-to: choose_crown_dividends
 
