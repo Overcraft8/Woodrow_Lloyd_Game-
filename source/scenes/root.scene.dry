@@ -1941,19 +1941,27 @@ Q.take_crown_dividends = {
 };
 
 Q.gfo_earnings = 0;
-Q.gfo_dividend_cashed = 0; 
+Q.gfo_dividend = 0;
+Q.gfo_dividend_cashed = 0;
 
 Q.find_gfo_dividend = function() {
-    var crown_corps_earnings_path = Q.gov_budget.Crown_Corporations.net_earnings;
-    Object.entries(crown_corps_earnings_path).forEach(([crown, earnings]) => {
-        Q.gfo_earnings += earnings; 
-    });
-    if (Q.gfo_earnings >= 1) {
+    var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
+
+    Q.gfo_earnings =
+        earnings.sgio +
+        earnings.saskminerals +
+        earnings.timber_board +
+        earnings.stc;
+
+    Q.gfo_dividend = 0;
+
+    if (Q.gfo_earnings >= 2) {
+        Q.gfo_dividend = 2;
+    }
+    else if (Q.gfo_earnings >= 1) {
         Q.gfo_dividend = 1;
     }
-    if (Q.gfo_earnings >= 2) { 
-        Q.gfo_dividend = 2
-    }
+    Q.gfo_earnings = 0;
 };
 
 

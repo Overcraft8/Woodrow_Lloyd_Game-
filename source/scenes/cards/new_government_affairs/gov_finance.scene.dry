@@ -193,7 +193,7 @@ The Government Finance Office administers the dividend contributions of the prov
 
 
 
-- @gfo_dividend: Cash in on the GFO Dividend [? if gfo_earnings >= 1 and gfo_earnings < 2 : [+ add_one_budget +]?] [? if gfo_earnings >= 2 : [+ add_two_budget +] ?]
+- @gfo_dividend: Cash in on the GFO Dividend [? if gfo_dividend >= 1 and gfo_dividend < 2 : [+ add_one_budget +]?] [? if gfo_dividend >= 2 : [+ add_two_budget +] ?]
 - @saskpower_dividend: Order a SaskPower Dividend [+ add_five_budget +]
 - @sasktel_dividend: Order a Sasktel Dividend [+ add_three_budget +]
 
@@ -201,7 +201,7 @@ The Government Finance Office administers the dividend contributions of the prov
 @gfo_dividend
 subtitle: This includes SaskMinerals, STC, the Timber Board, etc. 
 on-arrival: {!
-    Q.gov_budget.revenue.enterprise.gfo = Q.gfo_dividend; 
+    Q.gov_budget.revenue.enterprises.gfo = Q.gfo_dividend; 
     Q.gfo_dividend_cashed = true; 
 !}
 
