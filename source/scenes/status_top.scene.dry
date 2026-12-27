@@ -419,13 +419,16 @@ is-special: true
   <table id='status_right_table' class='generic-table'>
 
     <tr>
-        <td>Resources available: [+ resources +]</td>
-        <td>Annual Party Dues: [+ dues +]</td>
+        <th>Resources Available</th>
+        <th>Annual Party Dues</th>
+    </tr>
+    <tr>
+        <td>[+ resources +]</td>
+        <td>[+ dues +]</td>
     </tr>
     <tr>
         <td>Membership: [+ membership +]</td>
-        <td>Membership Change: [+ membership_change_display +]<br><div style='font-size: 0.8em;'>(Updated annually)</div>
-        </td>
+        <td>Membership Change: [+ membership_change_display +]<br><div style='font-size: 0.8em;'>(Updated annually)</div></td>
     </tr>
     <tr>
         <td colspan="2" style="font-size: 1.2em;">Internal dissent: [+ dissent_percent : dissent +]</td>
@@ -438,6 +441,4 @@ is-special: true
     </tr>
 
   </table>
-</div>
-
 </div>
