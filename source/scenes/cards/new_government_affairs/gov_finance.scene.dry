@@ -5,6 +5,30 @@ on-arrival: {!
 
     Q.gov_budget_display = window.Budget();
 
+    var crowns = Q.gov_budget.Crown_Corporations.net_earnings;
+
+    // SaskPower Dividends
+    if (crowns.saskpower >= 5) {
+        Q.saskpower_dividend = 3;
+    }
+    if (crowns.saskpower >= 10) {
+        Q.saskpower_dividend = 5;
+    }
+    if (crowns.saskpower >= 15) {
+        Q.saskpower_dividend = 7;
+    }
+
+
+    // SaskTel Dividends
+    if (crowns.sasktel >= 2) {
+        Q.sasktel_dividend = 1;
+    }
+    if (crowns.sasktel >= 6) {
+        Q.sasktel_dividend = 3;
+    }
+    if (crowns.sasktel >= 8) {
+        Q.sasktel_dividend = 4;
+    }
 !}
 
 [+ government_tabs +]

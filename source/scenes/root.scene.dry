@@ -1804,6 +1804,15 @@ Q.business_climate = 75;
 // BUDGET
 // For fiscal year ended March 31, 1962
 
+// Half-monthly calculations: 24 periods per year
+Q.HALF_MONTHS_PER_YEAR = 24;
+
+
+// ================================================
+// GOVERNMENT BUDGET
+// Figures are annual amounts.
+// ================================================
+
 Q.gov_budget = {
     revenue: {
         enterprises: {
@@ -1835,7 +1844,7 @@ Q.gov_budget = {
         education: 43.5, 
         public_health: 29.4, 
         social_welfare: 14.4,
-        // Split between Capital (mostly construction) and ordinary (maintenance and administration) for Infrastructure and Public Works classifcations
+        // Split between Capital (mostly construction) and ordinary (maintenance and administration) for Infrastructure and Public Works classifications
         public_works: {
             ordinary: 14.3, 
             capital: 10.7
@@ -1850,6 +1859,31 @@ Q.gov_budget = {
             justice: 8
         },
         debt_interest: 1,
+        industry_development: {
+            // Assistance to private businesses
+            private_assistance: {
+                oil_and_gas: 0,
+                potash: 0,
+                manufacturing: 0,
+                minerals_metals: 0,
+                agriculture: 0,
+                lumber: 0,
+                fishing: 0,
+                utilities: 0
+            },
+
+            // For investments into crown corps
+            public_investment: {
+                oil_and_gas: 0,
+                potash: 0,
+                manufacturing: 0,
+                minerals_metals: 0,
+                agriculture: 0,
+                lumber: 0,
+                fishing: 0,
+                utilities: 0
+            }
+        },
         other: 6
     },
 
@@ -1876,9 +1910,29 @@ Q.gov_budget = {
     }
 };
 
+
+// ================================================
+// ROUNDING
+// ================================================
+
 Q.round_one = function(value) {
     return Math.round((value + Number.EPSILON) * 10) / 10;
 };
+
+// Keep precision for small half-monthly changes
+Q.round_six = function(value) {
+    return Number(value.toFixed(6));
+};
+
+// Convert an annual amount into a half-monthly amount
+Q.half_monthly_amount = function(value) {
+    return Q.round_six(value / Q.HALF_MONTHS_PER_YEAR);
+};
+
+
+// ================================================
+// BUDGET FUNCTION
+// ================================================
 
 Q.budget_f = function(budget_path, num) {
     let path = budget_path.split(".");
@@ -1890,14 +1944,18 @@ Q.budget_f = function(budget_path, num) {
 
     if (num < 0 && Q.budget > 0) {
         let offset = Math.min(Q.budget, -num);
-        Q.budget -= offset;
+        Q.budget = Q.round_six(Q.budget - offset);
         num += offset;
     }
 
-    target[path[path.length - 1]] += num;
-
+    let key = path[path.length - 1];
+    target[key] = Q.round_six(target[key] + num);
 };
 
+
+// ================================================
+// CROWN CORPORATIONS
+// ================================================
 
 Q.full_cc_names = {
     'sasktel' : 'Saskatchewan Government Telephones',
@@ -1923,24 +1981,33 @@ Q.short_cc_names = {
 };
 
 Q.cc_growth = {
-    'sasktel' : 0.3,
-    'saskpower' : 0.4,
+    'sasktel' : 0.1,
+    'saskpower' : 0.1,
     'stc' : 0.1,
     'saskair' : 0.05,
     'sgio' : 0.2,
-    'saskminerals' : 0.3,
-    'timber_board' : 0.4,
+    'saskminerals' : 0.2,
+    'timber_board' : 0.04,
 }; 
 
-Q.take_crown_dividends = {
-    'sasktel' : true, 
-    'saskpower' : false, 
-    'stc' : true, 
-    'sgio' : true, 
-    'saskminerals' : true, 
-    'timber_board': true, 
-    'saskair' : true
+Q.update_cc_earnings = function() {
+    var earnings =
+        Q.gov_budget.Crown_Corporations.net_earnings;
+
+    Object.keys(Q.cc_growth).forEach(function(cc) {
+
+        // Convert annual growth into a half-monthly rate
+        var growth = Math.pow(
+            1 + Q.cc_growth[cc],
+            1 / Q.HALF_MONTHS_PER_YEAR
+        ) - 1;
+
+        earnings[cc] = Q.round_six(
+            earnings[cc] * (1 + growth)
+        );
+    });
 };
+
 
 Q.gfo_earnings = 0;
 Q.gfo_dividend = 0;
@@ -1952,23 +2019,186 @@ Q.saskpower_dividend_cashed = false;
 Q.find_gfo_dividend = function() {
     var earnings = Q.gov_budget.Crown_Corporations.net_earnings;
 
-    Q.gfo_earnings =
+    Q.gfo_earnings = Q.round_six(
         earnings.sgio +
         earnings.saskminerals +
         earnings.timber_board +
-        earnings.stc;
+        earnings.stc
+    );
 
     Q.gfo_dividend = 0;
 
+    // Dividend thresholds remain based on annual earnings
     if (Q.gfo_earnings >= 2) {
-        Q.gfo_dividend = 2;
+        Q.gfo_dividend = Q.half_monthly_amount(2);
     }
     else if (Q.gfo_earnings >= 1) {
-        Q.gfo_dividend = 1;
+        Q.gfo_dividend = Q.half_monthly_amount(1);
     }
+
     Q.gfo_earnings = 0;
 };
 
+
+// ================================================
+// ECONOMIC ORGAN
+// ================================================
+
+// So Industries can grow through here per turn by a flat rate reduced by crown corp activity or high corporation taxes
+// Or directly through crown corporations / state investment
+
+Q.industry_growth = {
+    'oil_and_gas' : 1.05,
+    'potash' : 1.10,
+    'manufacturing' : 1.05,
+    'minerals_metals' : 1.02,
+    'agriculture' : 0.95,
+    'lumber' : 1.03,
+    'fishing' : 0.95,
+    'utilities' : 1.02
+};
+
+// Economic Organ
+
+Q.industry_growth = {
+    'oil_and_gas' : 1.05,
+    'potash' : 1.10,
+    'manufacturing' : 1.05,
+    'minerals_metals' : 1.02,
+    'agriculture' : 0.95,
+    'lumber' : 1.03,
+    'fishing' : 0.95,
+    'utilities' : 1.02
+};
+
+
+// Industry Development
+
+Q.industry_development = function() {
+
+    var assistance =
+        Q.gov_budget.expenditure.industry_development.private_assistance;
+
+    var investment =
+        Q.gov_budget.expenditure.industry_development.public_investment;
+
+    Q.industries.forEach(function(industry) {
+
+        var size = Q[industry];
+
+        // On a 0-10 scale
+        var ownership = Math.max(
+            0,
+            Math.min(10, Q[industry + '_owner'])
+        );
+
+        var public_share = ownership / 10;
+        var private_share = 1 - public_share;
+
+        // --------------------------------
+        // 1. Private enterprise growth
+
+        var base_growth = Math.pow(
+            Q.industry_growth[industry],
+            1 / Q.HALF_MONTHS_PER_YEAR
+        ) - 1;
+
+        // Corp tax reduces private activity
+        var tax_effect = Math.max(
+            0.1,
+            1 - (Q.corporate_tax * 0.015)
+        );
+
+        var private_growth =
+            base_growth *
+            private_share *
+            tax_effect;
+
+        // Government assistance to private businesses (1 budget = 0.2%)
+        // Accounting for 24 half-monthly
+
+        var subsidy_growth =
+            Q.half_monthly_amount(assistance[industry]) *
+            private_share *
+            0.002;
+
+
+        // Public so crown corps and etc. will expand public activity
+        // Accounting for 24 half-monthly 
+
+        var public_growth =
+            Q.half_monthly_amount(investment[industry]) *
+            public_share *
+            0.002;
+
+        // Total industry growth
+
+        var total_growth =
+            private_growth +
+            subsidy_growth +
+            public_growth;
+
+        // For outlier extreme changes
+        // The limits to about -25% to +25% annual growth
+
+        var max_growth = Math.pow(
+            1.25,
+            1 / Q.HALF_MONTHS_PER_YEAR
+        ) - 1;
+
+        var min_growth = Math.pow(
+            0.75,
+            1 / Q.HALF_MONTHS_PER_YEAR
+        ) - 1;
+
+        total_growth = Math.max(
+            min_growth,
+            Math.min(max_growth, total_growth)
+        );
+
+        // Apply half-monthly growth
+        Q[industry] = Q.round_six(
+            size * (1 + total_growth)
+        );
+    });
+};
+
+// business cliamte
+
+Q.business_climate = 75;
+
+Q.update_business_climate = function() {
+    var assistance =
+        Q.gov_budget.expenditure.industry_development.private_assistance;
+
+    var total_assistance = 0;
+
+    // Find total government assistance for the industry
+    Q.industries.forEach(function(industry) {
+        total_assistance += assistance[industry];
+    });
+
+    // Subsidizing businesses helps them
+    // Divided for 24 half-monthly
+    var assistance_effect = Q.half_monthly_amount(
+        total_assistance * 0.15
+    );
+
+    // Corp tax discourages them
+    var tax_effect = Q.half_monthly_amount(
+        Q.corporate_tax * 0.5
+    );
+
+    // Overall change
+    var change = assistance_effect - tax_effect;
+
+    // apply changes
+    Q.business_climate = Q.round_six(
+        Math.max(0, Math.min(100,
+            Q.business_climate + change
+        ))
+    );
+};
 
 
 // ----------------------------
@@ -1981,9 +2211,21 @@ Q.corporate_tax = 0;
 
 // Industry Development
 
+Q.industries = [
+    'oil_and_gas', 
+    'potash', 
+    'manufacturing',
+    'minerals_metals', 
+    'agriculture', 
+    'lumber', 
+    'fishing', 
+    'utilities'
+];
+
 Q.oil_and_gas = 5.5;
 Q.potash = 1.5;
 Q.minerals_metals = 3.5;
+Q.manufacturing = 2.5;
 Q.agriculture = 8;
 Q.lumber = 2.5;
 Q.fishing = 1.5;
@@ -1992,11 +2234,11 @@ Q.utilities = 4.5;
 Q.oil_and_gas_owner = 2.5;
 Q.potash_owner = 0;
 Q.minerals_metals_owner = 1.5;
+Q.manufacturing_owner = 1.5;
 Q.agriculture_owner = 0.5;
 Q.lumber_owner = 4.5;
 Q.fishing_owner = 5.5;
 Q.utilities_owner = 10;
-
 
 
 // idk
