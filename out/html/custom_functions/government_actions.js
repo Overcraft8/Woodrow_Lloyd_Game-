@@ -118,8 +118,37 @@ function render_budget(data) {
     var revenue_rows = generate_rows(data.revenue, 'revenue');
     var expense_rows = generate_rows(data.expenditure, 'expense');
 
+
+    Q.final_budget_display = `
+        <div style="display:flex;flex-direction:row;">
+
+            <div><svg id="financial_history" style="width: 100%; height: 200px;"></svg></div>
+            
+            <div style="margin-top:20px;">
+                <table style="width:100%; border-top:2px solid; table-layout:fixed;">
+                    <tbody>
+                        <tr>
+                            <td><strong>Total Revenue</strong></td>
+                            <td style="text-align:right;"><strong>${data.total_revenue}</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Expenses</strong></td>
+                            <td style="text-align:right;"><strong>${data.total_expense}</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Annual Return</strong></td>
+                            <td style="text-align:right;"><strong>${data.profit}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>`
+
+
+    // The main thing
     return `
-        <div style="display:flex; gap:15px; width:100%; flex-wrap:wrap;">
+        <div style="display:flex; gap:15px; width:100%; flex-wrap:wrap; border-bottom: 1px solid black">
             <div style="flex:1; min-width:220px;">
                 <h3>Revenue</h3>
                 <table style="width:100%; table-layout:fixed;" class="budget_table">
@@ -145,32 +174,6 @@ function render_budget(data) {
                     <tbody>${expense_rows}</tbody>
                 </table>
             </div>
-        </div>
-
-        <div style="display:flex;flex-direction:row;">
-
-            <div><svg id="financial_history" style="width: 100%; height: 200px;"> </svg></div>
-            
-            <div style="margin-top:20px;">
-                <table style="width:100%; border-top:2px solid; table-layout:fixed;">
-                    <tbody>
-                        <tr>
-                            <td><strong>Total Revenue</strong></td>
-                            <td style="text-align:right;"><strong>${data.total_revenue}</strong></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Total Expenses</strong></td>
-                            <td style="text-align:right;"><strong>${data.total_expense}</strong></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </div>
-
-        <div style="margin-top:12px; padding-top:8px; border-top:1px solid;">
-            <strong>Annual Return</strong>
-            <span style="float:right;"><strong>${data.profit}</strong></span>
         </div>
     `;
 }
