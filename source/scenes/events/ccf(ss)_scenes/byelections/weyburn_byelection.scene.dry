@@ -8,7 +8,7 @@ max-visits: 1
 on-arrival: {!
     if (!Q.weyburn_campaigning) {Q.weyburn_campaigning = 0;  }
     if (!Q.weyburn_medicare) {Q.weyburn_medicare = 0;  }
-    Q.lps_weyburn_advantage = 9;
+    Q.lps_weyburn_advantage = 14;
     if (Q.party_names.ccf == 'SNDP') {
         Q.lps_weyburn_advantage += 4;
     }
