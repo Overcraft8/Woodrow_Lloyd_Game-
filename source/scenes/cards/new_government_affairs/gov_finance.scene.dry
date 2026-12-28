@@ -2,7 +2,7 @@ title: Finance
 new-page: true
 style: gov-scene
 on-display: {!
-    var width = 500;
+    var width = 250;
     var height = 500;
     var screenWidth = document.getElementById('content').offsetWidth;
     if (screenWidth < width - 50) {
@@ -95,7 +95,9 @@ title: Sales Tax Increase [+ add_five_budget +]
 subtitle: Levy a 1% increase on the provincial sales tax
 on-arrival: {!
 Q.sales_tax += 1; 
-Q.budget_f('revenue.taxes.sales_tax', 5); !}
+//Q.budget_f('revenue.taxes.sales_tax', 5); 
+Q.gov_budget.revenue.sales_tax += 5;
+!}
 
 
 @sales_tax_decrease
@@ -103,7 +105,9 @@ title: Sales Tax Decrease [+ five_budget +]
 subtitle: Implement a 1% decrease on the provincial sales tax
 on-arrival: {! 
 Q.sales_tax -= 1; 
-Q.budget_f('revenue.taxes.sales_tax', -5); !}
+//Q.budget_f('revenue.taxes.sales_tax', -5);
+Q.gov_budget.revenue.sales_tax -= 5; 
+!}
 
 
 @income_taxation
@@ -111,12 +115,14 @@ title: Income Tax Raise [+ add_five_budget +]
 view-if: year >= 1962
 subtitle: Raise a 1% surcharge on top of any existing provincial surcharges to personal income tax payable under the Income Tax Act. 
 on-arrival: {! 
-Q.budget_f('revenue.taxes.income_tax', 5); 
+//Q.budget_f('revenue.taxes.income_tax', 5);
+Q.gov_budget.revenue.income_tax += 5; 
 Q.income_tax += 1;
 Q.workers_ccf -= 4; 
 Q.new_middle_ccf -= 5; 
 Q.old_middle_ccf -= 4; 
-Q.farmers_ccf -= 3 !}
+Q.farmers_ccf -= 3 
+!}
 
 
 @corporate_taxation
@@ -124,7 +130,8 @@ title: Corporate Tax Raise [+ add_four_budget +]
 view-if: year >= 1962
 subtitle: Implement a 1% increase on corporate income tax under the Income Tax Act.
 on-arrival: {! 
-Q.budget_f('revenue.taxes.corporate_tax', 4); 
+//Q.budget_f('revenue.taxes.corporate_tax', 4); 
+Q.gov_budget.revenue.corporate_tax += 4;
 Q.corporate_tax += 1; 
 Q.new_middle_ccf -= 6; 
 Q.old_middle_ccf -= 6 
