@@ -1817,7 +1817,7 @@ Q.gov_budget = {
     revenue: {
         enterprises: {
             liquor: 14,
-            gfo: 0,
+            GFO: 0,
             sasktel_dividend: 0, 
             saskpower_dividend: 0,
             other: 2.5
@@ -1854,35 +1854,35 @@ Q.gov_budget = {
             ordinary: 6.6,
             capital: 2.2, 
         },
+        cooperative_development: 0.5,
         administration: {
             municipal_affairs: 9,
             justice: 8
         },
         debt_interest: 1,
-        industry_development: {
-            // Assistance to private businesses
-            private_assistance: {
-                oil_and_gas: 0,
-                potash: 0,
-                manufacturing: 0,
-                minerals: 0,
-                agriculture: 0,
-                lumber: 0,
-                fishing: 0,
-                utilities: 0
-            },
-
-            // For investments into crown corps
-            public_investment: {
-                oil_and_gas: 0,
-                potash: 0,
-                manufacturing: 0,
-                minerals: 0,
-                agriculture: 0,
-                lumber: 0,
-                fishing: 0,
-                utilities: 0
-            }
+        // Assistance to private businesses
+        private_assistance: {
+            oil_and_gas: 0,
+            potash: 0,
+            manufacturing: 0,
+            minerals: 0,
+            agriculture: 0,
+            lumber: 0,
+            fishing: 0,
+            utilities: 0, 
+            other: 0
+        },
+        // For investments into crown corps
+        public_investment: {
+            oil_and_gas: 0,
+            potash: 0,
+            manufacturing: 0,
+            minerals: 0,
+            agriculture: 0,
+            lumber: 0,
+            fishing: 0,
+            utilities: 0, 
+            other_corps: 0
         },
         other: 6
     },
@@ -1895,7 +1895,8 @@ Q.gov_budget = {
             saskminerals: 0.3, 
             timber_board: 0.2, 
             stc: 0.1, 
-            saskair: 0.05
+            saskair: 0.03, 
+            other_corps: 2.3
         }, 
         // Not used for now?
         dividend_payout: {
@@ -1905,7 +1906,8 @@ Q.gov_budget = {
             saskminerals: 0, 
             timber_board: 0, 
             stc: 0, 
-            saskair: 0.05
+            saskair: 0.05, 
+            other_corps: 0
         }
     }
 };
@@ -1919,7 +1921,6 @@ Q.round_one = function(value) {
     return Math.round((value + Number.EPSILON) * 10) / 10;
 };
 
-// Keep precision for small half-monthly changes
 Q.round_six = function(value) {
     return Number(value.toFixed(6));
 };
@@ -1965,6 +1966,7 @@ Q.full_cc_names = {
     'sgio' : 'Saskatchewan Government Insurance Office', 
     'saskminerals' : 'Saskatchewan Minerals', 
     'timber_board' : 'Saskatchewan Forestry Products', 
+    'other_corps' : 'Other Corporations', 
     'saskfisheries' : 'Saskatchewan Fish Products'
 };
 
@@ -1978,6 +1980,7 @@ Q.short_cc_names = {
     'sgio' : 'SGIO', 
     'saskminerals' : 'SaskMinerals', 
     'timber_board' : 'Timber Board', 
+    'other_corps' : 'Other Corporations'
 };
 
 Q.cc_growth = {
@@ -1988,6 +1991,7 @@ Q.cc_growth = {
     'sgio' : 0.2,
     'saskminerals' : 0.2,
     'timber_board' : 0.04,
+    other: 0.02
 }; 
 
 Q.update_cc_earnings = function() {
@@ -1996,7 +2000,7 @@ Q.update_cc_earnings = function() {
 
     Object.keys(Q.cc_growth).forEach(function(cc) {
 
-        // Convert annual growth into a half-monthly rate
+        // Convert projected annual growth into a half-monthly rate
         var growth = Math.pow(
             1 + Q.cc_growth[cc],
             1 / Q.HALF_MONTHS_PER_YEAR
@@ -2078,8 +2082,7 @@ Q.industry_development = function() {
         var public_share = ownership / 10;
         var private_share = 1 - public_share;
 
-        // --------------------------------
-        // 1. Private enterprise growth
+        //Private enterprise growth
 
         var base_growth = Math.pow(
             Q.industry_growth[industry],
@@ -2097,7 +2100,7 @@ Q.industry_development = function() {
             private_share *
             tax_effect;
 
-        // Government assistance to private businesses (1 budget = 0.2%)
+        // encouragement by gov. (1 budget = 0.2%)
         // Accounting for 24 half-monthly
 
         var subsidy_growth =
@@ -2161,7 +2164,7 @@ Q.update_business_climate = function() {
         total_assistance += assistance[industry];
     });
 
-    // Subsidizing businesses helps them
+    // Subsidizing businesses makes them like the climate better
     // Divided for 24 half-monthly
     var assistance_effect = Q.half_monthly_amount(
         total_assistance * 0.15

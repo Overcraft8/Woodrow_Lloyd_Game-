@@ -19,13 +19,13 @@ on-arrival: northern_qol += 0.1; indigenous_ccf += 4; workers_ccf += 3; unemploy
 @northern_qol
 title: Raise Northern Living Standards
 subtitle: Implement wide-ranging policies in the north to raise the standard of living including co-operative housing programs, local road improvements, and the renovation of public buildings
-on-arrival: northern_qol += 0.2; indigenous_ccf += 6; workers_ccf += 1
+on-arrival: northern_qol += 0.2; indigenous_ccf += 6; workers_ccf += 1; gov_budget.expenditure.welfare += 0.5; gov_budget.expenditure.public_works.capital += 0.3; gov_budget.expenditure.public_works.ordinary += 0.2
 
 
 @northern_education
-title: Improve the Northern Education System
+title: Improve the Northern Education System [+ one_budget +]
 subtitle: The North suffers from lack of high school access, counseling, and vocational training which must be improved in order to provide opportunities for Northerners outside of manual labor
-on-arrival: northern_qol += 0.2; indigenous_ccf += 3;
+on-arrival: northern_qol += 0.2; indigenous_ccf += 3; gov_budget.expenditure.education += 1;
 
 
 @north_economic

@@ -14,7 +14,7 @@ on-arrival: {!
     Q.government_tabs = `<div class="tab_container">
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('gov_finance');">Finance</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('gov_economy');">Economy</button>
-    <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_north');">The North</button>
+    <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('gov_north');">The North</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_agriculture');">Agriculture</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_social');">Social</button>
     <button class="tab_button" onclick="window.dendryUI.dendryEngine.goToScene('lloyd_government.gov_return');">Back</button> 
@@ -49,24 +49,43 @@ style: gov-scene
 - @support_agriculture_coops
 
 @SaskLandBank
-title: Saskatchewan Land Bank
+title: Saskatchewan Land Bank [+ three_budget +]
 subtitle: Approve the commission of a Saskatchewan “Land Bank” with a mandate to purchase retiring farmer’s land and lease it back at affordable rates to young startup farmers.
-on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 2; budget -= 2
+on-arrival: {! 
+Q.economic_growth += 0.2; 
+Q.unemployment -= 0.1; 
+Q.farmers_ccf += 2; 
+Q.gov_budget.expenditure.public_investment.other_corps += 3;
+!}
 
 @Northern_Agriculture
-title: Open up Northern Lands
+title: Open up Northern Lands [+ one_budget +]
 subtitle: Open up new land in the north for agricultural production
-on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 3; budget -= 1
+on-arrival: {! 
+Q.economic_growth += 0.2; 
+Q.unemployment -= 0.1; 
+Q.farmers_ccf += 3; 
+Q.gov_budget.expenditure.agriculture.capital += 1;
+!}
 
 @land_limits
-title: Impose limits on foreign and non-resident agricultural land ownership
-subtitle: Prohibit non-resident Canadians from owning land worth more than an aggregate of $15,000; limit non-Canadians to 10 acres and non-resident Canadians to 320 acres
-on-arrival: economic_growth += 0.2; unemployment -= 0.1; farmers_ccf += 4
+title: Impose limits on foreign and non-resident agricultural land ownership [+ one_budget +]
+subtitle: Prohibit non-resident Canadians from owning land worth more than an aggregate of $15,000. Limit non-Canadians to 10 acres and non-resident Canadians to 320 acres
+on-arrival: {! 
+Q.economic_growth -= 0.2; 
+Q.unemployment -= 0.1; 
+Q.farmers_ccf += 4;
+Q.gov_budget.expenditure.agriculture.ordinary += 1;
+!}
 
 @support_agriculture_coops
-title: Help Finance Cooperative Farms
-subtitle: Revitalize the co-operative farm operations implemented after World War Two with generous grants and loans to new co-operative farm operations; set aside crownland for endeavouring co-operatives
-on-arrival: economic_growth += 0.1; unemployment -= 0.1; farmers_ccf += 2
+title: Help Finance Cooperative Farms [+ one_budget +]
+subtitle: Revitalize the co-operative farm operations implemented after World War Two with generous grants and loans to new co-operative farm operations. Set aside crownland for endeavouring co-operatives
+on-arrival: {! 
+Q.unemployment -= 0.1; 
+Q.farmers_ccf += 2; 
+Q.gov_budget.expenditure.cooperative_development += 1;
+!}
 
 
 # Create a mandatory single desk marketing agency for the sale of hogs 
@@ -91,28 +110,45 @@ style: gov-scene
 - @beautification
 - @provincial_parks
 
-
 @womens_rights
-title: Addressing Women's issues
-subtitle: Women have historically played a central role in Saskatchewan, as farm-wives, labourers, mothers, etc. It is only natural that we should address issues which plague them including harassment, discrimination, the pay gap, and the lack of maternity leave <br> -1 budget
+title: Addressing Women's issues [+ one_budget +]
+subtitle: Women have historically played a central role in Saskatchewan, as farm-wives, labourers, mothers, etc. It is only natural that we should address issues which plague them including harassment, discrimination, the pay gap, and the lack of maternity leave
 on-arrival: {!
     for (var c of Q.classes) {
         Q[c + '_ccf'] += 1;
     }
     Q.farmers_ccf += 1;
     Q.budget -= 1;
+    Q.gov_budget.expenditure.social_welfare += 1;
 !}
 
 @housing_corp
-title: A Housing Crown
+title: A Housing Crown [+ two_budget +]
 subtitle: Establish a Crown corporation responsible for constructing and managing affordable housing, particularly for low-income families and elderly residents.
+on-arrival: {!
+    Q.gov_budget.expenditure.public_investment.other_corps += 2;
+    Q.indigenous_ccf += 2; 
+    Q.workers_ccf += 2;
+!}
 
 
 @beautification
-title: Beautification
+title: Beautification [+ one_budget +]
 subtitle: “Beautify” the major streets and avenues of Saskatoon, Regina, and various small towns 
+on-arrival: {!
+    Q.gov_budget.expenditure.public_works.capital += 1
+    Q.old_middle_ccf += 2; 
+    Q.new_middle_ccf += 3;
+    Q.workers_ccf += 1;
+!}
 
 @provincial_parks
-title: Expanding Provincial Parks and Conservation Areas
+title: Expanding Provincial Parks and Conservation Areas [+ one_budget +]
 subtitle: Set aside land for conservation and provincial parks; develop public recreational facilities in rural areas
+on-arrival: {!
+    Q.gov_budget.expenditure.other += 1
+    Q.new_middle_ccf += 2;
+    Q.farmers_ccf -= 2; 
+    Q.old_middle_ccf -= 2; 
+!}
 

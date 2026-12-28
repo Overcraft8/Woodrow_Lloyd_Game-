@@ -222,7 +222,7 @@ Saskatchewan Power Corporation and Saskatchewan Government Telephones
 @gfo_dividend
 subtitle: This includes SaskMinerals, STC, the Timber Board, etc. 
 on-arrival: {!
-    Q.gov_budget.revenue.enterprises.gfo = Q.gfo_dividend; 
+    Q.gov_budget.revenue.enterprises.GFO = Q.gfo_dividend; 
     Q.gfo_dividend_cashed = true; 
 !}
 choose-if: gfo_dividend_cashed = false
