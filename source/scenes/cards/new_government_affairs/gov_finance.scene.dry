@@ -68,6 +68,8 @@ on-arrival: {!
 
 [+ gov_budget_display +]
 
+[+ final_budget_display +]
+
 <hr>
 
 Remaining Surplus (Last Year): [+ budget +]
