@@ -120,9 +120,9 @@ function render_budget(data) {
 
 
     Q.final_budget_display = `
-        <div style="display:flex;flex-direction:row;">
+        <div style="display:flex;flex-direction:row;border:2px inset black;padding:8px;">
 
-            <div><svg id="financial_history" style="width: 100%; height: 200px;"></svg></div>
+            <div><svg id="financial_history" style="width: 200px; height: 200px;"></svg></div>
             
             <div style="margin-top:20px;">
                 <table style="width:100%; border-top:2px solid; table-layout:fixed;">
@@ -136,8 +136,8 @@ function render_budget(data) {
                             <td style="text-align:right;"><strong>${data.total_expense}</strong></td>
                         </tr>
                         <tr>
-                            <td><strong>Annual Return</strong></td>
-                            <td style="text-align:right;"><strong>${data.profit}</strong></td>
+                            <td style="border-top:dotted;"><strong>Annual Return</strong></td>
+                            <td style="text-align:right;border-top:dotted;"><strong>${data.profit}</strong></td>
                         </tr>
                     </tbody>
                 </table>
