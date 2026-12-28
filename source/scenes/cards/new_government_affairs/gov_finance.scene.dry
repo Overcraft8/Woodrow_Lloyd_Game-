@@ -1,6 +1,39 @@
 title: Finance
 new-page: true
 style: gov-scene
+on-display: {!
+    var width = 500;
+    var height = 500;
+    var screenWidth = document.getElementById('content').offsetWidth;
+    if (screenWidth < width - 50) {
+        width = screenWidth - 50;
+        height = width;
+        document.getElementById("assembly").style.height = screenWidth/2 + "px";
+    }
+
+    var economicMetrics = ['expenditure', 'revenue'];
+    var dataMin = d3.min(Q.financial_records, d =>
+        d3.min(economicMetrics, metric => Number(d[metric]))
+    );
+    var dataMax = d3.max(Q.financial_records, d =>
+        d3.max(economicMetrics, metric => Number(d[metric]))
+    );
+
+    var lines_3 = d3.linegraph(true, true,
+            economicMetrics,
+            {
+                'expenditure': '#FF0000',
+                'revenue': '#008000'
+            },
+            {
+                'expenditure': 'Expenditure',
+                'revenue': 'Revenue'
+            },
+            dataMax + 5, dataMin - 5, 21);
+
+    lines_3.width(width).height(300);
+    d3.select("#financial_history").datum(Q.economic_records).call(lines_3);
+!}
 on-arrival: {!
 
     Q.gov_budget_display = window.Budget();
@@ -38,6 +71,8 @@ on-arrival: {!
 <hr>
 
 Remaining Surplus (Last Year): [+ budget +]
+
+{!<svg id="financial_history" style="width: 100%; height: 200px;"> </svg>!}
 
 = Taxes
 
