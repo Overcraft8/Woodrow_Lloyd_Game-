@@ -15,7 +15,7 @@ function get_sum(obj) {
 window.calculate_budget = function() {
 
     var Q = window.dendryUI.dendryEngine.state.qualities;
-    
+
     var budget = Q.gov_budget;
 
     var revenue = budget.revenue;
@@ -147,19 +147,25 @@ function render_budget(data) {
             </div>
         </div>
 
-        <div style="margin-top:20px;">
-            <table style="width:100%; border-top:2px solid; table-layout:fixed;">
-                <tbody>
-                    <tr>
-                        <td><strong>Total Revenue</strong></td>
-                        <td style="text-align:right;"><strong>${data.total_revenue}</strong></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Total Expenses</strong></td>
-                        <td style="text-align:right;"><strong>${data.total_expense}</strong></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div style="display:flex;flex-direction:row;">
+
+            <div><svg id="financial_history" style="width: 100%; height: 200px;"> </svg></div>
+            
+            <div style="margin-top:20px;">
+                <table style="width:100%; border-top:2px solid; table-layout:fixed;">
+                    <tbody>
+                        <tr>
+                            <td><strong>Total Revenue</strong></td>
+                            <td style="text-align:right;"><strong>${data.total_revenue}</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Total Expenses</strong></td>
+                            <td style="text-align:right;"><strong>${data.total_expense}</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
         </div>
 
         <div style="margin-top:12px; padding-top:8px; border-top:1px solid;">

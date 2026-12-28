@@ -72,13 +72,11 @@ on-arrival: {!
 
 Remaining Surplus (Last Year): [+ budget +]
 
-{!<svg id="financial_history" style="width: 100%; height: 200px;"> </svg>!}
-
 = Taxes
 
 Sales Tax: [+ sales_tax +]%
 
-[? if year >= 1962 : Income Tax Surcharge: [+ income_tax +]% ?]
+[? if year >= 1962 : Income Tax: [+ income_tax +]% ?]
 
 [? if year >= 1962 : Corporate Tax: [+ corporate_tax +]% ?]
 
@@ -193,13 +191,9 @@ on-arrival: {!
 style: gov-scene
 new-page: true
 
-= Government Finance Office
+= Government Finance Office Corporations
 
 The Government Finance Office administers the dividend contributions of the provincial Crown Corporations, excluding Saskatchewan Power Corporation and Saskatchewan Government Telephones. During the Douglas government, the GFO paid in a regular $1 million dividend to the treasury annually. 
-
-Saskatchewan Power Corporation and Saskatchewan Government Telephones 
-
-= Government Finance Office Corporations
 
 <table class="generic-table">
     <thead>
@@ -229,10 +223,16 @@ Saskatchewan Power Corporation and Saskatchewan Government Telephones
             <td>SaskAir</td>
             <td>$[+ gov_budget.Crown_Corporations.net_earnings.saskair +]m</td>
         </tr>
+        <tr>
+            <td>Other Corporations</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.other_corps +]m</td>
+        </tr>
     </tbody>
 </table>
 
 = Independently Managed Corporations
+
+Saskatchewan Power Corporation and Saskatchewan Government Telephones, once under the purview of the GFO, have been made largely independent of it, in part to make use of benefical financial strategum. 
 
 <table class="generic-table">
     <thead>
@@ -262,7 +262,6 @@ Saskatchewan Power Corporation and Saskatchewan Government Telephones
 
 
 @gfo_dividend
-subtitle: This includes SaskMinerals, STC, the Timber Board, etc. 
 on-arrival: {!
     Q.gov_budget.revenue.enterprises.GFO = Q.gfo_dividend; 
     Q.gfo_dividend_cashed = true; 

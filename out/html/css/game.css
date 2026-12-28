@@ -1287,3 +1287,7 @@ a.status_panel_info {
     outline: 2px solid white;
     outline-offset: 2px;
 }
+
+.party-label {
+  cursor: default;
+}
