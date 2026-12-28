@@ -96,7 +96,7 @@ subtitle: Levy a 1% increase on the provincial sales tax
 on-arrival: {!
 Q.sales_tax += 1; 
 //Q.budget_f('revenue.taxes.sales_tax', 5); 
-Q.gov_budget.revenue.sales_tax += 5;
+Q.gov_budget.revenue.taxes.sales_tax += 5;
 !}
 
 
@@ -106,7 +106,7 @@ subtitle: Implement a 1% decrease on the provincial sales tax
 on-arrival: {! 
 Q.sales_tax -= 1; 
 //Q.budget_f('revenue.taxes.sales_tax', -5);
-Q.gov_budget.revenue.sales_tax -= 5; 
+Q.gov_budget.revenue.taxes.sales_tax -= 5; 
 !}
 
 
@@ -116,7 +116,7 @@ view-if: year >= 1962
 subtitle: Raise a 1% surcharge on top of any existing provincial surcharges to personal income tax payable under the Income Tax Act. 
 on-arrival: {! 
 //Q.budget_f('revenue.taxes.income_tax', 5);
-Q.gov_budget.revenue.income_tax += 5; 
+Q.gov_budget.revenue.taxes.income_tax += 5; 
 Q.income_tax += 1;
 Q.workers_ccf -= 4; 
 Q.new_middle_ccf -= 5; 
@@ -131,7 +131,7 @@ view-if: year >= 1962
 subtitle: Implement a 1% increase on corporate income tax under the Income Tax Act.
 on-arrival: {! 
 //Q.budget_f('revenue.taxes.corporate_tax', 4); 
-Q.gov_budget.revenue.corporate_tax += 4;
+Q.gov_budget.revenue.taxes.corporate_tax += 4;
 Q.corporate_tax += 1; 
 Q.new_middle_ccf -= 6; 
 Q.old_middle_ccf -= 6 
