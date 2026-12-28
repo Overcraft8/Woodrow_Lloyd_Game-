@@ -1802,7 +1802,7 @@ Q.economic_direction = 'Douglas Model';
 
 Q.business_climate = 75;
 
-// BUDGET
+// Budget
 // For fiscal year ended March 31, 1962
 
 // Half-monthly calculations: 24 periods per year
@@ -1810,8 +1810,7 @@ Q.HALF_MONTHS_PER_YEAR = 24;
 
 
 // ================================================
-// GOVERNMENT BUDGET
-// Figures are annual amounts.
+// gov budget
 // ================================================
 
 Q.gov_budget = {
@@ -1915,7 +1914,7 @@ Q.gov_budget = {
 
 
 // ================================================
-// ROUNDING
+// rounding
 // ================================================
 
 Q.round_one = function(value) {
@@ -1933,7 +1932,7 @@ Q.half_monthly_amount = function(value) {
 
 
 // ================================================
-// BUDGET FUNCTION
+// Budget function
 // ================================================
 
 Q.budget_f = function(budget_path, num) {
@@ -1956,7 +1955,7 @@ Q.budget_f = function(budget_path, num) {
 
 
 // ================================================
-// CROWN CORPORATIONS
+// Crowns
 // ================================================
 
 Q.full_cc_names = {

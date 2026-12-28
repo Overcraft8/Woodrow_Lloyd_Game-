@@ -1,31 +1,56 @@
 
 
 
-Budget = function() {
-
-    Q = window.dendryUI.dendryEngine.state.qualities;
-
-    var budget = Q.gov_budget;
-
-    var crown_revenue = budget.revenue ?? {};
-    var crown_expense = budget.expenditure ?? {};
-
-    function format_name(name) {
-        return Q.short_cc_names?.[name] ||
-            name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+function get_sum(obj) {
+    if (typeof obj === 'object') {
+        return Object.values(obj).reduce(
+            (sum, value) => sum + get_sum(value), 0
+        );
     }
 
-    function sum_values(obj) {
-        if (obj === null || obj === undefined) return 0;
+    return Number(obj);
+}
 
-        if (typeof obj === 'object') {
-            return Object.values(obj).reduce(
-                (sum, value) => sum + sum_values(value), 0
-            );
-        }
 
-        var amount = Number(obj);
-        return Number.isFinite(amount) ? amount : 0;
+window.calculate_budget = function() {
+
+    var Q = window.dendryUI.dendryEngine.state.qualities;
+    
+    var budget = Q.gov_budget;
+
+    var revenue = budget.revenue;
+    var expenditure = budget.expenditure;
+
+    var total_revenue = get_sum(revenue);
+    var total_expense = get_sum(expenditure);
+
+    Q.total_revenue = total_revenue; 
+    Q.total_expenditure = total_expense;
+
+    var profit = Math.round(
+        (budget.profit ?? budget.Profit ?? (total_revenue - total_expense)) * 10
+    ) / 10;
+
+    Q.total_revenue = total_revenue;
+    Q.total_expense = total_expense;
+
+    return {
+        revenue,
+        expenditure,
+        total_revenue,
+        total_expense,
+        profit
+    };
+}
+
+
+function render_budget(data) {
+
+    var Q = window.dendryUI.dendryEngine.state.qualities;
+
+    function format_name(name) {
+        return Q.short_cc_names[name] ||
+            name.replaceAll('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
     }
 
     function generate_rows(obj, type, depth = 0) {
@@ -35,13 +60,10 @@ Budget = function() {
 
         Object.entries(obj).forEach(([name, value]) => {
 
-            if (value === null || value === undefined) return;
-
             if (typeof value === 'object') {
 
-                if (sum_values(value) === 0) return;
-
-                var subtotal = sum_values(value);
+                var subtotal = get_sum(value);
+                if (subtotal === 0) return;
 
                 html += `
                     <tr>
@@ -54,17 +76,10 @@ Budget = function() {
                                     border-bottom:1px solid rgba(128,128,128,0.2);
                                 ">
                                     <strong>${format_name(name)}</strong>
-                                    <strong style="float:right;">
-                                        ${subtotal}
-                                    </strong>
+                                    <strong style="float:right;">${subtotal}</strong>
                                 </summary>
-                                <div style="
-                                    padding-left:${12 + depth * 12}px;
-                                ">
-                                    <table style="
-                                        width:100%;
-                                        table-layout:fixed;
-                                    " class="budget_table">
+                                <div style="padding-left:${12 + depth * 12}px;">
+                                    <table style="width:100%; table-layout:fixed;" class="budget_table">
                                         <tbody>
                                             ${generate_rows(value, type, depth + 1)}
                                         </tbody>
@@ -77,8 +92,7 @@ Budget = function() {
 
             } else {
 
-                // Skip zero-valued entries
-                if (Number(value) === 0) return;
+                if (value === 0) return;
 
                 html += `
                     <tr style="font-size:0.85em;">
@@ -101,81 +115,61 @@ Budget = function() {
         return html;
     }
 
-    var total_revenue = sum_values(crown_revenue);
-    var total_expense = sum_values(crown_expense);
-
-    var revenue_rows = generate_rows(crown_revenue, 'revenue');
-    var expense_rows = generate_rows(crown_expense, 'expense');
-
-    var profit = Math.round((budget.profit ?? budget.Profit ?? (total_revenue - total_expense)) * 10) / 10;
+    var revenue_rows = generate_rows(data.revenue, 'revenue');
+    var expense_rows = generate_rows(data.expenditure, 'expense');
 
     return `
-
-        <div style="
-            display:flex;
-            gap:15px;
-            width:100%;
-            flex-wrap:wrap;">
+        <div style="display:flex; gap:15px; width:100%; flex-wrap:wrap;">
             <div style="flex:1; min-width:220px;">
                 <h3>Revenue</h3>
-                <table style="width:100%; table-layout:fixed;"
-                    class="budget_table">
+                <table style="width:100%; table-layout:fixed;" class="budget_table">
                     <thead>
                         <tr>
                             <th style="text-align:left;">Source</th>
                             <th style="text-align:right;">Amount</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        ${revenue_rows}
-                    </tbody>
+                    <tbody>${revenue_rows}</tbody>
                 </table>
             </div>
+
             <div style="flex:1; min-width:220px;">
                 <h3>Expenses</h3>
-                <table style="width:100%; table-layout:fixed;"
-                    class="budget_table">
+                <table style="width:100%; table-layout:fixed;" class="budget_table">
                     <thead>
                         <tr>
                             <th style="text-align:left;">Purpose</th>
                             <th style="text-align:right;">Amount</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        ${expense_rows}
-                    </tbody>
+                    <tbody>${expense_rows}</tbody>
                 </table>
             </div>
         </div>
+
         <div style="margin-top:20px;">
-            <table style="
-                width:100%;
-                border-top:2px solid;
-                table-layout:fixed;">
+            <table style="width:100%; border-top:2px solid; table-layout:fixed;">
                 <tbody>
                     <tr>
                         <td><strong>Total Revenue</strong></td>
-                        <td style="text-align:right;">
-                            <strong>${total_revenue}</strong>
-                        </td>
+                        <td style="text-align:right;"><strong>${data.total_revenue}</strong></td>
                     </tr>
                     <tr>
                         <td><strong>Total Expenses</strong></td>
-                        <td style="text-align:right;">
-                            <strong>${total_expense}</strong>
-                        </td>
+                        <td style="text-align:right;"><strong>${data.total_expense}</strong></td>
                     </tr>
                 </tbody>
             </table>
         </div>
-        <div style="
-            margin-top:12px;
-            padding-top:8px;
-            border-top:1px solid;">
+
+        <div style="margin-top:12px; padding-top:8px; border-top:1px solid;">
             <strong>Annual Return</strong>
-            <span style="float:right;">
-                <strong>${profit}</strong>
-            </span>
+            <span style="float:right;"><strong>${data.profit}</strong></span>
         </div>
     `;
+}
+
+
+Budget = function() {
+    return render_budget(window.calculate_budget());
 };

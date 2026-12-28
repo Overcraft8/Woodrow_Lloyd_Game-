@@ -220,6 +220,10 @@ if (Q.month_actions >= 1) {
                              'inflation': Q.inflation,
                              'unemployment': Q.unemployed, 
                              'economic_growth': Q.economic_growth});
+    window.calculate_budget();
+    Q.financial_records.push({'date': new Date(Q.year, Q.month - 1),
+                             'expenditure': Q.total_expenditure,
+                             'revenue': Q.total_revenue});
     // change economic stats...
     // we're basically implicity drawing a Philips curve
     // budget deficits lead to some inflation
