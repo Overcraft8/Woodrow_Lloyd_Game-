@@ -169,7 +169,7 @@ const tooltipList = [{
 },
 {
     searchString: "Progressive Conservatism", 
-    explanationText: "The Tories in Saskatchewan have, since the collapse of their last government in 1934, provided somewhat of a middle-ground between the Liberal and CCF parties. There remains a substantial 'Red Tory' tendency in the party that has manifested in a more paternalistic view of the relationship between the government and it's citiens. Thus, the party had been advocating a public medical system as early as 1938. Under Pederson, the party has renewed calls for resource development with a railway line to Churchill, Manitoba, through the provincial government if necessary. Additionally, they would eliminate the sales tax on select children's products. Still, traditional fiscal conservatism is exemplified in their plank to reduce the number of MLAs to 40 members. "
+    explanationText: "The Tories in Saskatchewan have, since the collapse of their last government in 1934, provided somewhat of a middle-ground between the Liberal and CCF parties. They have been primarily under the leadership of moderate and 'Red Tory' leaders. Thus, the party had accepted in principle government-sponsored universal healthcare. Under Pederson, the party has renewed calls for resource development with a railway line to Churchill, Manitoba, through the provincial government if necessary. Additionally, they would eliminate the sales tax on select children's products. Still, traditional fiscal conservatism is exemplified in their plank to reduce the number of MLAs to 40 members. "
 },
 // Companies
 {
@@ -231,11 +231,11 @@ const colourList = [{
         style: "color: #7e741ab3; font-weight: bold;"
     },
     {
-        word: "PCPS", 
+        word: ["PCPS", 'PCs', 'YPC'], 
         style: "color: #0055A5; font-weight: bold;"
     },
     {
-        word: ["SCPS", 'Social Credit', 'Socred', 'social credit', 'socred'], 
+        word: ["SCPS", 'Social Credit', 'Socred', 'Socreds', 'social credit', 'socred'], 
         style: "color: #49be39; font-weight: bold;"
     },
     // Federal Parties

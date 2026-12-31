@@ -214,8 +214,8 @@ The Government Finance Office administers the dividend contributions of the prov
             <td>$[+ gov_budget.Crown_Corporations.net_earnings.saskminerals +]m</td>
         </tr>
         <tr>
-            <td>Timber Board</td>
-            <td>$[+ gov_budget.Crown_Corporations.net_earnings.timber_board +]m</td>
+            <td>Saskatchewan Forest Products</td>
+            <td>$[+ gov_budget.Crown_Corporations.net_earnings.sask_forest_products +]m</td>
         </tr>
         <tr>
             <td>STC</td>

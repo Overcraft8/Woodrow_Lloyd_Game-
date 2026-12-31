@@ -1893,7 +1893,7 @@ Q.gov_budget = {
             sasktel: 5, 
             sgio: 0.5, 
             saskminerals: 0.3, 
-            timber_board: 0.2, 
+            sask_forest_products: 0.2, 
             stc: 0.1, 
             saskair: 0.03, 
             other_corps: 2.3
@@ -1904,7 +1904,7 @@ Q.gov_budget = {
             sasktel: 0, 
             sgio: 0, 
             saskminerals: 0, 
-            timber_board: 0, 
+            sask_forest_products: 0, 
             stc: 0, 
             saskair: 0.05, 
             other_corps: 0
@@ -1965,9 +1965,8 @@ Q.full_cc_names = {
     'saskair' : 'Saskatchewan Government Airways', 
     'sgio' : 'Saskatchewan Government Insurance Office', 
     'saskminerals' : 'Saskatchewan Minerals', 
-    'timber_board' : 'Saskatchewan Forestry Products', 
+    'sask_forest_products' : 'Saskatchewan Forestry Products', 
     'other_corps' : 'Other Corporations', 
-    'saskfisheries' : 'Saskatchewan Fish Products'
 };
 
 
@@ -1979,7 +1978,7 @@ Q.short_cc_names = {
     'saskair' : 'SaskAir', 
     'sgio' : 'SGIO', 
     'saskminerals' : 'SaskMinerals', 
-    'timber_board' : 'Timber Board', 
+    'sask_forest_products' : 'Saskatchewan Forest Products', 
     'other_corps' : 'Other Corporations'
 };
 
@@ -1990,7 +1989,7 @@ Q.cc_growth = {
     'saskair' : 0.05,
     'sgio' : 0.2,
     'saskminerals' : 0.2,
-    'timber_board' : 0.04,
+    'sask_forest_products' : 0.04,
     other: 0.02
 }; 
 
@@ -2026,7 +2025,7 @@ Q.find_gfo_dividend = function() {
     Q.gfo_earnings =
         earnings.sgio +
         earnings.saskminerals +
-        earnings.timber_board +
+        earnings.sask_forest_products +
         earnings.stc;
 
     Q.gfo_dividend = 0;

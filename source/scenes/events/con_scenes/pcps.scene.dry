@@ -1,0 +1,24 @@
+title: The Progressive Conservative Alternative
+new-page: true
+subtitle: Trekking the middle ground
+tags: event
+view-if: year = 1962 and month = 1
+max-visits: 1
+face-image: img/portraits/PedersonMartin.jpg
+
+= The PC Alternative
+
+It is perhaps the best time to be a Saskatchewan Tory since the days of Premier Anderson. The party has been on an upward trajectory ever since the 'native son' and now Prime Minister Diefenbaker carried 15 of Saskatchewan's Federal 16 seats in 1958. In the 1960 provincial election, Martin Pederson carried the party to a respectable 14% of the vote on a program which emphasized the need to revitalize rural Saskatchewan and contained various social assistance proposals such as a $10 supplement to seniors and the expansion of secondary education programs. 
+
+Since then, the PCPS strategy has been to build up rural support, hopefully rubbing off of Diefenbaker's folksy persona that has done the federal PC party wonders. They have been careful not to tread too right or left-wing, hoping to capture both Liberal and CCF voters. The PCs have also made advances with their party machinery, exemplified in rising membership numbers and new YPC groups. It is increasingly likely the upcoming election will be a three-way struggle between the Liberals, PCs, and [+ party_names.ccf +].
+
+- @denounce_tories: Denounce the Tories
+- @silent_tories: Let's not Focus too much on the PCs
+
+@denounce_tories
+subtitle: The Tories may be a genuine threat after all
+on-arrival: workers_pcps -= 2; farmers_pcps -= 1; new_middle_pcps -= 2;
+
+@silent_tories
+subtitle: A strong Tory vote may vote-split the Liberals
+on-arrival: workers_pcps += 2; farmers_pcps += 4; new_middle_pcps += 2; old_middle_pcps += 2;

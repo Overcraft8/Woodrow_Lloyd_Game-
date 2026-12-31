@@ -133,7 +133,7 @@ telecom_lines.jpg - https://www.insulators.info/pictures/?id=675207949
 
 
 // ------------------------------------
-// Usask
+// URegina Encyclopedia of Saskatchewan
 // ------------------------------------
 
 Sask_CCL.jpg - https://www.esask.uregina.ca/entry/saskatchewan_federation_of_labour_sfl.html
@@ -144,6 +144,7 @@ ipsco.jpg - https://esask.uregina.ca/entry/ipsco_inc.html
 air_ambulance.jpg - https://www.esask.uregina.ca/entry/air_ambulance.html
 DaviesBill.jpg - https://www.esask.uregina.ca/entry/davies_william_gwynne_1916-99.html
 esterhazy_potash.jpg - https://www.esask.uregina.ca/entry/potash_industry.html
+PedersonMartin.jpg - https://www.esask.uregina.ca/entry/pederson_martin_peder_1921-2001.php
 
 
 // ------------------------------------
@@ -176,6 +177,7 @@ https://medium.com/%40rylee8ann/the-last-ccf-member-of-parliament-a6f69bca628f
 lloyd_v_md.png - https://www.saskarchives.com/sites/default/files/2022-09/doctor_strike_1962_combined_learning_package.pdf
 innovation_place.png - https://investsk.ca/why-saskatchewan/world-class-research-development/
 coop_refinery.jpg - https://www.fuel.crs/consumer/detail/90-years-of-fuelling-western-canada
+KellnMartin.jpg - https://www.cbc.ca/player/play/video/1.3593248
 
 erikawittlieb-prairie-2667599.jpg - Erika Wittlieb, https://pixabay.com/photos/prairie-sky-grass-field-2667599/
 
