@@ -13,8 +13,7 @@ on-arrival: {!
         Q.federal_map = svg;
     });
 !}
-
-# face-image: img/misc_photos/crescent_park.jpg
+face-image: img/portraits/Dief1962.jpg
 
 = 1962 Federal Election
 
@@ -36,16 +35,7 @@ on-display: {!
         "seats": 19,
         "bench": 0
     },
-];
-if (Q.sapd_formed && Q.sapd_seats) {
-    data.push({
-            "id": "sapd",
-            "legend": "SAPD",
-            "name": "SAPD",
-            "seats": Math.round(Q.sapd_r * 0.6),
-            "bench": 0
-            });
-}
+]
 
 data = data.concat([
     {
@@ -60,7 +50,7 @@ data = data.concat([
         "legend": "PC",
         "name": "PC",
         "seats": 116, 
-        "bench": Q.pcps_in_government
+        "bench": 1
     },
     {
         "id": "scps",
@@ -68,7 +58,6 @@ data = data.concat([
         "name": "SCPS",
         "seats": 30, 
         "bench": 0
-        /* "seats": Math.round(Q.scps_r * 0.6), */
     },
 ]);
 
@@ -85,20 +74,20 @@ Q.time_since_last_election = 0;
 window.westminster('assembly', true, data);
 
 // Progressive Conservatives
-window.customgeneratebar(37.22, "#174478", "#367fc4", "pc_vote", '');
-window.customgeneratebar(43.77, "#174478", "#367fc4", "pc_seats", '');
+window.customgeneratebar(37.22, "#174478", "#367fc4", "pc_vote", 'vote');
+window.customgeneratebar(43.77, "#174478", "#367fc4", "pc_seats", 'seats');
 
 // Liberals
-window.customgeneratebar(36.97, "#a51c30", "#e34b59", "lib_vote", '');
-window.customgeneratebar(37.35, "#a51c30", "#e34b59", "lib_seats", '');
+window.customgeneratebar(36.97, "#a51c30", "#e34b59", "lib_vote", 'vote');
+window.customgeneratebar(37.35, "#a51c30", "#e34b59", "lib_seats", 'seats');
 
 // NDP
-window.customgeneratebar(13.57, "#c45a12", "#f28b35", "ndp_vote", '');
-window.customgeneratebar(7.16, "#c45a12", "#f28b35", "ndp_seats", '');
+window.customgeneratebar(13.57, "#c45a12", "#f28b35", "ndp_vote", 'vote');
+window.customgeneratebar(7.16, "#c45a12", "#f28b35", "ndp_seats", 'seats');
 
 // Social Credit
-window.customgeneratebar(11.62, "#466d16", "#6ec732", "socred_vote", '');
-window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
+window.customgeneratebar(11.62, "#466d16", "#6ec732", "socred_vote", 'vote');
+window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", 'seats');
 
 
 !}
@@ -127,7 +116,7 @@ window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
 <div style="width:50%;"><div id="socred_vote"></div></div>
 <div style="width:50%;"><div id="socred_seats"></div></div>
 
-The days of Dief "The Chief" seem numbered. Pearson's Liberals have managed to reduce him to a minority government. Perhaps the only consolation for Dief is that the Liberals are essentially nonexistent in the West, holding only seven seats west of Ontario. The PC result in Quebec has been noticeably weaker with the death of Maurice Duplessis, whose Union Nationale Party had bolstered the PC vote there. 
+The days of "Dief The Chief" seem numbered. Pearson's Liberals have managed to reduce him to a minority government. Perhaps the only consolation for Dief is that the Liberals are essentially nonexistent in the West, holding only seven seats west of Ontario. The PC result in Quebec has been noticeably weaker with the death of Maurice Duplessis, whose Union Nationale Party had bolstered the PC vote there. 
 
 In a shocking turn of events, Tommy Douglas, who served as Premier of Saskatchewan for 17 years, has been rebuked in Regina City with PC candidate Ken More winning a straight majority. While talks are underway to get Douglas a seat in British Columbia, such a disaster bodes unwell for the NDP. Opinions on the general election results are mixed as well. The NDP's ~14% popular vote represents a nearly 50% increase from the CCF's 1958 and the NDP now has double its previous seats in Parliament. However, expectations had ranged to the extent that the party might've been able to earn 30-40 seats this time. 
 
