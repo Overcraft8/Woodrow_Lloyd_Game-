@@ -5,7 +5,7 @@ tags: event
 view-if: year = 1962 and month = 6 and week = 2
 max-visits: 1
 on-arrival: {!
-    fetch('img/maps/1962_no_labels.svg')
+    fetch('maps/1962_no_labels.svg')
     .then(response => response.text())
     .then(svg => {
         svg = svg.replace(/width="[^"]*"/, '');
@@ -119,7 +119,7 @@ window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
 <div style="width:50%;"><div id="lib_vote"></div></div>
 <div style="width:50%;"><div id="lib_seats"></div></div>
 
-**NDP:** 13.57% || 19 seats
+**New Democrats:** 13.57% || 19 seats
 <div style="width:50%;"><div id="ndp_vote"></div></div>
 <div style="width:50%;"><div id="ndp_seats"></div></div>
 
@@ -127,10 +127,10 @@ window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
 <div style="width:50%;"><div id="socred_vote"></div></div>
 <div style="width:50%;"><div id="socred_seats"></div></div>
 
-The days of Dief "The Chief" seem numbered. Pearson's Liberals have managed to reduce him to a minority government. Perhaps the only consolation for Dief is that the Liberals are essentially nonexistent in the West, holding only seven seats west of Ontario. 
+The days of Dief "The Chief" seem numbered. Pearson's Liberals have managed to reduce him to a minority government. Perhaps the only consolation for Dief is that the Liberals are essentially nonexistent in the West, holding only seven seats west of Ontario. The PC result in Quebec has been noticeably weaker with the death of Maurice Duplessis, whose Union Nationale Party had bolstered the PC vote there. 
 
 In a shocking turn of events, Tommy Douglas, who served as Premier of Saskatchewan for 17 years, has been rebuked in Regina City with PC candidate Ken More winning a straight majority. While talks are underway to get Douglas a seat in British Columbia, such a disaster bodes unwell for the NDP. Opinions on the general election results are mixed as well. The NDP's ~14% popular vote represents a nearly 50% increase from the CCF's 1958 and the NDP now has double its previous seats in Parliament. However, expectations had ranged to the extent that the party might've been able to earn 30-40 seats this time. 
 
-Social Credit has made a remarkable comeback though not with the same electorate. Leader Robert Thompson and the Western Socreds have only recovered 4 seats. The rest come from the Quebec wing under Réal Caouette who are more firmly rooted in Social Credit monetary theory to their more populist Western counterparts. 
+Social Credit has made a remarkable comeback though not with the same electorate. Leader Robert Thompson and the Western Socreds have only recovered 4 seats west of Ontario. The rest come from the Quebec wing under Réal Caouette who are more firmly rooted in Social Credit monetary theory to their more populist Western counterparts. 
 
 - @root: Better luck next time
