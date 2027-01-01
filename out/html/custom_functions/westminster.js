@@ -15,6 +15,9 @@ window.westminster = function(container_id, forming_government, data) {
     Q.brit_mode = false; // Handles whether speaker is non-affiliated (uk) or a party member (canada) and whether circles (uk) or squares (canada)
     Q.sask_mode = true; // This will create paired seats like in most Canadian Assemblies graphics
     var house_width = 3; 
+    if (Q.federal_election) {
+        house_width = 5;
+    }
     var container = document.getElementById(container_id);
 
     // Make sure to remove units such as 'em' or 'px' if using brit_mode which uses circle element -> unit-less numbers for radius
