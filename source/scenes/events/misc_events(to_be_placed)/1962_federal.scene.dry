@@ -12,12 +12,26 @@ on-arrival: {!
         svg = svg.replace(/height="[^"]*"/, '');
         Q.federal_map = svg;
     });
+
+    // I'll just set up party info here
+
+    Q.federal_election = 1;
+
+    Q.pc_in_government = 1; 
+    Q.lpc_in_government = 0; 
+    Q.ndp_in_government = 0; 
+    Q.socred_in_government = 0; 
+
+    Q.pc_seats = 116; 
+    Q.lpc_seats = 99; 
+    Q.ndp_seats = 19; 
+    Q.socred_seats = 30;
 !}
 face-image: img/portraits/Dief1962.jpg
 
 = 1962 Federal Election
 
-Prime Minister John Diefenbaker (PC) has governed for four years with a 151 seat majority, the largest in Canadian history. In 1958, he had swept the West, completely obliterating the Social Credit Party. Our own party had suffered fallout as well with CCF leader M.J. Coldwell losing his own seat and our 10 MPs in Saskatchewan reduced to Hazen Argue. The result had pushed the CCF to begin negotiations with the CLC to form the NDP in fact. 
+Prime Minister John Diefenbaker (PC) has governed for four years with a 151 seat majority, the largest in Canadian history. In 1958, he had swept the West, completely obliterating the Social Credit Party. Our own party did not avoid the fallout with CCF leader M.J. Coldwell losing his own seat and our 10 MPs in Saskatchewan reduced to just Hazen Argue. The result had pushed the CCF to begin negotiations with the CLC to form the NDP in fact. 
 
 Now, Diefenbaker is heading to the electorate for another mandate. Pearson's Liberals have had much to campaign on, from the slowdown in the Canadian economy to the devaluation of the Canadian Dollar. Our Federal counterpart, the New Democratic Party, headed by our former leader, Tommy Douglas, is hoping to win a substantial number of seats and gain the title of Official Opposition. However, competition is fierce and the battle for Medicare here in Saskatchewan may well prove disastrous. The Socreds as well are hoping to make a comeback under Robert Thompson. 
 

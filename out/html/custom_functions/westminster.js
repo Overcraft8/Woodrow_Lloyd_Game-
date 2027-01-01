@@ -26,6 +26,10 @@ window.westminster = function(container_id, forming_government, data) {
     
     var parties_list = Q.parties || ['ccf', 'cpc_s', 'pps', 'lps', 'pcps', 'scps', 'other']; // Replace as you wish
 
+    if (Q.federal_election) {
+        var parties_list = ['pc', 'lpc', 'ndp', 'socred']
+    }
+
     var governing_parties_list = [];
     var governing_seats = 0; 
     var opposition_parties_list = []; 
