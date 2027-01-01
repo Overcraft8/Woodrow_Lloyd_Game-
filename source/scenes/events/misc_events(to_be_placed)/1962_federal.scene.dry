@@ -5,7 +5,7 @@ tags: event
 view-if: year = 1962 and month = 6 and week = 2
 max-visits: 1
 on-arrival: {!
-    fetch('img/maps/saskatchewan_1962.svg')
+    fetch('img/maps/1962_no_labels.svg')
     .then(response => response.text())
     .then(svg => {
         svg = svg.replace(/width="[^"]*"/, '');
@@ -84,6 +84,19 @@ Q.time_since_last_election = 0;
 
 window.westminster('assembly', true, data);
 
+// Progressive Conservatives
+window.customgeneratebar(37.22, "#174478", "#367fc4", "pc_vote", '');
+window.customgeneratebar(43.77, "#174478", "#367fc4", "pc_seats", '');
+
+// Liberals
+window.customgeneratebar(36.97, "#a51c30", "#e34b59", "lib_vote", '');
+window.customgeneratebar(37.35, "#a51c30", "#e34b59", "lib_seats", '');
+
+// NDP
+window.customgeneratebar(13.57, "#c45a12", "#f28b35", "ndp_vote", '');
+window.customgeneratebar(7.16, "#c45a12", "#f28b35", "ndp_seats", '');
+
+// Social Credit
 window.customgeneratebar(11.62, "#466d16", "#6ec732", "socred_vote", '');
 window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
 
@@ -95,18 +108,24 @@ window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
 = Results
 
 <div style="width: 100%; display: flex; justify-content: center; align-items: center;">
-<svg id='assembly' viewBox="-80 0 400 150" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" ></svg>
+    <svg id='assembly' viewBox="-80 0 400 150" width="100%" height="100%" preserveAspectRatio="xMidYMid meet"></svg>
 </div>
 
-PC : 37.22% || 116 seats
+**Progressive Conservatives:** 37.22% || 116 seats
+<div style="width:50%;"><div id="pc_vote"></div></div>
+<div style="width:50%;"><div id="pc_seats"></div></div>
 
-LPC : 36.97% || 99 seats
+**Liberals:** 36.97% || 99 seats
+<div style="width:50%;"><div id="lib_vote"></div></div>
+<div style="width:50%;"><div id="lib_seats"></div></div>
 
-NDP : 13.57% || 19 seats
+**NDP:** 13.57% || 19 seats
+<div style="width:50%;"><div id="ndp_vote"></div></div>
+<div style="width:50%;"><div id="ndp_seats"></div></div>
 
-SoCred : 11.62% || 30 seats <div id="socred_vote"></div>
-
-<div id="socred_seats"></div>
+**Social Credit:** 11.62% || 30 seats
+<div style="width:50%;"><div id="socred_vote"></div></div>
+<div style="width:50%;"><div id="socred_seats"></div></div>
 
 The days of Dief "The Chief" seem numbered. Pearson's Liberals have managed to reduce him to a minority government. Perhaps the only consolation for Dief is that the Liberals are essentially nonexistent in the West, holding only seven seats west of Ontario. 
 
