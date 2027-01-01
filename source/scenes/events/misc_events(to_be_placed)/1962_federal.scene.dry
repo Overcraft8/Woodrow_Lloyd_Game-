@@ -8,7 +8,7 @@ on-arrival: {!
     fetch('maps/1962_no_labels.svg')
     .then(response => response.text())
     .then(svg => {
-        Q.1962_map = svg;
+        Q.federal_map = svg;
     });
 !}
 
@@ -22,5 +22,5 @@ Prime Minister John Diefenbaker (PC) has governed for four years with a 151 seat
 
 @1962_results
 
-<div id="main_election_map" style="border: 3px solid #3B3B3B; padding:0.2em;">[+ 1962_map +]</div>
+<div id="main_election_map" style="border: 3px solid #3B3B3B; padding:0.2em;">[+ federal_map +]</div>
 
