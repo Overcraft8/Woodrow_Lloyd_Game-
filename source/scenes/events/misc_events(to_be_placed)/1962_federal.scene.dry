@@ -94,6 +94,10 @@ window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
 
 = Results
 
+<div style="width: 100%; display: flex; justify-content: center; align-items: center;">
+<svg id='assembly' viewBox="-80 0 400 150" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" ></svg>
+</div>
+
 PC : 37.22% || 116 seats
 
 LPC : 36.97% || 99 seats
