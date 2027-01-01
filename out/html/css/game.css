@@ -904,7 +904,26 @@ table {
 .seat.sapd {
     fill: #C40000;
 }
+
+
+
 /* Federal */ 
+.seat.pc {
+    fill: #0055A5;
+}
+.seat.lpc {
+    fill: #BE0028;
+}
+.seat.socred {
+    fill: #49be39;
+}
+.seat.ndp {
+    fill: #c9921a;
+    stroke: var(--border-color);
+    stroke-width: 1.5px;
+}
+
+
 
 .seat.labour {
     fill: blue;
