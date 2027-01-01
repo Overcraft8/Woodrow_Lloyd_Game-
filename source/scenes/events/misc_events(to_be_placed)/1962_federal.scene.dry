@@ -5,9 +5,11 @@ tags: event
 view-if: year = 1962 and month = 6 and week = 2
 max-visits: 1
 on-arrival: {!
-    fetch('maps/1962_no_labels.svg')
+    fetch('img/maps/saskatchewan_1962.svg')
     .then(response => response.text())
     .then(svg => {
+        svg = svg.replace(/width="[^"]*"/, '');
+        svg = svg.replace(/height="[^"]*"/, '');
         Q.federal_map = svg;
     });
 !}
@@ -18,9 +20,94 @@ on-arrival: {!
 
 Prime Minister John Diefenbaker (PC) has governed for four years with a 151 seat majority, the largest in Canadian history. In 1958, he had swept the West, completely obliterating the Social Credit Party. Our own party had suffered fallout as well with CCF leader M.J. Coldwell losing his own seat and our 10 MPs in Saskatchewan reduced to Hazen Argue. The result had pushed the CCF to begin negotiations with the CLC to form the NDP in fact. 
 
+Now, Diefenbaker is heading to the electorate for another mandate. Pearson's Liberals have had much to campaign on, from the slowdown in the Canadian economy to the devaluation of the Canadian Dollar. Our Federal counterpart, the New Democratic Party, headed by our former leader, Tommy Douglas, is hoping to win a substantial number of seats and gain the title of Official Opposition. However, competition is fierce and the battle for Medicare here in Saskatchewan may well prove disastrous. The Socreds as well are hoping to make a comeback under Robert Thompson. 
+
+This will be the first election in which all adult Indigenous peoples will be able to vote, enfranchised by Diefenbaker's administration. 
+
 - @1962_results: Let's see the results
 
 @1962_results
+on-display: {!
+    var data = [
+    {
+        "id": "ccf",
+        "legend": "NDP",
+        "name": "NDP",
+        "seats": 19,
+        "bench": 0
+    },
+];
+if (Q.sapd_formed && Q.sapd_seats) {
+    data.push({
+            "id": "sapd",
+            "legend": "SAPD",
+            "name": "SAPD",
+            "seats": Math.round(Q.sapd_r * 0.6),
+            "bench": 0
+            });
+}
+
+data = data.concat([
+    {
+        "id": "lps",
+        "legend": "LPC",
+        "name": "LPC",
+        "seats": 99,
+        "bench": 0
+    },
+    {
+        "id": "pcps",
+        "legend": "PC",
+        "name": "PC",
+        "seats": 116, 
+        "bench": Q.pcps_in_government
+    },
+    {
+        "id": "scps",
+        "legend": "SoCred",
+        "name": "SCPS",
+        "seats": 30, 
+        "bench": 0
+        /* "seats": Math.round(Q.scps_r * 0.6), */
+    },
+]);
+
+data = data.filter(p => p.seats > 0);
+
+console.log("Seat totals by party:");
+for (var party of Q.parties) {
+    console.log(party, Q[party+'_seats']);
+}
+
+Q.parliament_diagram = data;
+Q.time_since_last_election = 0; 
+
+window.westminster('assembly', true, data);
+
+window.customgeneratebar(11.62, "#466d16", "#6ec732", "socred_vote", '');
+window.customgeneratebar(11.32, "#466d16", "#6ec732", "socred_seats", '');
+
+
+!}
 
 <div id="main_election_map" style="border: 3px solid #3B3B3B; padding:0.2em;">[+ federal_map +]</div>
 
+= Results
+
+PC : 37.22% || 116 seats
+
+LPC : 36.97% || 99 seats
+
+NDP : 13.57% || 19 seats
+
+SoCred : 11.62% || 30 seats <div id="socred_vote"></div>
+
+<div id="socred_seats"></div>
+
+The days of Dief "The Chief" seem numbered. Pearson's Liberals have managed to reduce him to a minority government. Perhaps the only consolation for Dief is that the Liberals are essentially nonexistent in the West, holding only seven seats west of Ontario. 
+
+In a shocking turn of events, Tommy Douglas, who served as Premier of Saskatchewan for 17 years, has been rebuked in Regina City with PC candidate Ken More winning a straight majority. While talks are underway to get Douglas a seat in British Columbia, such a disaster bodes unwell for the NDP. Opinions on the general election results are mixed as well. The NDP's ~14% popular vote represents a nearly 50% increase from the CCF's 1958 and the NDP now has double its previous seats in Parliament. However, expectations had ranged to the extent that the party might've been able to earn 30-40 seats this time. 
+
+Social Credit has made a remarkable comeback though not with the same electorate. Leader Robert Thompson and the Western Socreds have only recovered 4 seats. The rest come from the Quebec wing under Réal Caouette who are more firmly rooted in Social Credit monetary theory to their more populist Western counterparts. 
+
+- @root: Better luck next time

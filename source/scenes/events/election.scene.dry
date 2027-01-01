@@ -382,7 +382,7 @@ for (var party of Q.parties) {
     console.log(party, Q[party+'_seats']);
 }
 
-Q.parliament_diagram = data
+Q.parliament_diagram = data;
 Q.time_since_last_election = 0; 
 
 /* 
