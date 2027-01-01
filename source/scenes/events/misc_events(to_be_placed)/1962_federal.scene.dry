@@ -1,0 +1,26 @@
+title: 1962 Federal Election
+subtitle: Diefenbaker's Test
+new-page: true
+tags: event
+view-if: year = 1962 and month = 6 and week = 2
+max-visits: 1
+on-arrival: {!
+    fetch('maps/1962_no_labels.svg')
+    .then(response => response.text())
+    .then(svg => {
+        Q.1962_map = svg;
+    });
+!}
+
+# face-image: img/misc_photos/crescent_park.jpg
+
+= 1962 Federal Election
+
+Prime Minister John Diefenbaker (PC) has governed for four years with a 151 seat majority, the largest in Canadian history. In 1958, he had swept the West, completely obliterating the Social Credit Party. Our own party had suffered fallout as well with CCF leader M.J. Coldwell losing his own seat and our 10 MPs in Saskatchewan reduced to Hazen Argue. The result had pushed the CCF to begin negotiations with the CLC to form the NDP in fact. 
+
+- @1962_results: Let's see the results
+
+@1962_results
+
+<div id="main_election_map" style="border: 3px solid #3B3B3B; padding:0.2em;">[+ 1962_map +]</div>
+

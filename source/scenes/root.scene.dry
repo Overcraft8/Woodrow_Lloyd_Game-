@@ -2565,6 +2565,331 @@ Q.canada_map_intraparty = '';
 
 
 
+
+
+
+Q.sk_1962 = {
+    'Meadow Lake' : {
+        PC : {
+            vote : 52.1, 
+            candidate : 'Albert C. Cadieu'
+        },
+        'Liberal' : {
+            vote : 28.4, 
+            candidate : 'Jack E. Kreiser'
+        }, 
+        NDP : {
+            vote : 19.5, 
+            candidate : 'Angus Addley'
+        },
+    }, 
+    'Assiniboia' : {
+        'Liberal' : {
+            vote : 36.4,
+            candidate : 'Hazen Robert Argue'
+        },
+        PC : {
+            vote : 34.7,
+            candidate : 'Lawrence Watson'
+        },
+        NDP : {
+            vote : 24.2,
+            candidate : 'Cecil T. Bailey'
+        },
+        SC : {
+            vote : 4.7,
+            candidate : 'Daryl David Rumble'
+        }
+    },
+
+    'Humboldt-Melfort-Tisdale' : {
+        PC : {
+            vote : 52.3,
+            candidate : 'Reynold R. Rapp'
+        },
+        NDP : {
+            vote : 22.9,
+            candidate : 'Hugh Alexander Bryson'
+        },
+        'Liberal' : {
+            vote : 18.8,
+            candidate : 'Walter Pappenfus'
+        },
+        SC : {
+            vote : 6.0,
+            candidate : 'Kenneth Naber'
+        }
+    },
+
+    'Kindersley' : {
+        PC : {
+            vote : 41.5,
+            candidate : 'Robert L. Hanbidge'
+        },
+        'Liberal' : {
+            vote : 27.9,
+            candidate : 'Anthony C. Steiert'
+        },
+        NDP : {
+            vote : 23.0,
+            candidate : 'Willis Merwyn Johnson'
+        },
+        SC : {
+            vote : 7.6,
+            candidate : 'William Ronald Leeson'
+        }
+    },
+
+    'Mackenzie' : {
+        PC : {
+            vote : 49.1,
+            candidate : 'Stanley James Korchinski'
+        },
+        NDP : {
+            vote : 22.7,
+            candidate : 'Charles S. Mitchell'
+        },
+        'Liberal' : {
+            vote : 22.6,
+            candidate : 'John J. Plaxin'
+        },
+        SC : {
+            vote : 4.0,
+            candidate : 'Lorne M. Brandon'
+        },
+        'Communist' : {
+            vote : 1.6,
+            candidate : 'Fred R. Morris'
+        }
+    },
+
+    'Melville' : {
+        PC : {
+            vote : 43.9,
+            candidate : 'James Norris Ormiston'
+        },
+        'Liberal' : {
+            vote : 29.4,
+            candidate : 'Robert A. Monteith'
+        },
+        NDP : {
+            vote : 22.2,
+            candidate : 'John Stratford Burton'
+        },
+        SC : {
+            vote : 4.4,
+            candidate : 'John Lang'
+        }
+    },
+
+    'Moose Jaw-Lake Centre' : {
+        PC : {
+            vote : 52.0,
+            candidate : 'James Ernest Pascoe'
+        },
+        NDP : {
+            vote : 22.3,
+            candidate : 'Carl Wells'
+        },
+        'Liberal' : {
+            vote : 21.2,
+            candidate : 'Harvey D. Ross'
+        },
+        SC : {
+            vote : 4.6,
+            candidate : 'Edwin Chamberlin'
+        }
+    },
+
+    'Moose Mountain' : {
+        PC : {
+            vote : 42.8,
+            candidate : 'Richard R. Southam'
+        },
+        'Liberal' : {
+            vote : 30.8,
+            candidate : 'Tom Beamish'
+        },
+        NDP : {
+            vote : 20.4,
+            candidate : 'Edward George McCullough'
+        },
+        SC : {
+            vote : 6.0,
+            candidate : 'Howard A. Young'
+        }
+    },
+
+    'Prince Albert' : {
+        PC : {
+            vote : 70.8,
+            candidate : 'John George Diefenbaker'
+        },
+        NDP : {
+            vote : 16.2,
+            candidate : 'Roger C. Carter'
+        },
+        'Liberal' : {
+            vote : 10.6,
+            candidate : 'George William Newell'
+        },
+        SC : {
+            vote : 2.4,
+            candidate : 'Kenneth Solheim'
+        }
+    },
+
+    'Qu’Appelle' : {
+        PC : {
+            vote : 58.5,
+            candidate : 'Francis Alvin George Hamilton'
+        },
+        'Liberal' : {
+            vote : 23.5,
+            candidate : 'Lionel L. Prefontaine'
+        },
+        NDP : {
+            vote : 12.0,
+            candidate : 'Harry E. Richardson'
+        },
+        SC : {
+            vote : 6.1,
+            candidate : 'Herman A. Hauser'
+        }
+    },
+
+    'Regina City' : {
+        PC : {
+            vote : 50.4,
+            candidate : 'Kenneth Hamill More'
+        },
+        NDP : {
+            vote : 28.9,
+            candidate : 'Thomas Clement Douglas'
+        },
+        'Liberal' : {
+            vote : 17.1,
+            candidate : 'Frederick William Johnson'
+        },
+        SC : {
+            vote : 3.6,
+            candidate : 'Arthur F. Boehme'
+        }
+    },
+
+    'Rosetown-Biggar' : {
+        PC : {
+            vote : 52.7,
+            candidate : 'Clarence Owen Cooper'
+        },
+        NDP : {
+            vote : 24.1,
+            candidate : 'Lorne Edward Dietrick'
+        },
+        'Liberal' : {
+            vote : 18.4,
+            candidate : 'Howard Mitchell'
+        },
+        SC : {
+            vote : 4.8,
+            candidate : 'Allan McIvor'
+        }
+    },
+
+    'Rosthern' : {
+        PC : {
+            vote : 53.6,
+            candidate : 'Edward Nasserden'
+        },
+        'Liberal' : {
+            vote : 21.9,
+            candidate : 'Michael A. Swenarchuk'
+        },
+        NDP : {
+            vote : 16.1,
+            candidate : 'Percy Gratias'
+        },
+        SC : {
+            vote : 8.3,
+            candidate : 'Herbert Henry Henschel'
+        }
+    },
+
+    'Saskatoon' : {
+        PC : {
+            vote : 55.9,
+            candidate : 'Henry Frank Jones'
+        },
+        NDP : {
+            vote : 21.7,
+            candidate : 'David E. Mahood'
+        },
+        'Liberal' : {
+            vote : 19.0,
+            candidate : 'John George Egnatoff'
+        },
+        SC : {
+            vote : 3.4,
+            candidate : 'Donald Harder'
+        }
+    },
+
+    'Swift Current-Maple Creek' : {
+        PC : {
+            vote : 41.1,
+            candidate : 'Jack McIntosh'
+        },
+        'Liberal' : {
+            vote : 29.6,
+            candidate : 'Irvin William Studer'
+        },
+        NDP : {
+            vote : 22.8,
+            candidate : 'Arthur H. Johnson'
+        },
+        SC : {
+            vote : 6.5,
+            candidate : 'Ted Kouri'
+        }
+    },
+
+    'The Battlefords' : {
+        PC : {
+            vote : 53.5,
+            candidate : 'Albert R. Horner'
+        },
+        NDP : {
+            vote : 23.5,
+            candidate : 'Joe Phelps'
+        },
+        'Liberal' : {
+            vote : 23.0,
+            candidate : 'Sanborn Duff Noble'
+        }
+    },
+
+    'Yorkton' : {
+        PC : {
+            vote : 44.0,
+            candidate : 'Gordon Drummond Clancy'
+        },
+        'Liberal' : {
+            vote : 24.9,
+            candidate : 'Dmytro Hluchaniuk'
+        },
+        NDP : {
+            vote : 23.5,
+            candidate : 'Leonard M. Larson'
+        },
+        SC : {
+            vote : 7.7,
+            candidate : 'Martin Kelln'
+        }
+    }
+};
+
+
+
 //--------------------------------------------------------------
 /////////////////////////////////////////////////////////////////
 //                          News                               //
